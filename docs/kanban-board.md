@@ -17,6 +17,7 @@ kanban-plugin: board
     - Why: the documents do not match the lab. Known: the port map labels the T470s as PAW-02. To verify: core01 is 48P, esxi01 has 8 NICs, the iLO name itc-uvy-ms-01, dc01 iDRAC placement.
     - Done when: the Phase 1 design documents match the devices after validation.
     - Verified 2026-12-03: core01 is WS-C3850-48P (show version). The port map still says 48T.
+    - Stale facts known 2026-12-04, not to be trusted until fixed: Operational Change Procedure 6.7 names the PN52 as break-glass workstation. The Privileged Access Log baseline (2026-10-08) is out of date. Project instructions section 11 (esxi01 "ESXi 8.0", dc01 RAID1). Each is corrected against the asset register.
 - [ ] [[Privileged Access Log 1.1 — break-glass from another workstation]]
     - Why: the PN52 is gone. The Wi-Fi-off rule assumed two workstations (H4), and no break-glass workstation exists (H2).
     - Proposal: Wi-Fi may stay on for console-only sessions and stays off for Gi0/8. The PAW end of the cable is the single control.
@@ -33,10 +34,21 @@ kanban-plugin: board
 - [ ] [[VTP and spanning-tree design]]
     - Why: 2026-12-03, core01 and oob01 both run VTP server mode with an empty domain. Spanning-tree priorities are set (core01 4096, oob01 28672), but no design document covers VTP or spanning tree.
     - Done when: the design states the VTP mode and the spanning-tree root for every switch, and the devices match.
+- [ ] [[Decision log and one-time harvest]]
+    - Why: 2026-12-04, decisions made in chat threads did not reach the repo. Example to confirm: dc01 without RAID1, AD redundancy from a second DC as a VM (2026-12-03). This conflicts with the card "dc01 disk redundancy".
+    - Done when: docs/decision-log.md exists, and every decision found in chat threads, notes and the paper notebook has a row or a card.
+- [ ] [[Record the operating model in the repo]]
+    - Why: the lighter operating model of 2026-11-06 lives only in the project instructions. The repo still names Operational Change Procedure 1.1 as the only rule.
+    - Done when: a short governance note records the model, and the procedure points to it.
 
 
 ## Ready
 
+- [ ] [[Apply Device Configuration 1.2 and re-run validation]]
+    - Status 2026-12-03: read-only surveys done on all three devices (PAL entries 2, 3, 4). Saved config matches running config on all three.
+    - Drift vs Device Configuration 1.2: core01 - web server on, vty lines open, MGMT-OUT ACL missing, Vlan1 not shut, no nonegotiate on Gi1/0/48. oob01 - web server on, vty lines open, Gi0/8 description. rtr01 - Gi8 description missing; leftover VLAN 10 to remove.
+    - Next (superseded 2026-12-04, see Paused): write CR-0004 (normal change, all three devices, save config after) and review the plan before any work. Validation stays blocked by H1.
+    - Paused 2026-12-04: waits for the card "Lab asset register and evidence baseline" (gate, decision 2026-12-04). The survey record v0.1 and the PuTTY logs of 26 Nov - 3 Dec were never committed, and the logs have gaps. They are not evidence. When this card resumes, each before state is read again by pasted console output, then CR-0004 is written.
 
 
 ## Priority
@@ -45,10 +57,15 @@ kanban-plugin: board
 
 ## WIP
 
-- [ ] [[Apply Device Configuration 1.2 and re-run validation]]
-    - Status 2026-12-03: read-only surveys done on all three devices (PAL entries 2, 3, 4). Saved config matches running config on all three.
-    - Drift vs Device Configuration 1.2: core01 - web server on, vty lines open, MGMT-OUT ACL missing, Vlan1 not shut, no nonegotiate on Gi1/0/48. oob01 - web server on, vty lines open, Gi0/8 description. rtr01 - Gi8 description missing; leftover VLAN 10 to remove.
-    - Next: write CR-0004 (normal change, all three devices, save config after) and review the plan before any work. Validation stays blocked by H1.
+- [ ] [[Lab asset register and evidence baseline]]
+    - Why: the repo has no single verified list of what the lab holds. Phase 1 was built on assumed hardware (core01 recorded as 48T; the old inventory was wrong for 3 of 4 servers). Facts are spread over run records, chat and laptop logs. Decision 2026-12-04: this card is a gate. No build work, CR-0004 included, until it is done.
+    - In: one night survey of everything in the lab, recorded as found: the rack, every item, every data cable (both ends, label), every power cord (device to PDU outlet), PDUs, patch panel, spares, console cables, the T470s, the unmanaged WAN switch. Network devices and servers are powered and read. Nothing is re-plugged or changed.
+    - In: method. Claude asks one question at a time, the owner observes and answers. Console output is pasted in full; no session logs. Each block is saved on the branch and pushed before the next.
+    - In: docs/asset-register.md (type Register), a run record, sanitised outputs, and one running config file per network device. Serial numbers are shortened to the last four characters.
+    - Out: fixing any finding (each becomes a card). Any change to a device or cable.
+    - Done when: every item and every cable has a row; every fact has a date and an evidence pointer, or says unknown; no fact rests only on chat, memory or a laptop log; section 11 of the project instructions points to the register.
+    - Skill evidence: configuration management (CMDB). Q1: How do you know what is in your environment, and how do you keep that list accurate? Q2: You inherit an undocumented server room. What do you do in week one?
+    - Status 2026-12-04: card created. Next: night session in blocks - A physical walk-down, B switches, C router, D servers, E T470s, F close. Prep: monitor and keyboard for the servers, USB stick for the Dell exports.
 
 ## Review
 
