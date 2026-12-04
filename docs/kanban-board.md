@@ -66,6 +66,7 @@ kanban-plugin: board
     - Done when: every item and every cable has a row; every fact has a date and an evidence pointer, or says unknown; no fact rests only on chat, memory or a laptop log; section 11 of the project instructions points to the register.
     - Skill evidence: configuration management (CMDB). Q1: How do you know what is in your environment, and how do you keep that list accurate? Q2: You inherit an undocumented server room. What do you do in week one?
     - Status 2026-12-04: card created. Next: night session in blocks - A physical walk-down, B switches, C router, D servers, E T470s, F close. Prep: monitor and keyboard for the servers, USB stick for the Dell exports.
+    - Handover 2026-12-04 21:15: Block A part 1 (power walk-down) done. Branch feature/lab-asset-register, commit d364c1c: docs/asset-register.md v0.1 and docs/runs/2026-12-04-lab-asset-survey.md v0.1. Deviation 1: screen power cable moved during the survey, recorded. Findings F1 (Perel strip daisy-chained, core01 has no power redundancy), F2 (T470s not encrypted), F3 (raw evidence single copy): cards not yet created. Open: both files lack a final newline, fix on next edit. Raw evidence: C:\IHPC-raw\2026-12-04\. Next: Block A part 2, starting with the rack make and model, then wall sockets, PDU-02 bars, data cables, patch panel, UPS, spares, console cables, T470s, WAN switch.
 
 ## Review
 
