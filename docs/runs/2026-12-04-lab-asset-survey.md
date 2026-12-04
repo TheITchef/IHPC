@@ -1,12 +1,12 @@
 # Lab Asset Survey Run 2026-12-04 — records the night survey behind the lab asset register, as found.
 
-**Status:** Draft · **Version:** 0.1 · **Last updated:** 2026-12-04 · **Owner:** Ioannis Mintzivyris
+**Status:** Draft · **Version:** 0.2 · **Last updated:** 2026-12-04 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
 This record covers a read-only survey of the whole lab. Its purpose is to replace assumed facts with facts read at the rack. Results go into the Lab Asset Register. This record holds the method, the evidence rules, the deviations and the findings.
 
-The survey runs in blocks: A physical walk-down, B switches, C router, D servers, E T470s, F close. Version 0.1 covers the first part of Block A: the power walk-down.
+The survey runs in blocks: A physical walk-down, B switches, C router, D servers, E T470s, F close. This version covers the first part of Block A: the power walk-down.
 
 ## 3. Scope
 
@@ -28,8 +28,8 @@ The survey runs in blocks: A physical walk-down, B switches, C router, D servers
 
 - **Evidence rules** — sanitising and raw storage (6.2).
 - **As-found results** — written into the Lab Asset Register (6.3 points to them).
-- **Deviations** (6.4), **findings** (6.5) and **open items** (6.6).
-- **End state** — the condition the lab was left in (6.7).
+- **Deviations** (6.4), **changes before this session** (6.5), **findings** (6.6) and **open items** (6.7).
+- **End state** — the condition the lab was left in (6.8).
 
 ## 6. Detailed content
 
@@ -59,7 +59,7 @@ The survey runs in blocks: A physical walk-down, B switches, C router, D servers
 
 ### 6.3 Block A, part 1 — power walk-down
 
-**Starting state.** Every device in the rack was off. Both PDUs had their input cords plugged in and their switches off. PDU indicator lights were not observed. The screen was on, powered from a wall power strip outside the rack.
+**Starting state.** Every device in the rack was off. Both PDUs had their input cords plugged in and their switches off. PDU indicator lights were not observed. The screen was on, powered from a wall power strip outside the rack. itc-uvy-core01 was also on the wall power strip (see Deviation 2). Which of its supplies, and on which sockets: unknown.
 
 **Results.** Recorded in the Lab Asset Register, sections 6.2 to 6.5.
 
@@ -82,9 +82,29 @@ At about 20:45 the owner removed the test cable that powered the screen from the
 - **As left:** screen on PDU-01-BAR2 outlet 4. Test cable parked as a spare. Wall power strip feeds the keyboard LED bar only.
 - **Not reverted.** Reverting would be a second unplanned change.
 - **Risk:** low. The screen is not a lab device.
-- **What changes:** no hands on cables until Block A is closed.
+**Deviation 2 — core01's power cords were moved during the read-only walk-down.**
+Added 2026-12-04, 21:30, from an owner statement made after the session close.
+Between 19:43 and 19:47, while answering question A3, the owner moved itc-uvy-core01's power cords from the wall power strip to the Perel strip. The change was not planned or reviewed. The A3 answer described the state after the move.
 
-### 6.5 Findings
+- **As found:** itc-uvy-core01 on the wall power strip. Number of cords: unknown.
+- **As left:** both supplies on the Perel strip (Lab Asset Register, 6.3).
+- **Not reverted.** Reverting would be a second unplanned change.
+- **Risk:** low. The rack was off.
+
+**What changes, for both deviations:** the lab is do-not-touch. No cable, power cord or device is handled unless a card or a change record covers it (owner decision, 2026-12-04).
+
+### 6.5 Changes before this session
+
+Added 2026-12-04, 21:30, from an owner statement.
+
+- On 2026-12-03 the three network devices were each powered from the wall power strip for their read-only surveys.
+- itc-uvy-rtr01 and itc-uvy-oob01 were put back on PDU-01-BAR2 the same day.
+- itc-uvy-core01 stayed on the wall power strip until Deviation 2.
+- No change record exists for these moves. Under the Operational Change Procedure, moving a power cord is a change.
+- Privileged Access Log entries 3 and 4 (rtr01 and core01, 2026-12-03) record "Changes made: None". They need correction rows. The log is append-only.
+- The log has no row for itc-uvy-oob01 on 2026-12-03. Its last row is entry 2, 2026-11-27. Whether oob01 had a console session on 2026-12-03 is not known.
+
+### 6.6 Findings
 
 None of these is fixed in this record. Each becomes a card on the board.
 
@@ -102,13 +122,15 @@ Evidence: owner decision, 2026-12-04.
 
 Already known (CR-0002, 6.3) and confirmed here: every supply shares PDU-01, and PDU-02 carries no load. The single power line stated there is not checked yet.
 
-### 6.6 Open items
+### 6.7 Open items
 
-The items still to survey are listed in the Lab Asset Register, 6.6.
+- The items still to survey are listed in the Lab Asset Register, 6.6.
+- Correction rows for Privileged Access Log entries 3 and 4 (see 6.5).
+- Whether itc-uvy-oob01 had a console session on 2026-12-03 (see 6.5).
 
-### 6.7 End state
+### 6.8 End state
 
-The rack was left as found, except Deviation 1. No device was powered on. The screen's power state after Deviation 1 was not observed.
+The rack was left as found, except Deviations 1 and 2. No device was powered on. The screen's power state after Deviation 1 was not observed.
 
 ## 7. Acceptance criteria
 
