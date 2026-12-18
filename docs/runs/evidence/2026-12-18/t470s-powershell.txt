@@ -1,0 +1,101 @@
+T470s - PowerShell reads, 2026-12-18, Session 3 (about 20:18 to 20:24)
+Lab Asset Survey Run 2026-12-18. Read only. Sanitised: serial shortened to the last four characters,
+local user name replaced with <USER>. The raw text is not kept outside this chat.
+Note: Get-WindowsOptionalFeature hung and was stopped; it was replaced by the Win32_OptionalFeature,
+HypervisorPresent and vmms reads below. Win32_OptionalFeature returned a blank InstallState.
+
+PS C:\IHPC> Get-CimInstance Win32_ComputerSystem | Select-Object Manufacturer, Model, SystemFamily
+
+Manufacturer Model      SystemFamily
+------------ -----      ------------
+LENOVO       20JTS0NT09 ThinkPad T470s W10DG
+
+PS C:\IHPC> Get-CimInstance Win32_BIOS | Select-Object SerialNumber, SMBIOSBIOSVersion
+
+SerialNumber SMBIOSBIOSVersion
+------------ -----------------
+<ending BZH4> N1WET76W (1.55 )
+
+PS C:\IHPC> Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, BuildNumber
+
+Caption                  Version    BuildNumber
+-------                  -------    -----------
+Microsoft Windows 11 Pro 10.0.26300 26300
+
+PS C:\IHPC> Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' | Select-Object DisplayVersion, UBR
+
+DisplayVersion   UBR
+--------------   ---
+26H2           10253
+
+PS C:\IHPC> Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\WindowsSelfHost\Applicability' -ErrorAction SilentlyContinue | Select-Object BranchName
+
+BranchName
+----------
+
+
+PS C:\IHPC> Get-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V-All | Select-Object FeatureName, State
+(no output; stopped)
+
+PS C:\Users\<USER>> Get-CimInstance Win32_OptionalFeature -Filter "Name='Microsoft-Hyper-V-All'" | Select-Object Name, InstallState
+
+Name                  InstallState
+----                  ------------
+Microsoft-Hyper-V-All
+
+PS C:\Users\<USER>> (Get-CimInstance Win32_ComputerSystem).HypervisorPresent
+False
+PS C:\Users\<USER>> Get-Service vmms -ErrorAction SilentlyContinue | Select-Object Name, Status
+(no output: the service does not exist)
+
+PS C:\Users\<USER>> manage-bde -status C:
+BitLocker Drive Encryption: Configuration Tool version 10.0.26100
+Copyright (C) 2013 Microsoft Corporation. All rights reserved.
+
+Volume C: []
+[OS Volume]
+
+    Size:                 237.31 GB
+    BitLocker Version:    None
+    Conversion Status:    Fully Decrypted
+    Percentage Encrypted: 0.0%
+    Encryption Method:    None
+    Protection Status:    Protection Off
+    Lock Status:          Unlocked
+    Identification Field: None
+    Key Protectors:       None Found
+
+PS C:\Users\<USER>> Get-NetAdapter | Select-Object Name, InterfaceDescription, Status, LinkSpeed
+
+Name                         InterfaceDescription                     Status
+----                         --------------------                     ------
+Wi-Fi                        Intel(R) Dual Band Wireless-AC 8260      Up
+Ethernet                     Intel(R) Ethernet Connection I219-LM     Disconnec…
+Bluetooth Network Connection Bluetooth Device (Personal Area Network) Disconnec…
+
+PS C:\Users\<USER>> whoami
+t470s\<USER>
+PS C:\Users\<USER>> net localgroup Administrators
+Alias name     Administrators
+Comment        Administrators have complete and unrestricted access to the computer/domain
+
+Members
+
+-------------------------------------------------------------------------------
+Administrator
+<USER>
+The command completed successfully.
+
+PS C:\Users\<USER>> Get-MpComputerStatus | Select-Object AntivirusEnabled, RealTimeProtectionEnabled
+
+AntivirusEnabled RealTimeProtectionEnabled
+---------------- -------------------------
+            True                      True
+
+PS C:\Users\<USER>> Get-NetFirewallProfile | Select-Object Name, Enabled
+
+Name    Enabled
+----    -------
+Domain     True
+Private    True
+Public     True

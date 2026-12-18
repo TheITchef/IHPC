@@ -1,12 +1,12 @@
 # Lab Asset Register — lists every item in the lab, where it is, how it is connected, and the evidence for each fact.
 
-**Status:** Draft · **Version:** 0.5 · **Last updated:** 2026-12-18 · **Owner:** Ioannis Mintzivyris
+**Status:** Draft · **Version:** 0.6 · **Last updated:** 2026-12-18 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
 This register is the single list of what the lab holds. Each row is one item or one connection. Each fact carries an evidence code and the date it was verified, or says "unknown".
 
-Version 0.1 covered the power distribution, read on 2026-12-04. Version 0.2 added the rack, the rack elevation, the wall sockets, the lower PDU's bars, the peripherals, the KVM switch, the patch panel and the data cables that pass through it, read on 2026-12-11. Version 0.3 adds the U30 shelf contents, the spare disks, the WAN switch and the backup disk (owner answers and label photos, 2026-12-11 evening). It also adds the server network ports, the cables outside the patch panel, the console equipment and the lower PDU's outputs, read on 2026-12-18. Version 0.4 adds the three network devices, read by console later the same day (6.15). Version 0.5 adds the servers, read by screen and KVM that evening (6.16). The items still to survey are listed in 6.17.
+Version 0.1 covered the power distribution, read on 2026-12-04. Version 0.2 added the rack, the rack elevation, the wall sockets, the lower PDU's bars, the peripherals, the KVM switch, the patch panel and the data cables that pass through it, read on 2026-12-11. Version 0.3 adds the U30 shelf contents, the spare disks, the WAN switch and the backup disk (owner answers and label photos, 2026-12-11 evening). It also adds the server network ports, the cables outside the patch panel, the console equipment and the lower PDU's outputs, read on 2026-12-18. Version 0.4 adds the three network devices, read by console later the same day (6.15). Version 0.5 adds the servers, read by screen and KVM that evening (6.16). Version 0.6 adds the T470s (6.12) and the spare cable bags (6.14). The items left as unknown, by owner decision, are listed in 6.17.
 
 ## 3. Scope
 
@@ -37,7 +37,7 @@ None.
 - Spares (6.14).
 - Network devices (6.15).
 - Servers (6.16).
-- Not yet surveyed (6.17).
+- Left as unknown (6.17).
 
 ## 6. Detailed content
 
@@ -50,7 +50,7 @@ None.
   - **L** — label photo, held with the raw evidence.
   - **N** — owner's handwritten note, photographed, held with the raw evidence.
   - **S** — owner statement, not yet checked against the device.
-  - **C** — console output from the device, sanitised copy in `docs/runs/evidence/`.
+  - **C** — command output from the device (console, or PowerShell on the T470s), sanitised copy in `docs/runs/evidence/`.
 - **Verified** says when the fact was last read. When a fact is read again, only the date changes.
 - **U** — rack unit, 44.5 mm of rack height. Positions are read from the numbers printed on the rails.
 - **PDU** — power distribution unit: the rack unit that takes wall power and feeds the devices.
@@ -231,8 +231,11 @@ The rtr01 WAN cable was unplugged at both ends on a date not recorded, possibly 
 | WAN switch | D-Link DGS-1100-08V2, smart managed switch, 8 ports. H/W A1, F/W 1.00.003 on the label. Own 5 V DC 1 A adapter | EGS110008V2E.A1E | ending 2914 | Owner's computer desk | Port 1: WAN from the provider. Port 2: home router. Ports 3–8: empty. Which wall socket its adapter uses: unknown | L, S | 2026-12-11 |
 | Backup disk (ST750) | Seagate FreeAgent GoFlex, 750 GB, USB external hard disk | 9ZF2NA-500 | ending 1P4G | Owner's computer desk | None | L, S | 2026-12-11 |
 | USB hub | Deltaco, 4 ports, USB 2.0. Model: not read | Unknown | Unknown | Owner's computer desk. Connected only for console sessions | None | S | 2026-12-18 |
+| T470s | Lenovo ThinkPad T470s. BIOS N1WET76W (1.55). Windows 11 Pro 26H2, build 26300.10253. Computer name T470S | 20JTS0NT09 (machine type and model) | ending BZH4 | Owner's computer desk | Wi-Fi (Intel AC 8260): home network, or the phone hotspot for console sessions. Ethernet port (Intel I219-LM): not connected. Console cable 2 on COM3 for console sessions (6.13) | C, S | 2026-12-18 |
 
 The WAN switch has a web management interface. Its settings and password are unknown (Lab Asset Survey Run 2026-12-11, Finding 9).
+
+The T470s's security state as read on 2026-12-18 (BitLocker, Hyper-V, administrators, Defender, firewall) is in Lab Asset Survey Run 2026-12-18, Finding 19. Command output: `docs/runs/evidence/2026-12-18/t470s-powershell.txt`.
 
 ### 6.13 Console equipment
 
@@ -257,7 +260,7 @@ The WAN switch has a web management interface. Its settings and password are unk
 | VGA cable | One spare VGA cable | — | — | U30 shelf | S | 2026-12-11 |
 | RACK STUDS box | "RACK STUDS Series II DUO" box | — | — | U30 shelf | L, S | 2026-12-11 |
 | Power cable | Schuko cord taken out of the screen on 2026-12-18 (Lab Asset Survey Run 2026-12-18, Planned change 1). Probably the test cable that powered the screen until about 20:45 on 2026-12-04 | — | — | In a spare cable bag | R, S | 2026-12-18 |
-| Spare cable bags | Bags of spare cables. Holds the rtr01 WAN cable (6.11). Contents: not listed | — | — | Not recorded | S | 2026-12-18 |
+| Spare cable bags | Bags of spare network cables, power cables and similar. Consumables: contents are not itemised (owner decision, 2026-12-18). Hold the rtr01 WAN cable (6.11) and the Schuko cord (Power cable row) | — | — | A closet in the owner's home, outside the lab | S | 2026-12-18 |
 
 ### 6.15 Network devices
 
@@ -296,14 +299,13 @@ Read on 2026-12-18 by screen and KVM, look only. Nothing was saved. Lab Asset Su
 - itc-uvy-ms01 disk, read in Smart Storage Administrator: model string "ATA Samsung SSD 870", 1 TB SATA SSD, Port 1I : Box 1 : Bay 2. Status OK. Firmware SVT03B6Q. Serial ending 014K. The screen does not say EVO or QVO; the firmware prefix SVT points to the 870 EVO (R, 2026-12-18).
 - When PDU-01 was switched on at 18:43 on 2026-12-18, most servers started by themselves. Which ones: not noted (S, uncertain). They had been switched off with a long press before PDU-01 was last switched off (17:42 and 17:44).
 
-### 6.17 Not yet surveyed
+### 6.17 Left as unknown
 
-- The T470s.
-- Where the PDU-02 input cord is.
-- The PDU-02 output numbers.
-- The contents of the spare cable bags, and where the bags are.
-- Which wall socket powers the WAN switch.
-- The makes of the two console cables.
+These were not surveyed, by owner decision on 2026-12-18: low value, and no effect on Phase 1. Each is marked unknown in its own row.
+
+- Where the PDU-02 input cord is, and the PDU-02 output numbers (6.4). PDU-02 is not in use.
+- Which wall socket powers the WAN switch (6.12).
+- The makes of the two console cables (6.13).
 
 ## 7. Acceptance criteria
 
@@ -311,7 +313,7 @@ Read on 2026-12-18 by screen and KVM, look only. Nothing was saved. Lab Asset Su
 - Every fact has an evidence code and a verified date, or says unknown.
 - No fact rests only on chat, memory or a laptop log.
 - No full serial number, password, key, MAC address or public IP address appears.
-- Section 6.17 is empty.
+- Every item has been surveyed or is listed in 6.17 as unknown with a reason.
 
 ## 8. References
 

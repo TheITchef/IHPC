@@ -1,10 +1,10 @@
 # Lab Asset Survey Run 2026-12-18 — records the third survey session behind the lab asset register, as found.
 
-**Status:** Draft · **Version:** 0.4 · **Last updated:** 2026-12-18 · **Owner:** Ioannis Mintzivyris
+**Status:** Draft · **Version:** 0.5 · **Last updated:** 2026-12-18 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
-This record covers the third read-only survey session of the lab, on 2026-12-18. It holds a look-only check of the rack (Group 2), the console reads of the three network devices (Group 3), and, in Session 2 the same evening, the servers read by screen and KVM (Group 4). Results go into the Lab Asset Register, versions 0.3 to 0.5. This record holds the method, the claims checked, the deviations and the findings.
+This record covers the third read-only survey session of the lab, on 2026-12-18. It holds a look-only check of the rack (Group 2), the console reads of the three network devices (Group 3), and, in Sessions 2 and 3 the same evening, the servers read by screen and KVM (Group 4) and the T470s read by PowerShell (Group 5). Results go into the Lab Asset Register, versions 0.3 to 0.6. This record holds the method, the claims checked, the deviations and the findings.
 
 ## 3. Scope
 
@@ -13,11 +13,12 @@ This record covers the third read-only survey session of the lab, on 2026-12-18.
 - Group 2: a look-only check of the rack with no power. Cord tension after the rack move, the lower PDU's outputs, the Perel socket numbers, server network ports, cables outside the patch panel, console equipment, KVM power, the screen mount, the rtr01 WAN cable.
 - Group 3: read-only console reads of itc-uvy-core01, itc-uvy-oob01 and itc-uvy-rtr01, with the rack powered.
 - Group 4 (Session 2): the four servers, read by screen and KVM. BIOS power-recovery setting, second power supply, leftover iDRAC configuration, ms01 disk model, cable tags at the server end.
+- Group 5 (Session 3): the T470s, read by PowerShell. Identity, Windows version, Hyper-V, BitLocker, network adapters, administrators, Defender, firewall. Also where the spare cable bags are kept.
 
 ### Out of scope
 
 - Any change to a device or cable, except Planned change 1 (6.5). Fixing a finding becomes its own card.
-- The T470s (Group 5).
+- The items left as unknown by owner decision (register 6.17).
 
 ## 4. Dependencies
 
@@ -55,6 +56,7 @@ This record covers the third read-only survey session of the lab, on 2026-12-18.
 - **Session 2 times:** cable tags read 18:39. PDU-01 on 18:43. Servers that started were shut down with a short press; the power supply lights were read after that, at 18:47 (the plan had them before). Reads: itc-uvy-dc01 18:52–18:56, off 18:57. Pause 18:57–19:15 (PDU-01 on, all servers off). itc-uvy-esxi01 to 19:28, off 19:29. itc-uvy-esxi02 19:40–19:43, off 19:44. itc-uvy-ms01 19:48–19:59, off 20:01. PDU-01 off about 20:03.
 - **Session 2 photos:** screen photos of the iDRAC and Smart Storage Administrator pages in the raw folder. They show full service tags and serials: never in the repository.
 - **Console sessions in Session 2:** none. No Privileged Access Log row: the T470s was not connected to the lab.
+- **Session 3:** started 20:17, in the same chat thread by owner decision. T470s read by PowerShell 20:18–20:24, as the daily user account, then in an elevated window. Read only, except Deviation 2. Sanitised output: `docs/runs/evidence/2026-12-18/t470s-powershell.txt`. The rack was not touched or powered.
 - **Raw console files:** one per device in the raw folder. The oob01 file also holds two copies of the core01 session ahead of the oob01 part, from a clipboard paste. Raw files are not edited.
 - **Device clocks are not set** (no time source, a Phase 1 deferral). core01 ran about 20 minutes ahead, rtr01 about 18 minutes behind, oob01 showed 1993. Device timestamps in the evidence are approximate.
 
@@ -69,7 +71,7 @@ The sanitising rules of the 2026-12-04 run, 6.2, stand. From this session, these
 
 ### 6.3 Results
 
-Recorded in the Lab Asset Register v0.3: 6.4, 6.5, 6.6, 6.10, 6.11, 6.12, 6.13 and 6.14. Group 3: register v0.4, 6.15, with the configs and evidence files listed in 5. Group 4: register v0.5, 6.16, and the notes in 6.10.
+Recorded in the Lab Asset Register v0.3: 6.4, 6.5, 6.6, 6.10, 6.11, 6.12, 6.13 and 6.14. Group 3: register v0.4, 6.15, with the configs and evidence files listed in 5. Group 4: register v0.5, 6.16, and the notes in 6.10. Group 5: register v0.6, 6.12, 6.14 and 6.17.
 
 Certificate bodies are cut from the configs. They are public data, not secrets, and add only length. Startup configs are not stored: each was compared line by line with its running config and matched (header lines and certificate storage aside). The comparison is noted in each evidence file.
 
@@ -108,6 +110,13 @@ All four servers powered on by themselves when PDU-01 was switched on. Decision 
 - **As left:** servers off.
 - **Risk:** low. The servers hold no data that IHPC depends on, and they are due to be wiped to baseline.
 - **What changes:** the decision written beforehand is followed, or changed explicitly and recorded at the time.
+
+**Deviation 2 (Session 3) — a T470s setting was changed during the read.**
+At about 20:19 the owner switched off the Windows Update setting "Get the latest updates as soon as they're available". No plan was written first.
+- **As found:** on.
+- **As left:** off. Kept off: it is the right state for a machine used for privileged access. Security updates are not affected.
+- **Risk:** low.
+- **What changes:** the same as Deviation 1. Change first, record after is the pattern to stop.
 
 **Planned change 1 (Session 2) — screen power cord put back.**
 - **As found** (18:17–18:20, look only): the screen's power inlet holds a Schuko cord, plug end free. The cord labelled "Screen" is in PDU-01-BAR2 outlet 4 (upper PDU, upper bar), screen end free. When the cords were swapped: not recorded (Finding 17).
@@ -167,6 +176,15 @@ Evidence: Planned change 1 (Session 2), 6.5.
 All four are set to return to their last state (Last / Restore Last Power State). They were switched off with a long press at 17:42, before PDU-01 went off at 17:44. Yet most of them started by themselves when PDU-01 came on at 18:43 (owner, uncertain which). Either a long press does not count as "off" for this setting, or the observation is wrong. Not yet explained. Check at the next power-on: note which servers start.
 Evidence: register 6.16.
 
+**Finding 19 — the T470s is not yet fit for privileged access.**
+- BitLocker is off on C: (fully decrypted). Confirms Finding 2 of the 2026-12-04 run.
+- Hyper-V is not enabled (no hypervisor running, no vmms service). Decision D7 needs it for the PAW-01 VM.
+- The daily account is a member of the local Administrators group.
+- The computer name, T470S, does not follow the `itc-uvy-` pattern.
+
+In order: Windows 11 26H2 release build (not a preview build), Defender and real-time protection on, firewall on for all profiles. Becomes the Backlog card "T470s baseline hardening". BitLocker stays with its own card (decision D8).
+Evidence: `docs/runs/evidence/2026-12-18/t470s-powershell.txt`.
+
 ### 6.8 Open items
 
 - The items still to survey are listed in the Lab Asset Register, 6.16.
@@ -174,6 +192,8 @@ Evidence: register 6.16.
 - Whether itc-uvy-oob01 had a console session on 2026-12-03: still unknown.
 
 ### 6.9 End state
+
+Session 3: T470s left as found, except the Windows Update setting (Deviation 2). The rack was not touched.
 
 Session 2: all four servers off (last at 20:01). PDU-01 off at about 20:03. No setting was saved on any server. The screen is now powered from PDU-01-BAR2 outlet 4 (Planned change 1). The Schuko cord is in a spare cable bag. The rack stays forward from the wall.
 
@@ -190,7 +210,7 @@ Group 3: everything powered off (servers 17:42, PDU-01 17:44). Console cable 2 l
 
 ## 8. References
 
-- **Lab Asset Register** (`docs/asset-register.md`) — the results, versions 0.3 to 0.5.
+- **Lab Asset Register** (`docs/asset-register.md`) — the results, versions 0.3 to 0.6.
 - **Lab Asset Survey Run 2026-12-04** (`docs/runs/2026-12-04-lab-asset-survey.md`) — method, evidence rules, Findings 1 to 3.
 - **Lab Asset Survey Run 2026-12-11** (`docs/runs/2026-12-11-lab-asset-survey.md`) — Findings 4 to 9.
 - **Rack Inventory Verification Run** (`docs/runs/2026-10-02-rack-inventory-verification.md`) — server hardware and Findings 2 to 4, checked in 6.4.
