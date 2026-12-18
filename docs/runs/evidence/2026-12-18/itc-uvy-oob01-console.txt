@@ -1,0 +1,176 @@
+! itc-uvy-oob01 — console read-only session, 2026-12-18
+! Path: console, USB-to-RJ45 cable (cable 2), directly into the T470s, COM3 9600 8N1. Cable on oob01 from 17:23.
+! Sanitised per Lab Asset Survey Run 2026-12-04, 6.2, and 2026-12-18, 6.2. Boilerplate export notice cut, marked [...]
+! Raw copy: C:\IHPC-raw\2026-12-18\itc-uvy-oob01-console.txt (not in the repository)
+itc-uvy-oob01>terminal length 0
+itc-uvy-oob01>show version
+Cisco IOS Software, C3560C Software (C3560c405ex-UNIVERSALK9-M), Version 12.2(55)EX2, RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2011 by Cisco Systems, Inc.
+Compiled Wed 18-May-11 15:35 by prod_rel_team
+Image text-base: 0x00003000, data-base: 0x02800000
+
+ROM: Bootstrap program is C3560C boot loader
+BOOTLDR: C3560C Boot Loader (C3560C-HBOOT-M) Version 12.2(55r)EX11, RELEASE SOFTWARE (fc1)
+
+itc-uvy-oob01 uptime is 37 minutes
+System returned to ROM by power-on
+System image file is "flash:/c3560c405ex-universalk9-mz.122-55.EX2/c3560c405ex-universalk9-mz.122-55.EX2.bin"
+
+
+[...]
+
+License Level: ipbase
+License Type: Permanent
+Next reload license Level: ipbase
+
+cisco WS-C3560CG-8PC-S (PowerPC) processor (revision E0) with 131072K bytes of memory.
+Processor board ID <REMOVED>Y6HW
+Last reset from power-on
+1 Virtual Ethernet interface
+10 Gigabit Ethernet interfaces
+The password-recovery mechanism is enabled.
+
+512K bytes of flash-simulated non-volatile configuration memory.
+Base ethernet MAC Address       : <REMOVED>
+Motherboard assembly number     : 73-13272-08
+Power supply part number        : 341-0407-01
+Motherboard serial number       : <REMOVED>8EH9
+Power supply serial number      : <REMOVED>0U3Y
+Model revision number           : E0
+Motherboard revision number     : A0
+Model number                    : WS-C3560CG-8PC-S
+System serial number            : <REMOVED>Y6HW
+Top Assembly Part Number        : 800-33676-03
+Top Assembly Revision Number    : D0
+Version ID                      : V03
+CLEI Code Number                : CMMD900ARC
+Hardware Board Revision Number  : 0x00
+
+
+Switch Ports Model              SW Version            SW Image
+------ ----- -----              ----------            ----------
+*    1 10    WS-C3560CG-8PC-S   12.2(55)EX2           C3560c405ex-UNIVERSALK9-M
+
+
+Configuration register is 0xF
+
+itc-uvy-oob01>show inventory
+NAME: "1", DESCR: "WS-C3560CG-8PC-S"
+PID: WS-C3560CG-8PC-S  , VID: V03  , SN: <REMOVED>Y6HW
+
+
+itc-uvy-oob01>enable
+itc-uvy-oob01#show running-config
+! Recorded in configs/network/itc-uvy-oob01-running-config.txt
+
+itc-uvy-oob01#show startup-config
+Using 2113 out of 524288 bytes
+! [...]
+! Compared line by line with the running-config (Claude, 2026-12-18):
+! startup-config = running-config, except the header lines and the certificate stored as an nvram file. Normal.
+
+
+itc-uvy-oob01#show logging
+Syslog logging: enabled (0 messages dropped, 0 messages rate-limited, 0 flushes, 0 overruns, xml disabled, filtering disabled)
+
+No Active Message Discriminator.
+
+
+
+No Inactive Message Discriminator.
+
+
+    Console logging: level debugging, 21 messages logged, xml disabled,
+                     filtering disabled
+    Monitor logging: level debugging, 0 messages logged, xml disabled,
+                     filtering disabled
+    Buffer logging:  level debugging, 21 messages logged, xml disabled,
+                     filtering disabled
+    Exception Logging: size (4096 bytes)
+    Count and timestamp logging messages: disabled
+    File logging: disabled
+    Persistent logging: disabled
+
+No active filter modules.
+
+    Trap logging: level informational, 23 message lines logged
+
+Log Buffer (4096 bytes):
+
+*Mar  1 00:00:13.951: Read env variable - LICENSE_BOOT_LEVEL =
+*Mar  1 00:00:15.770: %IOS_LICENSE_IMAGE_APPLICATION-6-LICENSE_LEVEL: Module name = c3560c Next reboot level = ipbase and License = ipbasehulc_pdpse_subsys_i nit: PD/PSE not supported
+
+*Mar  1 00:00:35.342: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan1, changed state to down
+*Mar  1 00:00:35.861: %SPANTREE-5-EXTENDED_SYSID: Extended SysId enabled for type vlan
+*Mar  1 00:00:39.505: %SYS-5-CONFIG_I: Configured from memory by console
+*Mar  1 00:00:40.008: %SYS-5-RESTART: System restarted --
+Cisco IOS Software, C3560C Software (C3560c405ex-UNIVERSALK9-M), Version 12.2(55)EX2, RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2011 by Cisco Systems, Inc.
+Compiled Wed 18-May-11 15:35 by prod_rel_team
+*Mar  1 00:00:40.029: %SSH-5-ENABLED: SSH 1.99 has been enabled
+*Mar  1 00:00:41.125: %LINK-5-CHANGED: Interface GigabitEthernet0/1, changed state to administratively down
+*Mar  1 00:00:41.156: %LINK-5-CHANGED: Interface GigabitEthernet0/2, changed state to administratively down
+*Mar  1 00:00:41.193: %LINK-5-CHANGED: Interface GigabitEthernet0/3, changed state to administratively down
+*Mar  1 00:00:41.230: %LINK-5-CHANGED: Interface GigabitEthernet0/4, changed state to administratively down
+*Mar  1 00:00:41.245: %LINK-5-CHANGED: Interface GigabitEthernet0/5, changed state to administratively down
+*Mar  1 00:00:41.266: %LINK-5-CHANGED: Interface GigabitEthernet0/6, changed state to administratively down
+*Mar  1 00:00:41.298: %LINK-5-CHANGED: Interface GigabitEthernet0/7, changed state to administratively down
+*Mar  1 00:00:41.334: %LINK-5-CHANGED: Interface GigabitEthernet0/8, changed state to administratively down
+*Mar  1 00:00:41.413: %USB_CONSOLE-6-MEDIA_RJ45: Console media-type is RJ45.
+*Mar  1 00:00:41.413: %LINK-5-CHANGED: Interface GigabitEthernet0/10, changed state to administratively down
+*Mar  1 00:00:41.439: %LINK-5-CHANGED: Interface Vlan1, changed state to administratively down
+*Mar  1 00:03:49.858: %LINK-3-UPDOWN: Interface GigabitEthernet0/9, changed state to up
+*Mar  1 00:03:50.859: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/9, changed state to up
+itc-uvy-oob01#show clock
+*00:37:35.513 UTC Mon Mar 1 1993
+itc-uvy-oob01#show interfaces status
+
+Port      Name               Status       Vlan       Duplex  Speed Type
+Gi0/1     RESERVED controlle disabled     10           auto   auto 10/100/1000BaseTX
+Gi0/2     RESERVED controlle disabled     10           auto   auto 10/100/1000BaseTX
+Gi0/3     RESERVED controlle disabled     10           auto   auto 10/100/1000BaseTX
+Gi0/4     UNUSED held shut   disabled     1            auto   auto 10/100/1000BaseTX
+Gi0/5     UNUSED held shut   disabled     1            auto   auto 10/100/1000BaseTX
+Gi0/6     UNUSED held shut   disabled     1            auto   auto 10/100/1000BaseTX
+Gi0/7     UNUSED held shut   disabled     1            auto   auto 10/100/1000BaseTX
+Gi0/8     RESERVED PAW-01 T4 disabled     10           auto   auto 10/100/1000BaseTX
+Gi0/9     uplink to itc-uvy- connected    trunk      a-full a-1000 10/100/1000BaseTX
+Gi0/10    UNUSED held shut   disabled     1            auto   auto Not Present
+itc-uvy-oob01#show vlan brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gi0/4, Gi0/5, Gi0/6, Gi0/7
+                                                Gi0/10
+10   mgmt                             active    Gi0/1, Gi0/2, Gi0/3, Gi0/8
+1002 fddi-default                     act/unsup
+1003 token-ring-default               act/unsup
+1004 fddinet-default                  act/unsup
+1005 trnet-default                    act/unsup
+itc-uvy-oob01#show vtp status
+VTP Version capable             : 1 to 3
+VTP version running             : 1
+VTP Domain Name                 :
+VTP Pruning Mode                : Disabled
+VTP Traps Generation            : Disabled
+Device ID                       : <REMOVED>
+Configuration last modified by 0.0.0.0 at 3-1-93 00:18:14
+Local updater ID is 0.0.0.0 (no valid interface found)
+
+Feature VLAN:
+--------------
+VTP Operating Mode                : Server
+Maximum VLANs supported locally   : 1005
+Number of existing VLANs          : 6
+Configuration Revision            : 9
+MD5 digest                        : 0x0B 0x5C 0x1B 0x64 0x3D 0xBC 0x03 0x3C
+                                    0x6E 0x5D 0xAC 0x5A 0xA9 0xA3 0x1C 0xF7
+itc-uvy-oob01#show cdp neighbors
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone,
+                  D - Remote, C - CVTA, M - Two-port Mac Relay
+
+Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID
+itc-uvy-core01   Gig 0/9           154             R S I  WS-C3850- Gig 1/0/48

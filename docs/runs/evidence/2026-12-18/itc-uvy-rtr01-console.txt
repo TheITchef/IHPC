@@ -1,0 +1,209 @@
+! itc-uvy-rtr01 — console read-only session, 2026-12-18
+! Path: console, USB-to-RJ45 cable (cable 2), directly into the T470s, COM3 9600 8N1. Cable on rtr01 from 17:37.
+! WAN cable unplugged at both ends (decision D3). Sanitised: serials to last 4, public IP removed. Export notice cut, marked [...]
+! Raw copy: C:\IHPC-raw\2026-12-18\itc-uvy-rtr01-console.txt (not in the repository)
+
+itc-uvy-rtr01>terminal length 0
+itc-uvy-rtr01>show version
+Cisco IOS Software, C800 Software (C800-UNIVERSALK9-M), Version 15.4(3)M3, RELEASE SOFTWARE (fc2)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2015 by Cisco Systems, Inc.
+Compiled Fri 05-Jun-15 16:04 by prod_rel_team
+
+ROM: System Bootstrap, Version 15.4(1r)T1, RELEASE SOFTWARE (fc1)
+
+itc-uvy-rtr01 uptime is 51 minutes
+System returned to ROM by power-on
+System image file is "flash:c800-universalk9-mz.SPA.154-3.M3.bin"
+Last reload type: Normal Reload
+Last reload reason: power-on
+
+[...]
+
+Cisco C891F-K9 (revision 1.0) with 488524K/35763K bytes of memory.
+Processor board ID <REMOVED>E0EW
+1 FastEthernet interface
+9 Gigabit Ethernet interfaces
+1 Serial interface
+1 ISDN Basic Rate interface
+1 terminal line
+1 Virtual Private Network (VPN) Module
+DRAM configuration is 32 bits wide
+255K bytes of non-volatile configuration memory.
+250880K bytes of ATA System CompactFlash (Read/Write)
+
+
+License Info:
+
+License UDI:
+
+-------------------------------------------------
+Device#   PID                   SN
+-------------------------------------------------
+*1        C891F-K9              <REMOVED>E0EW
+
+License Information for 'c800'
+    License Level: advipservices   Type: Permanent
+    Next reboot license Level: advipservices
+
+
+Configuration register is 0x2102
+
+itc-uvy-rtr01>show inventory
+NAME: "C891F-K9", DESCR: "C891F-K9 chassis, Hw Serial#: <REMOVED>E0EW, Hw Revision: 1.0"
+PID: C891F-K9          , VID: V03, SN: <REMOVED>E0EW
+
+NAME: "C891F Mother board on Slot 0", DESCR: "C891F Mother board"
+PID: C891F-K9          , VID: V03, SN: <REMOVED>4RWB
+
+
+itc-uvy-rtr01>enable
+itc-uvy-rtr01#show running-config
+! Recorded in configs/network/itc-uvy-rtr01-running-config.txt
+
+itc-uvy-rtr01#show startup-config
+Using 2773 out of 262136 bytes
+!
+! Last configuration change at 18:09:06 UTC Tue Sep 22 2026
+! [...]
+! Compared line by line with the running-config (Claude, 2026-12-18): startup-config = running-config, except the header lines.
+
+
+itc-uvy-rtr01#show logging
+Syslog logging: enabled (0 messages dropped, 3 messages rate-limited, 0 flushes, 0 overruns, xml disabled, filtering disabled)
+
+No Active Message Discriminator.
+
+No Inactive Message Discriminator.
+
+
+    Console logging: level debugging, 45 messages logged, xml disabled,
+                     filtering disabled
+    Monitor logging: level debugging, 0 messages logged, xml disabled,
+                     filtering disabled
+    Buffer logging:  level debugging, 45 messages logged, xml disabled,
+                    filtering disabled
+    Exception Logging: size (8192 bytes)
+    Count and timestamp logging messages: disabled
+    Persistent logging: disabled
+
+No active filter modules.
+
+    Trap logging: level informational, 50 message lines logged
+        Logging Source-Interface:       VRF Name:
+
+Log Buffer (8192 bytes):
+
+*Jan  2 00:00:00.999: %IOS_LICENSE_IMAGE_APPLICATION-6-LICENSE_LEVEL: Module name = c800 Next reboot level = advipservices and License = advipservices
+*Dec 18 15:29:57.723: %VPN_HW-6-INFO_LOC: Crypto engine: onboard 0  State changed to: Initialized
+*Dec 18 15:29:57.723: %VPN_HW-6-INFO_LOC: Crypto engine: onboard 0  State changed to: Enabled
+*Dec 18 15:30:07.527: %CTS-6-ENV_DATA_START_STATE: Environment Data Download in start state
+*Dec 18 15:30:12.499: %LINEPROTO-5-UPDOWN: Line protocol on Interface VoIP-Null0, changed state to up
+*Dec 18 15:30:12.499: %LINEPROTO-5-UPDOWN: Line protocol on Interface BRI0, changed state to down
+*Dec 18 15:30:12.499: %LINEPROTO-5-UPDOWN: Line protocol on Interface BRI0:1, changed state to down
+*Dec 18 15:30:12.499: %LINEPROTO-5-UPDOWN: Line protocol on Interface BRI0:2, changed state to down
+*Dec 18 15:30:12.499: %LINK-3-UPDOWN: Interface GigabitEthernet8, changed state to up
+*Dec 18 15:30:12.499: %LINK-3-UPDOWN: Interface FastEthernet0, changed state to up
+*Dec 18 15:30:13.075: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan1, changed state to down
+*Dec 18 15:30:13.499: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet8, changed state to down
+*Dec 18 15:30:13.499: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0, changed state to up
+*Dec 18 15:30:15.307: %LINK-3-UPDOWN: Interface GigabitEthernet8, changed state to down
+*Dec 18 15:30:15.507: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0, changed state to down
+*Dec 18 15:30:16.507: %LINK-3-UPDOWN: Interface FastEthernet0, changed state to down
+*Dec 18 15:30:22.903: %LINK-5-CHANGED: Interface BRI0, changed state to administratively down
+*Dec 18 15:30:23.819: %LINEPROTO-5-UPDOWN: Line protocol on Interface NVI0, changed state to up
+*Dec 18 15:30:23.823: %SYS-5-CONFIG_I: Configured from memory by console
+*Dec 18 15:30:24.807: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan30, changed state to down
+*Dec 18 15:30:24.807: %LINK-5-CHANGED: Interface FastEthernet0, changed state to administratively down
+*Dec 18 15:30:24.807: %LINK-5-CHANGED: Interface GigabitEthernet0, changed state to administratively down
+*Dec 18 15:30:24.807: %LINK-5-CHANGED: Interface GigabitEthernet1, changed state to administratively down
+*Dec 18 15:30:24.807: %LINK-5-CHANGED: Interface GigabitEthernet2, changed state to administratively down
+*Dec 18 15:30:24.807: %LINK-5-CHANGED: Interface GigabitEthernet3, changed state to administratively down
+*Dec 18 15:30:24.807: %LINK-5-CHANGED: Interface GigabitEthernet4, changed state to administratively down
+*Dec 18 15:30:24.807: %LINK-5-CHANGED: Interface GigabitEthernet5, changed state to administratively down
+*Dec 18 15:30:24.807: %LINK-5-CHANGED: Interface GigabitEthernet6, changed state to administratively down
+*Dec 18 15:30:25.867: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0, changed state to down
+*Dec 18 15:30:25.867: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1, changed state to down
+*Dec 18 15:30:25.867: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet2, changed state to down
+*Dec 18 15:30:25.867: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet3, changed state to down
+*Dec 18 15:30:25.867: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet4, changed state to down
+*Dec 18 15:30:25.867: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet5, changed state to down
+*Dec 18 15:30:25.867: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet6, changed state to down
+*Dec 18 15:30:25.867: %LINK-5-CHANGED: Interface NVI0, changed state to administratively down
+*Dec 18 15:30:27.023: %LINEPROTO-5-UPDOWN: Line protocol on Interface NVI0, changed state to down
+*Dec 18 15:30:27.239: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet7, changed state to down
+*Dec 18 15:30:28.451: %SYS-5-RESTART: System restarted --
+Cisco IOS Software, C800 Software (C800-UNIVERSALK9-M), Version 15.4(3)M3, RELEASE SOFTWARE (fc2)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2015 by Cisco Systems, Inc.
+Compiled Fri 05-Jun-15 16:04 by prod_rel_team
+*Dec 18 15:30:28.911: %CRYPTO-6-ISAKMP_ON_OFF: ISAKMP is OFF
+*Dec 18 15:30:28.911: %CRYPTO-6-GDOI_ON_OFF: GDOI is OFF
+*Dec 18 15:30:31.855: %SYS-3-CPUHOG: Task is running for (2000)msecs, more than (2000)msecs (0/0),process = STILE PERIODIC TASK.
+-Traceback= 0xA245A5Cz 0x8B23BE8z 0x8B0ABB4z 0x8B09300z 0x8AFA938z 0x8AFACE0z 0x8AE58E8z 0x8AE4C14z 0x8AE4C9Cz 0x8AFAEA8z 0x5DD0600z 0x5DB7520z
+*Dec 18 15:33:28.123: %LINK-3-UPDOWN: Interface GigabitEthernet7, changed state to up
+*Dec 18 15:33:29.123: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet7, changed state to up
+*Dec 18 15:33:57.139: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan30, changed state to up
+itc-uvy-rtr01#show clock
+*16:21:43.299 UTC Fri Dec 18 2026
+itc-uvy-rtr01#show ip interface brief
+Interface                  IP-Address      OK? Method Status                Protocol
+Async3                     unassigned      YES unset  down                  down
+BRI0                       unassigned      YES NVRAM  administratively down down
+BRI0:1                     unassigned      YES unset  administratively down down
+BRI0:2                     unassigned      YES unset  administratively down down
+FastEthernet0              unassigned      YES NVRAM  administratively down down
+GigabitEthernet0           unassigned      YES unset  administratively down down
+GigabitEthernet1           unassigned      YES unset  administratively down down
+GigabitEthernet2           unassigned      YES unset  administratively down down
+GigabitEthernet3           unassigned      YES unset  administratively down down
+GigabitEthernet4           unassigned      YES unset  administratively down down
+GigabitEthernet5           unassigned      YES unset  administratively down down
+GigabitEthernet6           unassigned      YES unset  administratively down down
+GigabitEthernet7           unassigned      YES unset  up                    up
+GigabitEthernet8           unassigned      YES NVRAM  down                  down
+NVI0                       unassigned      YES unset  administratively down down
+Vlan1                      unassigned      YES unset  down                  down
+Vlan30                     10.30.0.2       YES NVRAM  up                    up
+itc-uvy-rtr01#show vlan-switch
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gi0, Gi1, Gi2, Gi3, Gi4, Gi5
+                                                Gi6
+10   MGMT                             active
+30   transit                          active    Gi7
+1002 fddi-default                     act/unsup
+1003 token-ring-default               act/unsup
+1004 fddinet-default                  act/unsup
+1005 trnet-default                    act/unsup
+
+VLAN Type  SAID       MTU   Parent RingNo BridgeNo Stp  BrdgMode Trans1 Trans2
+---- ----- ---------- ----- ------ ------ -------- ---- -------- ------ ------
+1    enet  100001     1500  -      -      -        -    -        1002   1003
+10   enet  100010     1500  -      -      -        -    -        0      0
+30   enet  100030     1500  -      -      -        -    -        0      0
+1002 fddi  101002     1500  -      -      -        -    -        1      1003
+1003 tr    101003     1500  1005   0      -        -    srb      1      1002
+1004 fdnet 101004     1500  -      -      1        ibm  -        0      0
+1005 trnet 101005     1500  -      -      1        ibm  -        0      0
+itc-uvy-rtr01#show vtp status
+VTP Version                     : 2
+Configuration Revision          : 2
+Maximum VLANs supported locally : 18
+Number of existing VLANs        : 7
+VTP Operating Mode              : Server
+VTP Domain Name                 :
+VTP Pruning Mode                : Disabled
+VTP V2 Mode                     : Disabled
+VTP Traps Generation            : Disabled
+MD5 digest                      : 0x80 0x31 0xEA 0x8A 0xC3 0x1F 0x24 0xF0
+Configuration last modified by <REMOVED: public IP> at 9-11-26 12:48:20
+Local updater ID is 10.30.0.2 on interface Vl30 (lowest numbered VLAN interface found)
+itc-uvy-rtr01#show cdp neighbors
+% CDP is not enabled
+itc-uvy-rtr01#exit
+
+itc-uvy-rtr01 con0 is now available
+
+Press RETURN to get started.

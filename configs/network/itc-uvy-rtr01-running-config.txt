@@ -1,0 +1,210 @@
+! itc-uvy-rtr01 — running-config as found, read 2026-12-18 ~17:39 by console (show running-config)
+! WAN cable unplugged (Gi8 down). Sanitised per Lab Asset Survey Run 2026-12-04, 6.2, and 2026-12-18, 6.2.
+! Serial in "license udi" shortened. Raw copy: C:\IHPC-raw\2026-12-18\ (not in the repository)
+!
+Building configuration...
+
+Current configuration : 2711 bytes
+!
+version 15.4
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname itc-uvy-rtr01
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+
+
+!
+!
+!
+!
+no ip domain lookup
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+cts logging verbose
+license udi pid C891F-K9 sn <REMOVED>E0EW
+!
+!
+!
+!
+!
+!
+no cdp run
+!
+!
+class-map type inspect match-any LAB-OUT
+ match protocol tcp
+ match protocol udp
+ match protocol icmp
+!
+policy-map type inspect INSIDE-TO-OUTSIDE
+ class type inspect LAB-OUT
+  inspect
+ class class-default
+  drop
+!
+zone security INSIDE
+zone security OUTSIDE
+zone-pair security IN-OUT source INSIDE destination OUTSIDE
+ service-policy type inspect INSIDE-TO-OUTSIDE
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface BRI0
+ no ip address
+ encapsulation hdlc
+ shutdown
+ isdn termination multidrop
+!
+interface FastEthernet0
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0
+ description UNUSED held shut
+ no ip address
+ shutdown
+!
+interface GigabitEthernet1
+ description UNUSED held shut
+ no ip address
+ shutdown
+!
+interface GigabitEthernet2
+ description UNUSED held shut
+ no ip address
+ shutdown
+!
+interface GigabitEthernet3
+ description UNUSED held shut
+ no ip address
+ shutdown
+!
+interface GigabitEthernet4
+ description UNUSED held shut
+ no ip address
+ shutdown
+!
+interface GigabitEthernet5
+ description UNUSED held shut
+ no ip address
+ shutdown
+!
+interface GigabitEthernet6
+ description UNUSED held shut
+ no ip address
+ shutdown
+!
+interface GigabitEthernet7
+ description transit to itc-uvy-core01
+ switchport access vlan 30
+ no ip address
+!
+interface GigabitEthernet8
+ ip address dhcp
+ ip nat outside
+ ip virtual-reassembly in
+ zone-member security OUTSIDE
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+!
+interface Vlan30
+ description transit to itc-uvy-core01
+ ip address 10.30.0.2 255.255.255.252
+ ip nat inside
+ ip virtual-reassembly in
+ zone-member security INSIDE
+!
+interface Async3
+ no ip address
+ encapsulation slip
+!
+ip forward-protocol nd
+no ip http server
+no ip http secure-server
+!
+!
+ip nat inside source list NAT-SRV interface GigabitEthernet8 overload
+ip route 10.20.0.0 255.255.255.0 10.30.0.1
+!
+ip access-list standard NAT-SRV
+ permit 10.20.0.0 0.0.0.255
+!
+!
+!
+control-plane
+!
+!
+mgcp behavior rsip-range tgcp-only
+mgcp behavior comedia-role none
+mgcp behavior comedia-check-media-src disable
+mgcp behavior comedia-sdp-force disable
+!
+mgcp profile default
+!
+!
+!
+!
+!
+!
+!
+line con 0
+ no modem enable
+line aux 0
+line 3
+ modem InOut
+ speed 115200
+ flowcontrol hardware
+line vty 0 4
+ login
+ transport input none
+!
+scheduler allocate 20000 1000
+!
+!
+!
+end
