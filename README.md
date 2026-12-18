@@ -4,8 +4,8 @@
 
 ## Status
 
-**Now** (updated 2026-12-18)
-Phase 1 · Next: CR-0004, apply the ACL fix to the network devices
+**Now** (updated 2026-12-18)\
+Phase 1 · Next: CR-0004, apply the ACL fix to the network devices\
 Blocked by: no VLAN 20 test host, no break-glass workstation
 
 | Phase | Progress | Status |
@@ -33,7 +33,7 @@ Blocked by: no VLAN 20 test host, no break-glass workstation
 <details>
 <summary><b>Phase 0 Governance</b> — closed</summary>
 
-Delivered: rules written before anything got plugged in. (Charter, Documentation Standard, Change Procedure.)
+Delivered: rules written before anything got plugged in. (Charter, Documentation Standard, Change Procedure.)\
 Known drift: the Master Document. Fixed by the board card "Repo structure and navigation".
 
 </details>
