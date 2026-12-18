@@ -40,11 +40,13 @@ kanban-plugin: board
 - [ ] [[Record the operating model in the repo]]
     - Why: the lighter operating model of 2026-11-06 lives only in the project instructions. The repo still names Operational Change Procedure 1.1 as the only rule.
     - Done when: a short governance note records the model, and the procedure points to it.
+    - Also (2026-12-18, PR #38 R6): the README Now block and phase ticks are updated at every card close, in the board commit on main.
 
 - [ ] [[Triage survey findings]]
     - Why: the asset survey (2026-12-04 to 12-18) recorded Findings 1-19 in its run records. Most are not yet on this board. Some belong to existing cards (CR-0004, network device hardening, VTP, Phase 1 Document Corrections).
     - Also: Finding 18 - note which servers start by themselves at the next power-on. Whether oob01 had a console session on 2026-12-03. PuTTY profile still has session logging on. Register 6.2 is stale: the rack was pushed back to its original place by the wall at about 21:00 on 2026-12-18 (unpowered, nothing unplugged; owner decision, no PR). Fix the line on the next register edit.
     - Done when: every finding is on a card or closed with a reason.
+    - Also (2026-12-18, PR #38 R7): build the findings register docs/findings.md, IDs FND-nnn. Then add "Open findings: N" to the README Now block.
 - [ ] [[T470s baseline hardening]]
     - Why: Finding 19 (2026-12-18). Hyper-V not enabled (needed for the PAW-01 VM, D7). Daily account is a local administrator. Computer name not to the itc-uvy- pattern. BitLocker stays with its own card (D8).
     - Done when: Hyper-V enabled, separate admin account, daily account standard user, name set, recorded in the register.
@@ -66,9 +68,6 @@ kanban-plugin: board
 
 ## WIP
 
-- [ ] [[README status page]]
-    - Why: the public README is from 2026-07-23 and says "Phase 1 — next". Decisions R1–R8 (2026-12-18).
-    - Done when: README has the Now block, the phase table with exit-criteria ticks, and links to the sources of truth.
 
 
 
@@ -78,6 +77,7 @@ kanban-plugin: board
 
 ## Done
 
+- [ ] [[README status page]] — Done 2026-12-18: PR #38, squash commit f2935b6. README is the status page; decisions R1–R8 in the PR.
 - [ ] [[Lab asset register and evidence baseline]] — Done 2026-12-18: PR #37, squash commit 5be3039. Register docs/asset-register.md v0.6; run records 2026-12-04, 12-11, 12-18; configs/network/. Open items moved to the cards "Triage survey findings" and "T470s baseline hardening"
 - [ ] [[Change-Management SOP 1.1 — scope, lifecycle by type, approval evidence]] — Cancelled: superseded by lighter operating model (2026-11-06); PR #33 closed unmerged
 - [ ] [[Retro Change Records — 10-02 disk swap, 10-06/07 rack work]]
