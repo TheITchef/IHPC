@@ -1,10 +1,10 @@
 # Lab Asset Survey Run 2026-12-18 — records the third survey session behind the lab asset register, as found.
 
-**Status:** Draft · **Version:** 0.2 · **Last updated:** 2026-12-18 · **Owner:** Ioannis Mintzivyris
+**Status:** Draft · **Version:** 0.3 · **Last updated:** 2026-12-18 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
-This record covers the third read-only survey session of the lab, on 2026-12-18. It holds a look-only check of the rack (Group 2) and the console reads of the three network devices (Group 3). Results go into the Lab Asset Register, versions 0.3 and 0.4. This record holds the method, the claims checked, the deviations and the findings.
+This record covers the third read-only survey session of the lab, on 2026-12-18. It holds a look-only check of the rack (Group 2), the console reads of the three network devices (Group 3), and, in Session 2 the same evening, the servers read by screen and KVM (Group 4). Results go into the Lab Asset Register, versions 0.3 and 0.4. This record holds the method, the claims checked, the deviations and the findings.
 
 ## 3. Scope
 
@@ -12,11 +12,12 @@ This record covers the third read-only survey session of the lab, on 2026-12-18.
 
 - Group 2: a look-only check of the rack with no power. Cord tension after the rack move, the lower PDU's outputs, the Perel socket numbers, server network ports, cables outside the patch panel, console equipment, KVM power, the screen mount, the rtr01 WAN cable.
 - Group 3: read-only console reads of itc-uvy-core01, itc-uvy-oob01 and itc-uvy-rtr01, with the rack powered.
+- Group 4 (Session 2): the four servers, read by screen and KVM. BIOS power-recovery setting, second power supply, leftover iDRAC configuration, ms01 disk model, cable tags at the server end.
 
 ### Out of scope
 
-- Any change to a device or cable. Fixing a finding becomes its own card.
-- The servers' firmware and settings (Group 4) and the T470s (Group 5).
+- Any change to a device or cable, except Planned change 1 (6.5). Fixing a finding becomes its own card.
+- The T470s (Group 5).
 
 ## 4. Dependencies
 
@@ -49,6 +50,7 @@ This record covers the third read-only survey session of the lab, on 2026-12-18.
   - itc-uvy-rtr01: 17:37 to 17:41. WAN cable unplugged at both ends, as found (decision D3).
 - **Commands, all read-only:** show version, show inventory, enable, show running-config, show startup-config, show logging, show clock, show interfaces status or show ip interface brief, show vlan brief or show vlan-switch, show vtp status, show cdp neighbors, exit. `terminal length 0` changes only the session.
 - **Power-off:** servers forced off 17:42 (Deviation 1). PDU-01 off 17:44. T470s back on home Wi-Fi 17:44.
+- **Session 2 open:** 18:11. Goal: Group 4.
 - **Raw console files:** one per device in the raw folder. The oob01 file also holds two copies of the core01 session ahead of the oob01 part, from a clipboard paste. Raw files are not edited.
 - **Device clocks are not set** (no time source, a Phase 1 deferral). core01 ran about 20 minutes ahead, rtr01 about 18 minutes behind, oob01 showed 1993. Device timestamps in the evidence are approximate.
 
@@ -99,6 +101,14 @@ All four servers powered on by themselves when PDU-01 was switched on. Decision 
 - **Risk:** low. The servers hold no data that IHPC depends on, and they are due to be wiped to baseline.
 - **What changes:** the decision written beforehand is followed, or changed explicitly and recorded at the time.
 
+**Planned change 1 (Session 2) — screen power cord put back.**
+- **As found** (18:17–18:20, look only): the screen's power inlet holds a Schuko cord, plug end free. The cord labelled "Screen" is in PDU-01-BAR2 outlet 4 (upper PDU, upper bar), screen end free. When the cords were swapped: not recorded (Finding 17).
+- **Change:** unplug the Schuko cord from the screen. Plug the cord labelled "Screen" into the screen. Nothing else is touched. The rack is not powered.
+- **As left:** screen on PDU-01-BAR2 outlet 4, as in register 6.5. Schuko cord parked: <WHERE>.
+- **Why:** the screen is needed to read the servers (Group 4).
+- **Backout:** put the Schuko cord back in the screen.
+- **Done at:** <TIME>.
+
 ### 6.6 Changes before this session
 
 - The mini-USB console cable moved from itc-uvy-core01 to itc-uvy-oob01 after 2026-10-08. When, and in which session: not in the repository.
@@ -141,12 +151,15 @@ Evidence: `configs/network/`.
 core01: version 1, revision 11. oob01: version 1, revision 9. rtr01: version 2, revision 2. The design says nothing about VTP. Belongs to the VTP and spanning-tree Backlog card.
 Evidence: `show vtp status` in the three evidence files.
 
+**Finding 17 — the screen's power cord was swapped without a record.**
+The cord labelled "Screen" was in PDU-01-BAR2 outlet 4, as the register says, but not in the screen. The screen held a Schuko cord with its plug free. This is why the screen stayed dark at power-on on 2026-12-18. The Schuko cord may be the test cable listed as a spare in register 6.14.
+Evidence: Planned change 1 (Session 2), 6.5.
+
 ### 6.8 Open items
 
-- The items still to survey are listed in the Lab Asset Register, 6.15.
+- The items still to survey are listed in the Lab Asset Register, 6.16.
 - Far ends marked "per tag" at the servers: not confirmed. The switch ports are shut down; confirm at the servers in Group 4.
 - Whether itc-uvy-oob01 had a console session on 2026-12-03: still unknown.
-- Why the screen stayed dark at power-on.
 
 ### 6.9 End state
 
@@ -163,7 +176,7 @@ Group 3: everything powered off (servers 17:42, PDU-01 17:44). Console cable 2 l
 
 ## 8. References
 
-- **Lab Asset Register** (`docs/asset-register.md`) — the results, version 0.3.
+- **Lab Asset Register** (`docs/asset-register.md`) — the results, version 0.4.
 - **Lab Asset Survey Run 2026-12-04** (`docs/runs/2026-12-04-lab-asset-survey.md`) — method, evidence rules, Findings 1 to 3.
 - **Lab Asset Survey Run 2026-12-11** (`docs/runs/2026-12-11-lab-asset-survey.md`) — Findings 4 to 9.
 - **Device Configuration 1.2** (`docs/design/device-configuration.md`) — the design checked in 6.4.
