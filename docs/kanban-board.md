@@ -41,6 +41,14 @@ kanban-plugin: board
     - Why: the lighter operating model of 2026-11-06 lives only in the project instructions. The repo still names Operational Change Procedure 1.1 as the only rule.
     - Done when: a short governance note records the model, and the procedure points to it.
 
+- [ ] [[Triage survey findings]]
+    - Why: the asset survey (2026-12-04 to 12-18) recorded Findings 1-19 in its run records. Most are not yet on this board. Some belong to existing cards (CR-0004, network device hardening, VTP, Phase 1 Document Corrections).
+    - Also: Finding 18 - note which servers start by themselves at the next power-on. Whether oob01 had a console session on 2026-12-03. PuTTY profile still has session logging on. Register 6.2 is stale: the rack was pushed back to its original place by the wall at about 21:00 on 2026-12-18 (unpowered, nothing unplugged; owner decision, no PR). Fix the line on the next register edit.
+    - Done when: every finding is on a card or closed with a reason.
+- [ ] [[T470s baseline hardening]]
+    - Why: Finding 19 (2026-12-18). Hyper-V not enabled (needed for the PAW-01 VM, D7). Daily account is a local administrator. Computer name not to the itc-uvy- pattern. BitLocker stays with its own card (D8).
+    - Done when: Hyper-V enabled, separate admin account, daily account standard user, name set, recorded in the register.
+
 
 ## Ready
 
@@ -49,6 +57,7 @@ kanban-plugin: board
     - Drift vs Device Configuration 1.2: core01 - web server on, vty lines open, MGMT-OUT ACL missing, Vlan1 not shut, no nonegotiate on Gi1/0/48. oob01 - web server on, vty lines open, Gi0/8 description. rtr01 - Gi8 description missing; leftover VLAN 10 to remove.
     - Next (superseded 2026-12-04, see Paused): write CR-0004 (normal change, all three devices, save config after) and review the plan before any work. Validation stays blocked by H1.
     - Paused 2026-12-04: waits for the card "Lab asset register and evidence baseline" (gate, decision 2026-12-04). The survey record v0.1 and the PuTTY logs of 26 Nov - 3 Dec were never committed, and the logs have gaps. They are not evidence. When this card resumes, each before state is read again by pasted console output, then CR-0004 is written.
+    - Gate closed 2026-12-18 (PR #37). Before states are now in configs/network/ (read 2026-12-18). Next: write CR-0004 from them.
 
 
 ## Priority
@@ -57,20 +66,7 @@ kanban-plugin: board
 
 ## WIP
 
-- [ ] [[Lab asset register and evidence baseline]]
-    - Why: the repo has no single verified list of what the lab holds. Phase 1 was built on assumed hardware (core01 recorded as 48T; the old inventory was wrong for 3 of 4 servers). Facts are spread over run records, chat and laptop logs. Decision 2026-12-04: this card is a gate. No build work, CR-0004 included, until it is done.
-    - In: one night survey of everything in the lab, recorded as found: the rack, every item, every data cable (both ends, label), every power cord (device to PDU outlet), PDUs, patch panel, spares, console cables, the T470s, the unmanaged WAN switch. Network devices and servers are powered and read. Nothing is re-plugged or changed.
-    - In: method. Claude asks one question at a time, the owner observes and answers. Console output is pasted in full; no session logs. Each block is saved on the branch and pushed before the next.
-    - In: docs/asset-register.md (type Register), a run record, sanitised outputs, and one running config file per network device. Serial numbers are shortened to the last four characters.
-    - Out: fixing any finding (each becomes a card). Any change to a device or cable.
-    - Done when: every item and every cable has a row; every fact has a date and an evidence pointer, or says unknown; no fact rests only on chat, memory or a laptop log; section 11 of the project instructions points to the register.
-    - Skill evidence: configuration management (CMDB). Q1: How do you know what is in your environment, and how do you keep that list accurate? Q2: You inherit an undocumented server room. What do you do in week one?
-    - Status 2026-12-04: card created. Next: night session in blocks - A physical walk-down, B switches, C router, D servers, E T470s, F close. Prep: monitor and keyboard for the servers, USB stick for the Dell exports.
-    - Handover 2026-12-04 21:15: Block A part 1 (power walk-down) done. Branch feature/lab-asset-register, commit d364c1c: docs/asset-register.md v0.1 and docs/runs/2026-12-04-lab-asset-survey.md v0.1. Deviation 1: screen power cable moved during the survey, recorded. Findings F1 (Perel strip daisy-chained, core01 has no power redundancy), F2 (T470s not encrypted), F3 (raw evidence single copy): cards not yet created. Open: both files lack a final newline, fix on next edit. Raw evidence: C:\IHPC-raw\2026-12-04\. Next: Block A part 2, starting with the rack make and model, then wall sockets, PDU-02 bars, data cables, patch panel, UPS, spares, console cables, T470s, WAN switch.
-    - Addendum 2026-12-04 21:40: run record v0.2, commit 0817836. Adds Deviation 2 (core01 power cords moved during the survey) and the 2026-12-03 power moves of the network devices. Open: correction rows for PAL entries 3 and 4; whether oob01 had a console session on 2026-12-03. Rule from tonight: the lab is do-not-touch unless a card or change record covers the action.
-    - Handover 2026-12-11 18:25: Block A part 2 done. Branch feature/lab-asset-register, commit 2c9a082: docs/asset-register.md v0.2 (verified date on every row, new evidence code S) and docs/runs/2026-12-11-lab-asset-survey.md v0.1 (rule: one run record per session date). The 12-04 open item on final newlines is fixed. Deviation 1 (12-11): rack moved forward during the survey, not reverted. Findings 4-8: one power feed and PDU-02 without input cord; esxi02 cabling differs from the design (LOM2 ends at PP05, LOM1 on oob01, iDRAC not cabled); PP23/24 front cords lead nowhere; mixed cable-tag conventions; Physical Port Map does not match the panel. Cards not yet created. Raw evidence: C:\IHPC-raw\2026-12-11\. Open: whether the rack goes back by the wall; where the PDU-02 input cord is. Next: Block A part 3 - U30 shelf items, UPS, spares, console cables and USB hub, loose grey USB cable, T470s, unmanaged WAN switch.
-    - Handover 2026-12-18 18:10: Session 1 done (Groups 1-3). Branch feature/lab-asset-register, commits 11bd9d2 and 78ece70: register v0.4, run record 2026-12-11 v0.2, run record 2026-12-18 v0.2, configs/network/ (running configs of core01, oob01, rtr01), docs/runs/evidence/2026-12-18/, Privileged Access Log rows 5-7 (row 5 = today 16:54-17:44, rows 6-7 correct entries 3 and 4). Deviation 1: servers kept running for link checks, then forced off with a long press (D5 said short press). Findings 9-16 not yet on the board. Card scope correction: the WAN switch is managed (Finding 9), not unmanaged. Raw evidence: C:\IHPC-raw\2026-12-11\ and C:\IHPC-raw\2026-12-18\. Open: register 6.16 (servers incl. BIOS power recovery and per-tag far ends, T470s, PDU-02 cord and output numbers, spare cable bags, WAN switch socket, console cable makes, screen dark at power-on); whether oob01 had a session on 2026-12-03; PuTTY profile still has session logging on. Next: Session 2 - Group 4, servers via screen and KVM; check first why the screen stayed dark.
-    - Handover 2026-12-18 20:10: Session 2 done (Group 4, servers). Branch feature/lab-asset-register, commits 81de022, 5aa48fd, 9f6b2d7: register v0.5 (6.16 Servers), run record 2026-12-18 v0.4. Planned change 1: screen cord put back on PDU-01-BAR2 outlet 4. Findings 17 (screen cord swapped, no record) and 18 (servers set to Last, yet most started after a long-press off). Per-tag ends: no tag at the server end; confirm by link state under CR-0004. Raw photos: C:\IHPC-raw\2026-12-18\. Open: register 6.17 (T470s, PDU-02 cord and output numbers, spare cable bags, WAN switch socket, console cable makes); Finding 18 check at next power-on; oob01 session on 2026-12-03; PuTTY logging still on. Next: Session 3 - finish 6.17, then PR, squash-merge, card closed.
+
 
 ## Review
 
@@ -78,6 +74,7 @@ kanban-plugin: board
 
 ## Done
 
+- [ ] [[Lab asset register and evidence baseline]] — Done 2026-12-18: PR #37, squash commit 5be3039. Register docs/asset-register.md v0.6; run records 2026-12-04, 12-11, 12-18; configs/network/. Open items moved to the cards "Triage survey findings" and "T470s baseline hardening"
 - [ ] [[Change-Management SOP 1.1 — scope, lifecycle by type, approval evidence]] — Cancelled: superseded by lighter operating model (2026-11-06); PR #33 closed unmerged
 - [ ] [[Retro Change Records — 10-02 disk swap, 10-06/07 rack work]]
 - [ ] [[Operational Change Procedure 1.1 — backout choices and point of no return]]
