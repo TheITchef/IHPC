@@ -1,10 +1,10 @@
 # Lab Asset Survey Run 2026-12-18 — records the third survey session behind the lab asset register, as found.
 
-**Status:** Draft · **Version:** 0.3 · **Last updated:** 2026-12-18 · **Owner:** Ioannis Mintzivyris
+**Status:** Draft · **Version:** 0.4 · **Last updated:** 2026-12-18 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
-This record covers the third read-only survey session of the lab, on 2026-12-18. It holds a look-only check of the rack (Group 2), the console reads of the three network devices (Group 3), and, in Session 2 the same evening, the servers read by screen and KVM (Group 4). Results go into the Lab Asset Register, versions 0.3 and 0.4. This record holds the method, the claims checked, the deviations and the findings.
+This record covers the third read-only survey session of the lab, on 2026-12-18. It holds a look-only check of the rack (Group 2), the console reads of the three network devices (Group 3), and, in Session 2 the same evening, the servers read by screen and KVM (Group 4). Results go into the Lab Asset Register, versions 0.3 to 0.5. This record holds the method, the claims checked, the deviations and the findings.
 
 ## 3. Scope
 
@@ -52,6 +52,9 @@ This record covers the third read-only survey session of the lab, on 2026-12-18.
 - **Power-off:** servers forced off 17:42 (Deviation 1). PDU-01 off 17:44. T470s back on home Wi-Fi 17:44.
 - **Session 2 open:** 18:11. Goal: Group 4.
 - **Session 2 power plan** (agreed before power-on, replaces D5 for this session): switch on PDU-01; read the power supply lights; one short press on each server so it shuts down cleanly; then one server at a time: power on, open setup, read, exit without saving, long press to switch off (no operating system is running in setup); PDU-01 off at the end.
+- **Session 2 times:** cable tags read 18:39. PDU-01 on 18:43. Servers that started were shut down with a short press; the power supply lights were read after that, at 18:47 (the plan had them before). Reads: itc-uvy-dc01 18:52–18:56, off 18:57. Pause 18:57–19:15 (PDU-01 on, all servers off). itc-uvy-esxi01 to 19:28, off 19:29. itc-uvy-esxi02 19:40–19:43, off 19:44. itc-uvy-ms01 19:48–19:59, off 20:01. PDU-01 off about 20:03.
+- **Session 2 photos:** screen photos of the iDRAC and Smart Storage Administrator pages in the raw folder. They show full service tags and serials: never in the repository.
+- **Console sessions in Session 2:** none. No Privileged Access Log row: the T470s was not connected to the lab.
 - **Raw console files:** one per device in the raw folder. The oob01 file also holds two copies of the core01 session ahead of the oob01 part, from a clipboard paste. Raw files are not edited.
 - **Device clocks are not set** (no time source, a Phase 1 deferral). core01 ran about 20 minutes ahead, rtr01 about 18 minutes behind, oob01 showed 1993. Device timestamps in the evidence are approximate.
 
@@ -66,7 +69,7 @@ The sanitising rules of the 2026-12-04 run, 6.2, stand. From this session, these
 
 ### 6.3 Results
 
-Recorded in the Lab Asset Register v0.3: 6.4, 6.5, 6.6, 6.10, 6.11, 6.12, 6.13 and 6.14. Group 3: register v0.4, 6.15, with the configs and evidence files listed in 5.
+Recorded in the Lab Asset Register v0.3: 6.4, 6.5, 6.6, 6.10, 6.11, 6.12, 6.13 and 6.14. Group 3: register v0.4, 6.15, with the configs and evidence files listed in 5. Group 4: register v0.5, 6.16, and the notes in 6.10.
 
 Certificate bodies are cut from the configs. They are public data, not secrets, and add only length. Startup configs are not stored: each was compared line by line with its running config and matched (header lines and certificate storage aside). The comparison is noted in each evidence file.
 
@@ -89,6 +92,10 @@ Certificate bodies are cut from the configs. They are public data, not secrets, 
 | rtr01 Gi8 description "WAN to ISP" | Device Configuration 1.2, 6.2 | No description | **Different** (Finding 15) |
 | rtr01 internal switch holds VLAN 30 only | Device Configuration 1.2, 6.2 | VLANs 1, 10 "MGMT" and 30. VLAN 10 has no ports | **Different** (Finding 15) |
 | A server booting on its own is pressed off with a short press | Decision D5, 2026-12-11 | All four booted; kept running, then forced off with a long press | Not followed (Deviation 1) |
+| itc-uvy-dc01 iDRAC: LAN enabled, 10.10.99.2, name `idrac-dc01` | Rack Inventory Verification Run, Finding 2 | Same. Shares LOM1, static, DHCP off | Confirmed, unchanged |
+| itc-uvy-esxi02 iDRAC: address 192.168.0.196, name `itc-uvy-idrac-prx-01` | Rack Inventory Verification Run, Finding 3 | Name the same. DHCP on; unused static fields hold 10.0.10.4. The 2026-10-02 address was most likely a DHCP lease (not proven) | **Different** in detail; leftover config confirmed |
+| itc-uvy-esxi01 and itc-uvy-esxi02: supply 2 not powered | Rack Inventory Verification Run, Finding 4 | Supply 2 light green on both, and on itc-uvy-ms01 | **Different**: now powered (cords added under CR-0002) |
+| itc-uvy-ms01 disk: Samsung 870 EVO 1 TB | Old inventory, in the Rack Inventory Verification Run | "ATA Samsung SSD 870", 1 TB. EVO not shown; firmware prefix points to EVO | Confirmed as far as shown |
 
 ### 6.5 Deviations
 
@@ -156,6 +163,10 @@ Evidence: `show vtp status` in the three evidence files.
 The cord labelled "Screen" was in PDU-01-BAR2 outlet 4, as the register says, but not in the screen. The screen held a Schuko cord with its plug free. This is why the screen stayed dark at power-on on 2026-12-18. The Schuko cord may be the test cable listed as a spare in register 6.14.
 Evidence: Planned change 1 (Session 2), 6.5.
 
+**Finding 18 — the servers' power-on behaviour does not match their setting as read.**
+All four are set to return to their last state (Last / Restore Last Power State). They were switched off with a long press at 17:42, before PDU-01 went off at 17:44. Yet most of them started by themselves when PDU-01 came on at 18:43 (owner, uncertain which). Either a long press does not count as "off" for this setting, or the observation is wrong. Not yet explained. Check at the next power-on: note which servers start.
+Evidence: register 6.16.
+
 ### 6.8 Open items
 
 - The items still to survey are listed in the Lab Asset Register, 6.16.
@@ -163,6 +174,8 @@ Evidence: Planned change 1 (Session 2), 6.5.
 - Whether itc-uvy-oob01 had a console session on 2026-12-03: still unknown.
 
 ### 6.9 End state
+
+Session 2: all four servers off (last at 20:01). PDU-01 off at about 20:03. No setting was saved on any server. The screen is now powered from PDU-01-BAR2 outlet 4 (Planned change 1). The Schuko cord is in a spare cable bag. The rack stays forward from the wall.
 
 Group 2: the lab was left as found. Nothing was plugged, unplugged or switched.
 
@@ -177,9 +190,10 @@ Group 3: everything powered off (servers 17:42, PDU-01 17:44). Console cable 2 l
 
 ## 8. References
 
-- **Lab Asset Register** (`docs/asset-register.md`) — the results, version 0.4.
+- **Lab Asset Register** (`docs/asset-register.md`) — the results, versions 0.3 to 0.5.
 - **Lab Asset Survey Run 2026-12-04** (`docs/runs/2026-12-04-lab-asset-survey.md`) — method, evidence rules, Findings 1 to 3.
 - **Lab Asset Survey Run 2026-12-11** (`docs/runs/2026-12-11-lab-asset-survey.md`) — Findings 4 to 9.
+- **Rack Inventory Verification Run** (`docs/runs/2026-10-02-rack-inventory-verification.md`) — server hardware and Findings 2 to 4, checked in 6.4.
 - **Device Configuration 1.2** (`docs/design/device-configuration.md`) — the design checked in 6.4.
 - **2026-09-18 validation run** (`docs/runs/2026-09-18-phase1-validation-run.md`) — Finding 1, the ACL direction.
 - **Privileged Access Log** (`docs/runs/privileged-access-log.md`) — the baseline checked in 6.4.

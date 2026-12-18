@@ -1,12 +1,12 @@
 # Lab Asset Register — lists every item in the lab, where it is, how it is connected, and the evidence for each fact.
 
-**Status:** Draft · **Version:** 0.4 · **Last updated:** 2026-12-18 · **Owner:** Ioannis Mintzivyris
+**Status:** Draft · **Version:** 0.5 · **Last updated:** 2026-12-18 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
 This register is the single list of what the lab holds. Each row is one item or one connection. Each fact carries an evidence code and the date it was verified, or says "unknown".
 
-Version 0.1 covered the power distribution, read on 2026-12-04. Version 0.2 added the rack, the rack elevation, the wall sockets, the lower PDU's bars, the peripherals, the KVM switch, the patch panel and the data cables that pass through it, read on 2026-12-11. Version 0.3 adds the U30 shelf contents, the spare disks, the WAN switch and the backup disk (owner answers and label photos, 2026-12-11 evening). It also adds the server network ports, the cables outside the patch panel, the console equipment and the lower PDU's outputs, read on 2026-12-18. Version 0.4 adds the three network devices, read by console later the same day (6.15). The items still to survey are listed in 6.16.
+Version 0.1 covered the power distribution, read on 2026-12-04. Version 0.2 added the rack, the rack elevation, the wall sockets, the lower PDU's bars, the peripherals, the KVM switch, the patch panel and the data cables that pass through it, read on 2026-12-11. Version 0.3 adds the U30 shelf contents, the spare disks, the WAN switch and the backup disk (owner answers and label photos, 2026-12-11 evening). It also adds the server network ports, the cables outside the patch panel, the console equipment and the lower PDU's outputs, read on 2026-12-18. Version 0.4 adds the three network devices, read by console later the same day (6.15). Version 0.5 adds the servers, read by screen and KVM that evening (6.16). The items still to survey are listed in 6.17.
 
 ## 3. Scope
 
@@ -36,7 +36,8 @@ None.
 - Items outside the rack (6.12) and console equipment (6.13).
 - Spares (6.14).
 - Network devices (6.15).
-- Not yet surveyed (6.16).
+- Servers (6.16).
+- Not yet surveyed (6.17).
 
 ## 6. Detailed content
 
@@ -131,7 +132,7 @@ Perel sockets carry no numbers (R, 2026-12-18). Their order is seen with the fee
 
 Both power supplies of itc-uvy-core01 are PWR-C1-715WAC, each with a cord connected (L, 2026-12-11).
 
-Cords were traced with the rack powered off. Whether each supply powers up is not checked here. On 2026-12-18, after the rack move, no cord was taut or partly out of its socket (R, look only).
+Cords were traced with the rack powered off. Whether each server supply powers up: see 6.16. On 2026-12-18, after the rack move, no cord was taut or partly out of its socket (R, look only).
 
 ### 6.6 Peripherals
 
@@ -139,7 +140,7 @@ All peripherals sit on the retractable tray at U16–U17.
 
 | Item | Make and model | Part number | Serial | Connected to | Power | Evidence | Verified |
 |---|---|---|---|---|---|---|---|
-| Screen | Acer CB242Y, version CB242Y smiprx, 24 inch. 100–240 V, 1.0 A. Made March 2023. Stands on the tray floor. Stayed dark when PDU-01 was switched on (2026-12-18); cause not checked | UM.QB2EE.007 | ending 8539 | KVM VGA OUT | PDU-01-BAR2 outlet 4 | R, L | 2026-12-18 |
+| Screen | Acer CB242Y, version CB242Y smiprx, 24 inch. 100–240 V, 1.0 A. Made March 2023. Stands on the tray floor. Stayed dark when PDU-01 was switched on on 2026-12-18: its power cord was not in the screen (Lab Asset Survey Run 2026-12-18, Finding 17). Cord put back the same evening (Planned change 1) | UM.QB2EE.007 | ending 8539 | KVM VGA OUT | PDU-01-BAR2 outlet 4, cord labelled "Screen" | R, L | 2026-12-18 |
 | Keyboard | Deltaco TB-53, wired. 5 V DC | Unknown | None on label | KVM, USB | From the KVM | R, L | 2026-12-11 |
 | Mouse | Dell, wired. Model on the label: MS111-P (as far as legible) | 011D3V | PPID ending 01RT | KVM, USB | From the KVM | R, L | 2026-12-11 |
 | KVM switch | Yinker 4 Port USB KVM Switch, VGA | Unknown | Unknown | See 6.7 | No adapter. Powered over USB from the connected servers | R, L, S | 2026-12-18 |
@@ -210,8 +211,8 @@ Read at the back of each server, look only. The far end is the patch panel port 
 - itc-uvy-ms01 has no add-in network card; embedded ports only (R, 2026-12-18).
 - itc-uvy-dc01: iDRAC Express. No dedicated iDRAC port and no remote console (S, 2026-12-11).
 - Count check: the servers hold 9 network cables, and the patch panel rear holds 9 server tags. No server cable bypasses the patch panel, by count (R, 2026-12-18).
-- All four servers powered on by themselves when PDU-01 was switched on (R, 2026-12-18). Their BIOS power-recovery setting is not read yet.
-- The switch ports facing the servers are shut down by configuration (6.15), so link state cannot confirm the "per tag" ends yet.
+- No server cable carries a tag at the server end (R, 2026-12-18). The "per tag" ends are not confirmed. They were not traced by hand (hooks and velcro). The switch ports facing the servers are shut down by configuration (6.15). Confirm by link state when the ports are enabled under CR-0004.
+- Power-on behaviour: see 6.16.
 
 ### 6.11 Data cables outside the patch panel
 
@@ -255,7 +256,7 @@ The WAN switch has a web management interface. Its settings and password are unk
 | SD-04 | Kingston A400, 480 GB SATA SSD, 2.5 inch. Removed from itc-uvy-dc01 under CR-0001 | SA400S37/480G | ending 0A01 (as far as legible) | U30 shelf | L, S | 2026-12-11 |
 | VGA cable | One spare VGA cable | — | — | U30 shelf | S | 2026-12-11 |
 | RACK STUDS box | "RACK STUDS Series II DUO" box | — | — | U30 shelf | L, S | 2026-12-11 |
-| Power cable | The test cable that powered the screen until about 20:45 on 2026-12-04 | — | — | Parked. Exact place: unknown | R | 2026-12-04 |
+| Power cable | Schuko cord taken out of the screen on 2026-12-18 (Lab Asset Survey Run 2026-12-18, Planned change 1). Probably the test cable that powered the screen until about 20:45 on 2026-12-04 | — | — | In a spare cable bag | R, S | 2026-12-18 |
 | Spare cable bags | Bags of spare cables. Holds the rtr01 WAN cable (6.11). Contents: not listed | — | — | Not recorded | S | 2026-12-18 |
 
 ### 6.15 Network devices
@@ -278,16 +279,31 @@ Links found up on 2026-12-18:
 
 All other switch ports are shut down by configuration.
 
-### 6.16 Not yet surveyed
+### 6.16 Servers
 
-- The servers: itc-uvy-dc01, itc-uvy-esxi01, itc-uvy-esxi02, itc-uvy-ms01. Includes their BIOS power-recovery setting and the far ends marked "per tag" in 6.9 and 6.10.
+Hardware (CPU, memory, disk controllers, disks, BIOS and BMC firmware, operating system) is in the Rack Inventory Verification Run, 6.2, read on 2026-10-02. The owner states it is unchanged (S, 2026-12-11). Network ports: 6.10. Power cords: 6.5.
+
+Read on 2026-12-18 by screen and KVM, look only. Nothing was saved. Lab Asset Survey Run 2026-12-18, Session 2.
+
+| Server | Power-recovery setting | Power supplies | BMC network | Evidence | Verified |
+|---|---|---|---|---|---|
+| itc-uvy-dc01 | Last (AC Power Recovery) | One supply, slot 2 empty (2026-10-02) | iDRAC8 Express, shares LOM1. NIC enabled. IPv4 static 10.10.99.2/24, gateway 10.10.99.1, DHCP off. Name `idrac-dc01`. DNS registration off. Leftover from before IHPC | R | 2026-12-18 |
+| itc-uvy-esxi01 | Last (AC Power Recovery) | Two. Both lights green with PDU-01 on | Not read. 2026-10-02: no address, default name | R | 2026-12-18 |
+| itc-uvy-esxi02 | Last (AC Power Recovery) | Two. Both lights green with PDU-01 on | iDRAC7, dedicated port, no cable (6.10). NIC enabled. DHCP on. Unused static fields hold 10.0.10.4/24, gateway 10.0.10.1. Name `itc-uvy-idrac-prx-01`. Auto config domain name on. DNS registration off. Leftover from before IHPC | R | 2026-12-18 |
+| itc-uvy-ms01 | Restore Last Power State (Automatic Power-On) | Two. Both lights green with PDU-01 on | Not read. 2026-10-02: dedicated port, no IPv4 address | R | 2026-12-18 |
+
+- **Last** means the server returns to the state it was in when power was cut: on if it was running, off if it was off.
+- itc-uvy-ms01 disk, read in Smart Storage Administrator: model string "ATA Samsung SSD 870", 1 TB SATA SSD, Port 1I : Box 1 : Bay 2. Status OK. Firmware SVT03B6Q. Serial ending 014K. The screen does not say EVO or QVO; the firmware prefix SVT points to the 870 EVO (R, 2026-12-18).
+- When PDU-01 was switched on at 18:43 on 2026-12-18, most servers started by themselves. Which ones: not noted (S, uncertain). They had been switched off with a long press before PDU-01 was last switched off (17:42 and 17:44).
+
+### 6.17 Not yet surveyed
+
 - The T470s.
 - Where the PDU-02 input cord is.
 - The PDU-02 output numbers.
 - The contents of the spare cable bags, and where the bags are.
 - Which wall socket powers the WAN switch.
 - The makes of the two console cables.
-- Why the screen stayed dark on 2026-12-18.
 
 ## 7. Acceptance criteria
 
@@ -295,7 +311,7 @@ All other switch ports are shut down by configuration.
 - Every fact has an evidence code and a verified date, or says unknown.
 - No fact rests only on chat, memory or a laptop log.
 - No full serial number, password, key, MAC address or public IP address appears.
-- Section 6.16 is empty.
+- Section 6.17 is empty.
 
 ## 8. References
 
