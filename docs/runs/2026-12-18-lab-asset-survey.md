@@ -51,6 +51,7 @@ This record covers the third read-only survey session of the lab, on 2026-12-18.
 - **Commands, all read-only:** show version, show inventory, enable, show running-config, show startup-config, show logging, show clock, show interfaces status or show ip interface brief, show vlan brief or show vlan-switch, show vtp status, show cdp neighbors, exit. `terminal length 0` changes only the session.
 - **Power-off:** servers forced off 17:42 (Deviation 1). PDU-01 off 17:44. T470s back on home Wi-Fi 17:44.
 - **Session 2 open:** 18:11. Goal: Group 4.
+- **Session 2 power plan** (agreed before power-on, replaces D5 for this session): switch on PDU-01; read the power supply lights; one short press on each server so it shuts down cleanly; then one server at a time: power on, open setup, read, exit without saving, long press to switch off (no operating system is running in setup); PDU-01 off at the end.
 - **Raw console files:** one per device in the raw folder. The oob01 file also holds two copies of the core01 session ahead of the oob01 part, from a clipboard paste. Raw files are not edited.
 - **Device clocks are not set** (no time source, a Phase 1 deferral). core01 ran about 20 minutes ahead, rtr01 about 18 minutes behind, oob01 showed 1993. Device timestamps in the evidence are approximate.
 
@@ -104,10 +105,10 @@ All four servers powered on by themselves when PDU-01 was switched on. Decision 
 **Planned change 1 (Session 2) — screen power cord put back.**
 - **As found** (18:17–18:20, look only): the screen's power inlet holds a Schuko cord, plug end free. The cord labelled "Screen" is in PDU-01-BAR2 outlet 4 (upper PDU, upper bar), screen end free. When the cords were swapped: not recorded (Finding 17).
 - **Change:** unplug the Schuko cord from the screen. Plug the cord labelled "Screen" into the screen. Nothing else is touched. The rack is not powered.
-- **As left:** screen on PDU-01-BAR2 outlet 4, as in register 6.5. Schuko cord parked: <WHERE>.
+- **As left:** screen on PDU-01-BAR2 outlet 4, as in register 6.5. Schuko cord parked in a spare cable bag.
 - **Why:** the screen is needed to read the servers (Group 4).
 - **Backout:** put the Schuko cord back in the screen.
-- **Done at:** <TIME>.
+- **Done at:** about 18:34.
 
 ### 6.6 Changes before this session
 
@@ -158,7 +159,7 @@ Evidence: Planned change 1 (Session 2), 6.5.
 ### 6.8 Open items
 
 - The items still to survey are listed in the Lab Asset Register, 6.16.
-- Far ends marked "per tag" at the servers: not confirmed. The switch ports are shut down; confirm at the servers in Group 4.
+- Far ends marked "per tag": no server cable carries a tag at the server end (R, 18:39, look only). Not confirmed. Not traced by hand (hooks and velcro; owner decision 18:40). Confirm by link state when the ports are enabled under CR-0004.
 - Whether itc-uvy-oob01 had a console session on 2026-12-03: still unknown.
 
 ### 6.9 End state
