@@ -1,18 +1,18 @@
 # Lab Asset Register — lists every item in the lab, where it is, how it is connected, and the evidence for each fact.
 
-**Status:** Draft · **Version:** 0.2 · **Last updated:** 2026-12-11 · **Owner:** Ioannis Mintzivyris
+**Status:** Draft · **Version:** 0.3 · **Last updated:** 2026-12-18 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
 This register is the single list of what the lab holds. Each row is one item or one connection. Each fact carries an evidence code and the date it was verified, or says "unknown".
 
-Version 0.1 covered the power distribution, read on 2026-12-04. Version 0.2 adds the rack, the rack elevation, the wall sockets, the lower PDU's bars, the peripherals, the KVM switch, the patch panel and the data cables that pass through it. These were read on 2026-12-11. The items still to survey are listed in 6.11.
+Version 0.1 covered the power distribution, read on 2026-12-04. Version 0.2 added the rack, the rack elevation, the wall sockets, the lower PDU's bars, the peripherals, the KVM switch, the patch panel and the data cables that pass through it, read on 2026-12-11. Version 0.3 adds the U30 shelf contents, the spare disks, the WAN switch and the backup disk (owner answers and label photos, 2026-12-11 evening). It also adds the server network ports, the cables outside the patch panel, the console equipment and the lower PDU's outputs, read on 2026-12-18. The items still to survey are listed in 6.15.
 
 ## 3. Scope
 
 ### In scope
 
-- Every item in the lab: rack, devices, power distribution, cabling, patch panel, spares, console cables, the T470s and the unmanaged WAN switch.
+- Every item in the lab: rack, devices, power distribution, cabling, patch panel, spares, console cables, the T470s and the WAN switch.
 - Every data cable and every power cord, both ends.
 
 ### Out of scope
@@ -20,6 +20,7 @@ Version 0.1 covered the power distribution, read on 2026-12-04. Version 0.2 adds
 - Device configuration. Running configs live in `configs/network/`.
 - How the survey was done, deviations and findings. Those live in the run records (see 8).
 - The target design. This register states what is there, not what should be there.
+- The home electrical installation, including the fuses behind the wall sockets (owner decision, 2026-12-11).
 
 ## 4. Dependencies
 
@@ -31,14 +32,17 @@ None.
 - Power distribution items (6.4) and power connections (6.5).
 - Peripherals (6.6) and KVM connections (6.7).
 - The patch panel (6.8) and the data paths through it (6.9).
-- Spares (6.10).
-- Not yet surveyed (6.11).
+- Server network ports (6.10) and data cables outside the patch panel (6.11).
+- Items outside the rack (6.12) and console equipment (6.13).
+- Spares (6.14).
+- Not yet surveyed (6.15).
 
 ## 6. Detailed content
 
 ### 6.1 How to read this register
 
 - **Serial numbers** show the last four characters only. Full values are held with the raw evidence, outside the repository. Dell PPIDs follow the same rule.
+- **Asset IDs** (for example SD-01) are given where two items cannot be told apart by the last four serial characters.
 - **Evidence codes** say how a fact was read:
   - **R** — owner reading at the rack.
   - **L** — label photo, held with the raw evidence.
@@ -51,13 +55,13 @@ None.
 - **LOM** — a network port built into the server board.
 - **KVM switch** — keyboard-video-mouse switch: one keyboard, screen and mouse shared by several servers.
 - **PP** — the patch panel. "Rear" is the side facing the back of the rack.
-- Device names are as identified by the owner. Each device's identity is confirmed when it is read (survey blocks B to D).
+- Device names are as identified by the owner. Each device's identity is confirmed when it is read by console or screen.
 
 ### 6.2 Rack
 
 | Item | Make and model | Part number | Serial | Height | Location | Evidence | Verified |
 |---|---|---|---|---|---|---|---|
-| Rack | HP 10642 G2. Label: "ASSY, RACK 10642G2", Rev C. Made 2006-09-22 | 383573-001 | ending 01D7 | 42U | Moved forward from the wall on 2026-12-11 (Lab Asset Survey Run 2026-12-11, Deviation 1) | L, R | 2026-12-11 |
+| Rack | HP 10642 G2. Label: "ASSY, RACK 10642G2", Rev C. Made 2006-09-22 | 383573-001 | ending 01D7 | 42U | Moved forward from the wall on 2026-12-11 (Lab Asset Survey Run 2026-12-11, Deviation 1). Still forward | L, R | 2026-12-18 |
 
 The rack was bought used. Height is read from the rail numbers.
 
@@ -71,30 +75,32 @@ The rack was bought used. Height is read from the rail numbers.
 | U34 | Patch panel (Digitus, 24 ports) | R | 2026-12-11 |
 | U33 | itc-uvy-core01 (Cisco Catalyst 3850 48 PoE). Network module slot holds a blank: no uplink module | N, L | 2026-12-11 |
 | U32 | Shelf, supporting itc-uvy-core01 | N | 2026-12-11 |
-| U30 | Shelf. Holds a "RACK STUDS Series II DUO" box and two items with barcode labels, not yet identified | N, L | 2026-12-11 |
-| U16–U17 | Retractable tray. Holds all peripherals (6.6) | N, R | 2026-12-11 |
+| U30 | Shelf. Holds a "RACK STUDS Series II DUO" box, spare disks SD-01 to SD-04 and one spare VGA cable (6.14). Nothing else | N, L, S | 2026-12-11 |
+| U16–U17 | Retractable tray. Holds all peripherals (6.6). The screen stands on the tray floor; it is not mounted to the rack | N, R | 2026-12-18 |
 | U14 | itc-uvy-esxi01 (Dell PowerEdge R620) | N | 2026-12-11 |
 | U13 | itc-uvy-esxi02 (Dell PowerEdge R620) | N | 2026-12-11 |
 | U12 | itc-uvy-ms01 (HPE ProLiant DL360 Gen9) | N | 2026-12-11 |
 | U2–U11 | itc-uvy-dc01 (Dell PowerEdge T330, tower), standing on the rack floor | N | 2026-12-11 |
 
-U units not listed are empty. Where the screen arm is mounted: unknown.
+U units not listed are empty.
 
 ### 6.4 Power distribution items
 
 | Item | Make and model | Part number | Serial | Location | Fed from | State as found | Evidence | Verified |
 |---|---|---|---|---|---|---|---|---|
 | PDU-01 (upper PDU) | HP Modular PDU Control Unit, series EO4504. 16 A, 200–240 VAC, single phase | 228481-006 (spares 417583-001) | ending 0863 | Rack, left side, vertical, upper | Upper socket of the double wall socket behind the rack. Schuko input cord | Input cord connected. Switch off (2026-12-04) | R, L | 2026-12-11 |
-| PDU-02 (lower PDU) | Same as PDU-01 | 228481-006 (spares 417583-001) | ending 0867 | Rack, left side, vertical, lower | Nothing | **No input cord attached.** Switch off (2026-12-04) | R, L | 2026-12-11 |
+| PDU-02 (lower PDU) | Same as PDU-01 | 228481-006 (spares 417583-001) | ending 0867 | Rack, left side, vertical, lower | Nothing | **No input cord attached.** Switch off (2026-12-04). The cord was removed some months ago, possibly during the CR-0002/CR-0003 work (2026-10-06/07) (S, uncertain). Where the cord is: unknown | R, L, S | 2026-12-18 |
 | PDU-01-BAR1 | HP Modular PDU Extension Bar, series HSTNR-PS03. 7 outlets, 10 A per outlet, 16 A total | 411273-002 (spares 417585-001) | None on label | Rack, left side, lower of the two PDU-01 bars | PDU-01 output 1 | 6 of 7 outlets used | R, L | 2026-12-04 |
 | PDU-01-BAR2 | Same as PDU-01-BAR1 | 411273-002 (spares 417585-001) | None on label | Rack, left side, upper of the two PDU-01 bars | PDU-01 output 2 | 4 of 7 outlets used | R, L | 2026-12-04 |
-| PDU-02-BAR1 | Same as PDU-01-BAR1 | 411273-002 (spares 417585-001) | None on label | Rack, left side, lower of the two PDU-02 bars | PDU-02. Which output: unknown | All 7 outlets empty | R, L | 2026-12-11 |
-| PDU-02-BAR2 | Same as PDU-01-BAR1 | 411273-002 (spares 417585-001) | None on label | Rack, left side, upper of the two PDU-02 bars, at about U19 | PDU-02. Which output: unknown | All 7 outlets empty | R, L | 2026-12-11 |
-| Perel strip | Perel EBP08PDU rack strip. 8 Schuko sockets. 16 A, 230 V, 3680 W max. Sticker "PO.1336294" | Unknown | Unknown | U38, rear, facing into the rack | PDU-01-BAR2 outlet 3 | 3 sockets used | R, L | 2026-12-04 |
-| Double wall socket behind the rack | White, surface-mounted, two sockets one above the other, low on the wall. Fed by a surface conduit from below | — | — | Wall behind the rack | Building wiring. Which fuse: unknown | Upper: PDU-01. Lower: empty | R, L | 2026-12-11 |
-| Wall power strip | Make and model: unknown | Unknown | Unknown | Outside the rack | Another wall socket near the rack. Which fuse: unknown | Unplugged from the wall | R | 2026-12-11 |
+| PDU-02-BAR1 | Same as PDU-01-BAR1 | 411273-002 (spares 417585-001) | None on label | Rack, left side, lower of the two PDU-02 bars | PDU-02, right output seen from the rear of the PDU. Output number: not read | All 7 outlets empty | R, L | 2026-12-18 |
+| PDU-02-BAR2 | Same as PDU-01-BAR1 | 411273-002 (spares 417585-001) | None on label | Rack, left side, upper of the two PDU-02 bars, at about U19 | PDU-02, left output seen from the rear of the PDU. Output number: not read | All 7 outlets empty | R, L | 2026-12-18 |
+| Perel strip | Perel EBP08PDU rack strip. 8 Schuko sockets, no socket numbers printed. 16 A, 230 V, 3680 W max. Sticker "PO.1336294" | Unknown | Unknown | U38, rear, facing into the rack | PDU-01-BAR2 outlet 3 | 3 sockets used | R, L | 2026-12-18 |
+| Double wall socket behind the rack | White, surface-mounted, two sockets one above the other, low on the wall. Fed by a surface conduit from below | — | — | Wall behind the rack | Building wiring (out of scope, see 3) | Upper: PDU-01. Lower: empty | R, L | 2026-12-11 |
+| Wall power strip | Make and model: unknown | Unknown | Unknown | Outside the rack | Another wall socket near the rack (out of scope, see 3) | Unplugged from the wall | R | 2026-12-11 |
 
 The PDU input cords were IEC 60309 (blue, industrial) plugs when the rack was bought. They were replaced with Schuko plugs before IHPC existed (S).
+
+There is no UPS in the lab, and none is planned (S, 2026-12-11). The UPS named in the Rack Inventory Verification Run, 6.2, is stale.
 
 ### 6.5 Power connections
 
@@ -119,11 +125,11 @@ The PDU input cords were IEC 60309 (blue, industrial) plugs when the rack was bo
 | Perel strip | 3rd from left | itc-uvy-esxi01 | PSU 2 | R | 2026-12-04 |
 | Wall power strip | — | Keyboard LED bar | — | R | 2026-12-04 |
 
-Perel socket order is seen with the feed cable entering at the right end. Exact socket numbers: unknown.
+Perel sockets carry no numbers (R, 2026-12-18). Their order is seen with the feed cable entering at the right end.
 
 Both power supplies of itc-uvy-core01 are PWR-C1-715WAC, each with a cord connected (L, 2026-12-11).
 
-Cords were traced with the rack powered off. Whether each supply powers up is not checked here.
+Cords were traced with the rack powered off. Whether each supply powers up is not checked here. On 2026-12-18, after the rack move, no cord was taut or partly out of its socket (R, look only).
 
 ### 6.6 Peripherals
 
@@ -131,10 +137,10 @@ All peripherals sit on the retractable tray at U16–U17.
 
 | Item | Make and model | Part number | Serial | Connected to | Power | Evidence | Verified |
 |---|---|---|---|---|---|---|---|
-| Screen | Acer CB242Y, version CB242Y smiprx, 24 inch. 100–240 V, 1.0 A. Made March 2023 | UM.QB2EE.007 | ending 8539 | KVM VGA OUT | PDU-01-BAR2 outlet 4 | R, L | 2026-12-04 |
+| Screen | Acer CB242Y, version CB242Y smiprx, 24 inch. 100–240 V, 1.0 A. Made March 2023. Stands on the tray floor | UM.QB2EE.007 | ending 8539 | KVM VGA OUT | PDU-01-BAR2 outlet 4 | R, L | 2026-12-18 |
 | Keyboard | Deltaco TB-53, wired. 5 V DC | Unknown | None on label | KVM, USB | From the KVM | R, L | 2026-12-11 |
 | Mouse | Dell, wired. Model on the label: MS111-P (as far as legible) | 011D3V | PPID ending 01RT | KVM, USB | From the KVM | R, L | 2026-12-11 |
-| KVM switch | Yinker 4 Port USB KVM Switch, VGA | Unknown | Unknown | See 6.7 | Unknown | R, L | 2026-12-11 |
+| KVM switch | Yinker 4 Port USB KVM Switch, VGA | Unknown | Unknown | See 6.7 | No adapter. Powered over USB from the connected servers | R, L, S | 2026-12-18 |
 | Keyboard LED bar | Light for the keyboard. Make and model: unknown | Unknown | Unknown | — | Wall power strip (unplugged) | R | 2026-12-11 |
 
 ### 6.7 KVM connections
@@ -158,7 +164,7 @@ All peripherals sit on the retractable tray at U16–U17.
 
 Read each row as one path: the rear cable, the patch panel port, then the front cord. Rear cables carry tags. Front cords carry no tags and were followed by eye.
 
-"Per tag" means the far end was not checked at the device. It is checked when the device is read (survey blocks B to D). Switch port numbers are the numbers printed on the front of the switch. The interface names are confirmed in blocks B and C.
+"Per tag" means the far end was not followed to the device. Rear cables run through hooks and are held with velcro, so they cannot be followed by eye (R, 2026-12-18). Each "per tag" end is confirmed by link state when the device is powered and read. Switch port numbers are the numbers printed on the front of the switch. The interface names are confirmed when the switches are read.
 
 | PP port | Rear tag | Rear far end | Front cord to | Evidence | Verified |
 |---|---|---|---|---|---|
@@ -177,29 +183,86 @@ Read each row as one path: the rear cable, the patch panel port, then the front 
 | 24 | Nothing | Nothing | itc-uvy-core01 port 24 | N, R | 2026-12-11 |
 | 6–9, 11, 12, 16, 18–20, 22 | Nothing | Nothing | Nothing | N | 2026-12-11 |
 
-Other server management ports:
+### 6.10 Server network ports
 
-- itc-uvy-esxi02 iDRAC: no cable connected (R, 2026-12-11).
-- itc-uvy-dc01: iDRAC Express. No dedicated iDRAC port and no remote console. Two LAN ports (S, 2026-12-11).
+Read at the back of each server, look only. The far end is the patch panel port from 6.9.
 
-### 6.10 Spares
+| Server | Port | Cable | Far end | Evidence | Verified |
+|---|---|---|---|---|---|
+| itc-uvy-esxi01 | LOM1 | Yes | PP01 (per tag) | R | 2026-12-18 |
+| itc-uvy-esxi01 | LOM2 | Yes | PP02 (per tag) | R | 2026-12-18 |
+| itc-uvy-esxi01 | LOM3, LOM4 | No | — | R | 2026-12-18 |
+| itc-uvy-esxi01 | Add-in network card, ports 1–4 | No | — | R | 2026-12-18 |
+| itc-uvy-esxi01 | iDRAC | Yes | PP13 (per tag) | R | 2026-12-18 |
+| itc-uvy-esxi02 | LOM1 | Yes | PP14 (traced) | R | 2026-12-18 |
+| itc-uvy-esxi02 | LOM2 | Yes | PP05 (traced) | R | 2026-12-18 |
+| itc-uvy-esxi02 | LOM3, LOM4 | No | — | R | 2026-12-18 |
+| itc-uvy-esxi02 | iDRAC | No | — | R | 2026-12-18 |
+| itc-uvy-ms01 | LOM1 | Yes | PP03 (per tag) | R | 2026-12-18 |
+| itc-uvy-ms01 | LOM2 | Yes | PP04 (per tag) | R | 2026-12-18 |
+| itc-uvy-ms01 | LOM3, LOM4 | No | — | R | 2026-12-18 |
+| itc-uvy-ms01 | iLO | Yes | PP15 (per tag) | R | 2026-12-18 |
+| itc-uvy-dc01 | LAN port 1 | Yes | PP10 (per tag) | R | 2026-12-18 |
+| itc-uvy-dc01 | LAN port 2 | No | — | R | 2026-12-18 |
 
-| Item | Description | Location | Evidence | Verified |
-|---|---|---|---|---|
-| Power cable | The test cable that powered the screen until about 20:45 on 2026-12-04 | Parked. Exact place: unknown | R | 2026-12-04 |
+- itc-uvy-ms01 has no add-in network card; embedded ports only (R, 2026-12-18).
+- itc-uvy-dc01: iDRAC Express. No dedicated iDRAC port and no remote console (S, 2026-12-11).
+- Count check: the servers hold 9 network cables, and the patch panel rear holds 9 server tags. No server cable bypasses the patch panel, by count (R, 2026-12-18).
 
-### 6.11 Not yet surveyed
+### 6.11 Data cables outside the patch panel
 
-- The two items with barcode labels and the RACK STUDS box on the U30 shelf.
-- The UPS named in the Rack Inventory Verification Run, 6.2.
-- Spare disks, spare cables, console cables, the USB console hub.
-- Data cables that do not pass through the patch panel, including a loose grey cable with a USB end seen on the floor in front of the rack.
-- The T470s.
-- The unmanaged WAN switch.
-- Which fuse feeds the double wall socket behind the rack, and which feeds the other wall socket.
-- Where the screen arm is mounted.
+| Cable | End A | End B | Tag | Evidence | Verified |
+|---|---|---|---|---|---|
+| oob01 port 8 cable | itc-uvy-oob01 port 8, plugged in | Loose in the rack. The PAW-01 connection point | Not read | R | 2026-12-18 |
+| core01 port 40 cable | itc-uvy-core01 port 40, plugged in | Loose. A Lenovo RJ45-to-USB-C network adapter is attached. Probably a test cable from earlier lab iterations (S) | None | R, S | 2026-12-18 |
+| rtr01 WAN cable | Not connected. itc-uvy-rtr01 port 8 has no cable | Not connected | Not read | S | 2026-12-18 |
+
+The rtr01 WAN cable was unplugged at both ends on a date not recorded, possibly 2026-12-03 (S, uncertain, 2026-12-11). It is now somewhere in the spare cable bags and has not been identified (S, 2026-12-18).
+
+### 6.12 Items outside the rack
+
+| Item | Make and model | Part number | Serial | Location | Connections | Evidence | Verified |
+|---|---|---|---|---|---|---|---|
+| WAN switch | D-Link DGS-1100-08V2, smart managed switch, 8 ports. H/W A1, F/W 1.00.003 on the label. Own 5 V DC 1 A adapter | EGS110008V2E.A1E | ending 2914 | Owner's computer desk | Port 1: WAN from the provider. Port 2: home router. Ports 3–8: empty. Which wall socket its adapter uses: unknown | L, S | 2026-12-11 |
+| Backup disk (ST750) | Seagate FreeAgent GoFlex, 750 GB, USB external hard disk | 9ZF2NA-500 | ending 1P4G | Owner's computer desk | None | L, S | 2026-12-11 |
+| USB hub | Deltaco, 4 ports, USB 2.0. Model: not read | Unknown | Unknown | Owner's computer desk. Connected only for console sessions | None | S | 2026-12-18 |
+
+The WAN switch has a web management interface. Its settings and password are unknown (Lab Asset Survey Run 2026-12-11, Finding 9).
+
+### 6.13 Console equipment
+
+| Item | Make and model | Location | State as found | Evidence | Verified |
+|---|---|---|---|---|---|
+| Console cable, USB to mini-USB | Not read | In the rack | Mini-USB end in itc-uvy-oob01's mini-USB console port. USB end loose | R | 2026-12-18 |
+| Console cable, USB to RJ45 (light blue) | Not read | In the rack | Both ends free | R | 2026-12-18 |
+
+- itc-uvy-oob01 has two console ports: mini-USB and RJ45 (S, 2026-12-18).
+- No console cable is attached to itc-uvy-core01 or itc-uvy-rtr01 (R, 2026-12-18).
+- The Privileged Access Log calls the mini-USB cable "cable 1". "Cable 2" is the cable used for the RJ45 console sessions in its entries 3 and 4: the USB-to-RJ45 cable.
+
+### 6.14 Spares
+
+| Item | Description | Part number | Serial | Location | Evidence | Verified |
+|---|---|---|---|---|---|---|
+| SD-01 | Dell AL13SEB300 (Toshiba), 300 GB SAS 6 Gb/s, 10K, 2.5 inch. DP/N 0MTV7G. F/W DE08. Made 2013-10-12 | HDEBC03DAA51 | ending FRD6 | U30 shelf | L | 2026-12-11 |
+| SD-02 | Dell MBF2300RC (Toshiba), 300 GB SAS 6 Gb/s, 10K, 2.5 inch. DP/N 0740Y7. F/W DA06. Made 2011-06-27 | CA07173-B20300DE | ending 92G0 | U30 shelf | L | 2026-12-11 |
+| SD-03 | Same as SD-01. Full serial differs from SD-01 | HDEBC03DAA51 | ending FRD6 | U30 shelf | L | 2026-12-11 |
+| SD-04 | Kingston A400, 480 GB SATA SSD, 2.5 inch. Removed from itc-uvy-dc01 under CR-0001 | SA400S37/480G | ending 0A01 (as far as legible) | U30 shelf | L, S | 2026-12-11 |
+| VGA cable | One spare VGA cable | — | — | U30 shelf | S | 2026-12-11 |
+| RACK STUDS box | "RACK STUDS Series II DUO" box | — | — | U30 shelf | L, S | 2026-12-11 |
+| Power cable | The test cable that powered the screen until about 20:45 on 2026-12-04 | — | — | Parked. Exact place: unknown | R | 2026-12-04 |
+| Spare cable bags | Bags of spare cables. Holds the rtr01 WAN cable (6.11). Contents: not listed | — | — | Not recorded | S | 2026-12-18 |
+
+### 6.15 Not yet surveyed
+
 - The network devices: itc-uvy-core01, itc-uvy-oob01, itc-uvy-rtr01.
-- The servers: itc-uvy-dc01, itc-uvy-esxi01, itc-uvy-esxi02, itc-uvy-ms01. Includes the far ends marked "per tag" in 6.9.
+- The servers: itc-uvy-dc01, itc-uvy-esxi01, itc-uvy-esxi02, itc-uvy-ms01. Includes the far ends marked "per tag" in 6.9 and 6.10.
+- The T470s.
+- Where the PDU-02 input cord is.
+- The PDU-02 output numbers.
+- The contents of the spare cable bags, and where the bags are.
+- Which wall socket powers the WAN switch.
+- The makes of the two console cables.
 
 ## 7. Acceptance criteria
 
@@ -207,13 +270,15 @@ Other server management ports:
 - Every fact has an evidence code and a verified date, or says unknown.
 - No fact rests only on chat, memory or a laptop log.
 - No full serial number, password, key, MAC address or public IP address appears.
-- Section 6.11 is empty.
+- Section 6.15 is empty.
 
 ## 8. References
 
 - **Lab Asset Survey Run 2026-12-04** (`docs/runs/2026-12-04-lab-asset-survey.md`) — Block A part 1: method, evidence rules, deviations and findings.
-- **Lab Asset Survey Run 2026-12-11** (`docs/runs/2026-12-11-lab-asset-survey.md`) — Block A part 2: deviations and findings.
+- **Lab Asset Survey Run 2026-12-11** (`docs/runs/2026-12-11-lab-asset-survey.md`) — Block A part 2, and the owner answers of that evening: deviations and findings.
+- **Lab Asset Survey Run 2026-12-18** (`docs/runs/2026-12-18-lab-asset-survey.md`) — the look-only check of the rack and the network device reads.
 - **Physical Port Map** (`docs/design/physical-port-map.md`) — the design the data paths in 6.9 are checked against.
+- **Privileged Access Log** (`docs/runs/privileged-access-log.md`) — console cable names, 6.13.
 - **Rack Inventory Verification Run** — the server survey of 2026-10-02.
 - **CR-0002 Rack power cabling** — the power rework of 2026-10-06/07.
 - **Documentation Standard** — type Register.

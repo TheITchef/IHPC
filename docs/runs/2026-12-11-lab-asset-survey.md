@@ -1,6 +1,6 @@
 # Lab Asset Survey Run 2026-12-11 — records the second survey session behind the lab asset register, as found.
 
-**Status:** Draft · **Version:** 0.1 · **Last updated:** 2026-12-11 · **Owner:** Ioannis Mintzivyris
+**Status:** Draft · **Version:** 0.2 · **Last updated:** 2026-12-18 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -111,6 +111,21 @@ Orientation, PP05, PP14 and PP18 differ (see 6.3). Belongs to the card "Phase 1 
 ### 6.8 End state
 
 The rack was left as found, except Deviation 1. No device was powered on. Nothing was plugged or unplugged.
+
+### 6.9 Owner answers, evening of 2026-12-11
+
+Added 2026-12-18. After the session, in the evening of 2026-12-11, the owner answered the open questions of Block A part 3 and photographed labels. Photos: `C:\IHPC-raw\2026-12-11\`. The results are in the Lab Asset Register v0.3: the U30 shelf (6.3), the spare disks SD-01 to SD-04 (6.14), the WAN switch and the backup disk (6.12). There is no UPS (6.4).
+
+**Changes before this session**, from owner statements:
+
+- The PDU-02 input cord was removed some months ago, possibly during the CR-0002/CR-0003 work (2026-10-06/07) (uncertain). Where the cord is: unknown. The 2026-12-04 reading "both PDUs had input cords plugged in" was most likely a misread. This closes the PDU-02 claim in 6.3: the rack move did not cause it.
+- The itc-uvy-rtr01 WAN cable was unplugged at both ends. itc-uvy-rtr01 port 8 has no cable. Date unknown, possibly 2026-12-03 (uncertain). Privileged Access Log entry 3 does not record it.
+
+**Changes during the evening:** the spare disks SD-01 to SD-04 were taken from the U30 shelf to the desk for the label photos, and put back on the U30 shelf right after.
+
+**Finding 9 — the WAN switch is a managed switch, not unmanaged.**
+It is a D-Link DGS-1100-08V2 smart managed switch with a web management interface. Its settings and password are unknown. Its factory default management address, 10.90.90.90/8, overlaps the lab's 10.x addressing. It sits in the internet path of both the lab and the home network. The repository is wrong wherever it says "unmanaged switch".
+Evidence: register 6.12.
 
 ## 7. Acceptance criteria
 
