@@ -1,0 +1,121 @@
+! itc-uvy-oob01 — running-config as found, read 2026-12-18 ~17:25 by console (show running-config)
+! Sanitised per Lab Asset Survey Run 2026-12-04, 6.2, and 2026-12-18, 6.2. Nothing secret was present.
+! Certificate body cut (public data). Raw copy: C:\IHPC-raw\2026-12-18\ (not in the repository)
+!
+Building configuration...
+
+Current configuration : 3462 bytes
+!
+version 12.2
+no service pad
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname itc-uvy-oob01
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+!
+no aaa new-model
+system mtu routing 1500
+!
+!
+!
+!
+crypto pki trustpoint TP-self-signed-452501376
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-452501376
+ revocation-check none
+ rsakeypair TP-self-signed-452501376
+!
+!
+crypto pki certificate chain TP-self-signed-452501376
+ certificate self-signed 01
+  <CERTIFICATE BODY CUT: public certificate data, not a secret>
+  quit
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+spanning-tree vlan 1-4094 priority 28672
+!
+!
+!
+!
+vlan internal allocation policy ascending
+!
+!
+!
+interface GigabitEthernet0/1
+ description RESERVED controllers iDRAC-iLO activate when servers introduced
+ switchport access vlan 10
+ switchport mode access
+ shutdown
+!
+interface GigabitEthernet0/2
+ description RESERVED controllers iDRAC-iLO activate when servers introduced
+ switchport access vlan 10
+ switchport mode access
+ shutdown
+!
+interface GigabitEthernet0/3
+ description RESERVED controllers iDRAC-iLO activate when servers introduced
+ switchport access vlan 10
+ switchport mode access
+ shutdown
+!
+interface GigabitEthernet0/4
+ description UNUSED held shut
+ shutdown
+!
+interface GigabitEthernet0/5
+ description UNUSED held shut
+ shutdown
+!
+interface GigabitEthernet0/6
+ description UNUSED held shut
+ shutdown
+!
+interface GigabitEthernet0/7
+ description UNUSED held shut
+ shutdown
+!
+interface GigabitEthernet0/8
+ description RESERVED PAW-01 T470 activate on break-glass connect
+ switchport access vlan 10
+ switchport mode access
+ shutdown
+!
+interface GigabitEthernet0/9
+ description uplink to itc-uvy-core01
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 10
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface GigabitEthernet0/10
+ description UNUSED held shut
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+ip http server
+ip http secure-server
+!
+ip sla enable reaction-alerts
+!
+!
+!
+line con 0
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+end

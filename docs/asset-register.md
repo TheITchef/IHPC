@@ -1,12 +1,12 @@
 # Lab Asset Register — lists every item in the lab, where it is, how it is connected, and the evidence for each fact.
 
-**Status:** Draft · **Version:** 0.3 · **Last updated:** 2026-12-18 · **Owner:** Ioannis Mintzivyris
+**Status:** Draft · **Version:** 0.4 · **Last updated:** 2026-12-18 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
 This register is the single list of what the lab holds. Each row is one item or one connection. Each fact carries an evidence code and the date it was verified, or says "unknown".
 
-Version 0.1 covered the power distribution, read on 2026-12-04. Version 0.2 added the rack, the rack elevation, the wall sockets, the lower PDU's bars, the peripherals, the KVM switch, the patch panel and the data cables that pass through it, read on 2026-12-11. Version 0.3 adds the U30 shelf contents, the spare disks, the WAN switch and the backup disk (owner answers and label photos, 2026-12-11 evening). It also adds the server network ports, the cables outside the patch panel, the console equipment and the lower PDU's outputs, read on 2026-12-18. The items still to survey are listed in 6.15.
+Version 0.1 covered the power distribution, read on 2026-12-04. Version 0.2 added the rack, the rack elevation, the wall sockets, the lower PDU's bars, the peripherals, the KVM switch, the patch panel and the data cables that pass through it, read on 2026-12-11. Version 0.3 adds the U30 shelf contents, the spare disks, the WAN switch and the backup disk (owner answers and label photos, 2026-12-11 evening). It also adds the server network ports, the cables outside the patch panel, the console equipment and the lower PDU's outputs, read on 2026-12-18. Version 0.4 adds the three network devices, read by console later the same day (6.15). The items still to survey are listed in 6.16.
 
 ## 3. Scope
 
@@ -35,7 +35,8 @@ None.
 - Server network ports (6.10) and data cables outside the patch panel (6.11).
 - Items outside the rack (6.12) and console equipment (6.13).
 - Spares (6.14).
-- Not yet surveyed (6.15).
+- Network devices (6.15).
+- Not yet surveyed (6.16).
 
 ## 6. Detailed content
 
@@ -48,6 +49,7 @@ None.
   - **L** — label photo, held with the raw evidence.
   - **N** — owner's handwritten note, photographed, held with the raw evidence.
   - **S** — owner statement, not yet checked against the device.
+  - **C** — console output from the device, sanitised copy in `docs/runs/evidence/`.
 - **Verified** says when the fact was last read. When a fact is read again, only the date changes.
 - **U** — rack unit, 44.5 mm of rack height. Positions are read from the numbers printed on the rails.
 - **PDU** — power distribution unit: the rack unit that takes wall power and feeds the devices.
@@ -137,7 +139,7 @@ All peripherals sit on the retractable tray at U16–U17.
 
 | Item | Make and model | Part number | Serial | Connected to | Power | Evidence | Verified |
 |---|---|---|---|---|---|---|---|
-| Screen | Acer CB242Y, version CB242Y smiprx, 24 inch. 100–240 V, 1.0 A. Made March 2023. Stands on the tray floor | UM.QB2EE.007 | ending 8539 | KVM VGA OUT | PDU-01-BAR2 outlet 4 | R, L | 2026-12-18 |
+| Screen | Acer CB242Y, version CB242Y smiprx, 24 inch. 100–240 V, 1.0 A. Made March 2023. Stands on the tray floor. Stayed dark when PDU-01 was switched on (2026-12-18); cause not checked | UM.QB2EE.007 | ending 8539 | KVM VGA OUT | PDU-01-BAR2 outlet 4 | R, L | 2026-12-18 |
 | Keyboard | Deltaco TB-53, wired. 5 V DC | Unknown | None on label | KVM, USB | From the KVM | R, L | 2026-12-11 |
 | Mouse | Dell, wired. Model on the label: MS111-P (as far as legible) | 011D3V | PPID ending 01RT | KVM, USB | From the KVM | R, L | 2026-12-11 |
 | KVM switch | Yinker 4 Port USB KVM Switch, VGA | Unknown | Unknown | See 6.7 | No adapter. Powered over USB from the connected servers | R, L, S | 2026-12-18 |
@@ -177,7 +179,7 @@ Read each row as one path: the rear cable, the patch panel port, then the front 
 | 13 | ESXI01-IDRAC | itc-uvy-esxi01 iDRAC (per tag) | itc-uvy-oob01 port 1 | N | 2026-12-11 |
 | 14 | ESXI02-LOM1 | itc-uvy-esxi02 LOM1 (traced) | itc-uvy-oob01 port 2 | N, R | 2026-12-11 |
 | 15 | MS-01-iLO | itc-uvy-ms01 iLO (per tag) | itc-uvy-oob01 port 3 | N | 2026-12-11 |
-| 17 | 3560 PORT 9 | itc-uvy-oob01 port 9 (per tag) | itc-uvy-core01 port 48 | N | 2026-12-11 |
+| 17 | 3560 PORT 9 | itc-uvy-oob01 Gi0/9 (confirmed by CDP, 6.15) | itc-uvy-core01 Gi1/0/48 (confirmed by CDP) | N, C | 2026-12-18 |
 | 21 | 3850 PORT 46 | itc-uvy-rtr01 port 7, green cable (traced) | itc-uvy-core01 port 46 | N, R | 2026-12-11 |
 | 23 | Nothing | Nothing | itc-uvy-core01 port 23 | N, R | 2026-12-11 |
 | 24 | Nothing | Nothing | itc-uvy-core01 port 24 | N, R | 2026-12-11 |
@@ -208,6 +210,8 @@ Read at the back of each server, look only. The far end is the patch panel port 
 - itc-uvy-ms01 has no add-in network card; embedded ports only (R, 2026-12-18).
 - itc-uvy-dc01: iDRAC Express. No dedicated iDRAC port and no remote console (S, 2026-12-11).
 - Count check: the servers hold 9 network cables, and the patch panel rear holds 9 server tags. No server cable bypasses the patch panel, by count (R, 2026-12-18).
+- All four servers powered on by themselves when PDU-01 was switched on (R, 2026-12-18). Their BIOS power-recovery setting is not read yet.
+- The switch ports facing the servers are shut down by configuration (6.15), so link state cannot confirm the "per tag" ends yet.
 
 ### 6.11 Data cables outside the patch panel
 
@@ -239,6 +243,7 @@ The WAN switch has a web management interface. Its settings and password are unk
 - itc-uvy-oob01 has two console ports: mini-USB and RJ45 (S, 2026-12-18).
 - No console cable is attached to itc-uvy-core01 or itc-uvy-rtr01 (R, 2026-12-18).
 - The Privileged Access Log calls the mini-USB cable "cable 1". "Cable 2" is the cable used for the RJ45 console sessions in its entries 3 and 4: the USB-to-RJ45 cable.
+- Cable 2 worked on the RJ45 console port of all three network devices, directly in the T470s, as COM3 at 9600 baud (C, 2026-12-18). Cable 1 is untested.
 
 ### 6.14 Spares
 
@@ -253,16 +258,36 @@ The WAN switch has a web management interface. Its settings and password are unk
 | Power cable | The test cable that powered the screen until about 20:45 on 2026-12-04 | — | — | Parked. Exact place: unknown | R | 2026-12-04 |
 | Spare cable bags | Bags of spare cables. Holds the rtr01 WAN cable (6.11). Contents: not listed | — | — | Not recorded | S | 2026-12-18 |
 
-### 6.15 Not yet surveyed
+### 6.15 Network devices
 
-- The network devices: itc-uvy-core01, itc-uvy-oob01, itc-uvy-rtr01.
-- The servers: itc-uvy-dc01, itc-uvy-esxi01, itc-uvy-esxi02, itc-uvy-ms01. Includes the far ends marked "per tag" in 6.9 and 6.10.
+Read by console on 2026-12-18, read-only. Running configs: `configs/network/`. Command output: `docs/runs/evidence/2026-12-18/`.
+
+| Device | Model (PID, VID) | Serial | Software | Licence | Power supplies | Console ports | Evidence | Verified |
+|---|---|---|---|---|---|---|---|---|
+| itc-uvy-core01 | WS-C3850-48P-E, V07, revision AC0 | ending X0P1 | IOS XE 16.12.14, bundle mode | ipservicesk9, evaluation (unregistered) | 2 × PWR-C1-715WAC, serials ending 0Q1V and G10Y | RJ45 (used) | C | 2026-12-18 |
+| itc-uvy-oob01 | WS-C3560CG-8PC-S, V03, revision E0 | ending Y6HW | IOS 12.2(55)EX2 | ipbase, permanent | 1 internal | RJ45 (used) and mini-USB | C | 2026-12-18 |
+| itc-uvy-rtr01 | C891F-K9, V03, revision 1.0 | ending E0EW (board ending 4RWB) | IOS 15.4(3)M3 | advipservices, permanent | 1 external adapter | RJ45 (used) | C | 2026-12-18 |
+
+Links found up on 2026-12-18:
+
+| Link | State | How confirmed | Evidence |
+|---|---|---|---|
+| itc-uvy-core01 Gi1/0/48 ↔ itc-uvy-oob01 Gi0/9 (through PP17) | Up, 1000 full, trunk | CDP on oob01 names core01 Gi1/0/48 | C |
+| itc-uvy-core01 Gi1/0/46 ↔ itc-uvy-rtr01 Gi7 (through PP21) | Up, 1000 full, VLAN 30 | Both ends up. CDP is off on rtr01, so the device does not name its neighbour | C |
+| itc-uvy-rtr01 Gi8 (WAN) | Down | No cable (6.11) | C |
+
+All other switch ports are shut down by configuration.
+
+### 6.16 Not yet surveyed
+
+- The servers: itc-uvy-dc01, itc-uvy-esxi01, itc-uvy-esxi02, itc-uvy-ms01. Includes their BIOS power-recovery setting and the far ends marked "per tag" in 6.9 and 6.10.
 - The T470s.
 - Where the PDU-02 input cord is.
 - The PDU-02 output numbers.
 - The contents of the spare cable bags, and where the bags are.
 - Which wall socket powers the WAN switch.
 - The makes of the two console cables.
+- Why the screen stayed dark on 2026-12-18.
 
 ## 7. Acceptance criteria
 
@@ -270,13 +295,14 @@ The WAN switch has a web management interface. Its settings and password are unk
 - Every fact has an evidence code and a verified date, or says unknown.
 - No fact rests only on chat, memory or a laptop log.
 - No full serial number, password, key, MAC address or public IP address appears.
-- Section 6.15 is empty.
+- Section 6.16 is empty.
 
 ## 8. References
 
 - **Lab Asset Survey Run 2026-12-04** (`docs/runs/2026-12-04-lab-asset-survey.md`) — Block A part 1: method, evidence rules, deviations and findings.
 - **Lab Asset Survey Run 2026-12-11** (`docs/runs/2026-12-11-lab-asset-survey.md`) — Block A part 2, and the owner answers of that evening: deviations and findings.
 - **Lab Asset Survey Run 2026-12-18** (`docs/runs/2026-12-18-lab-asset-survey.md`) — the look-only check of the rack and the network device reads.
+- **Running configs** (`configs/network/`) and **console evidence** (`docs/runs/evidence/2026-12-18/`) — sanitised.
 - **Physical Port Map** (`docs/design/physical-port-map.md`) — the design the data paths in 6.9 are checked against.
 - **Privileged Access Log** (`docs/runs/privileged-access-log.md`) — console cable names, 6.13.
 - **Rack Inventory Verification Run** — the server survey of 2026-10-02.
