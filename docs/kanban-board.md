@@ -66,6 +66,10 @@ kanban-plugin: board
 
 ## WIP
 
+- [ ] [[README status page]]
+    - Why: the public README is from 2026-07-23 and says "Phase 1 — next". Decisions R1–R8 (2026-12-18).
+    - Done when: README has the Now block, the phase table with exit-criteria ticks, and links to the sources of truth.
+
 
 
 ## Review
