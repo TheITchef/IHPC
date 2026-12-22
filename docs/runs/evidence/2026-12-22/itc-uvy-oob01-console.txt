@@ -1,0 +1,112 @@
+! itc-uvy-oob01 — console session for CR-0004, 2026-12-22, about 19:52 to 19:59
+! Path: console, USB-to-RJ45 cable (cable 2), directly into the T470s, COM3 9600 8N1. Privileged Access Log entry 8.
+! Sanitised per Lab Asset Survey Run 2026-12-04, 6.2, and 2026-12-18, 6.2.
+! The output of the change commands was not captured. See the note below.
+
+itc-uvy-oob01>enable
+itc-uvy-oob01#terminal length 0
+itc-uvy-oob01#show clock
+*00:28:44.739 UTC Mon Mar 1 1993
+itc-uvy-oob01#show running-config | include ip http
+ip http server
+ip http secure-server
+itc-uvy-oob01#show running-config interface GigabitEthernet0/8
+Building configuration...
+
+Current configuration : 163 bytes
+!
+interface GigabitEthernet0/8
+ description RESERVED PAW-01 T470 activate on break-glass connect
+ switchport access vlan 10
+ switchport mode access
+ shutdown
+end
+
+itc-uvy-oob01#show running-config | begin line vty
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+end
+
+itc-uvy-oob01#show interfaces trunk
+
+Port        Mode             Encapsulation  Status        Native vlan
+Gi0/9       on               802.1q         trunking      1
+
+Port        Vlans allowed on trunk
+Gi0/9       10
+
+Port        Vlans allowed and active in management domain
+Gi0/9       10
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gi0/9       10
+itc-uvy-oob01#show vlan brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gi0/4, Gi0/5, Gi0/6, Gi0/7
+                                                Gi0/10
+10   mgmt                             active    Gi0/1, Gi0/2, Gi0/3, Gi0/8
+1002 fddi-default                     act/unsup
+1003 token-ring-default               act/unsup
+1004 fddinet-default                  act/unsup
+1005 trnet-default                    act/unsup
+
+! NOT CAPTURED: the output of entering the change (CR-0004, 6.5, Device 3). The result is proven by the checks
+! and the full configuration below. Whether any command printed a message is not known.
+
+itc-uvy-oob01#show ip http server status | include status
+HTTP server status: Disabled
+HTTP secure server status: Disabled
+itc-uvy-oob01#show running-config | begin line vty
+line vty 0 4
+ login
+ transport input none
+line vty 5 15
+ login
+ transport input none
+!
+end
+
+itc-uvy-oob01#show running-config interface GigabitEthernet0/8
+Building configuration...
+
+Current configuration : 158 bytes
+!
+interface GigabitEthernet0/8
+ description RESERVED PAW-01 activate on break-glass connect
+ switchport access vlan 10
+ switchport mode access
+ shutdown
+end
+
+itc-uvy-oob01#show interfaces trunk
+
+Port        Mode             Encapsulation  Status        Native vlan
+Gi0/9       on               802.1q         trunking      1
+
+Port        Vlans allowed on trunk
+Gi0/9       10
+
+Port        Vlans allowed and active in management domain
+Gi0/9       10
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gi0/9       10
+itc-uvy-oob01#copy running-config startup-config
+Destination filename [startup-config]?
+Building configuration...
+[OK]
+0 bytes copied in 0.640 secs (0 bytes/sec)
+itc-uvy-oob01#show startup-config | include ip http|transport input|PAW-01
+ description RESERVED PAW-01 activate on break-glass connect
+no ip http server
+no ip http secure-server
+ transport input none
+ transport input none
+
+itc-uvy-oob01#show running-config
+! Recorded in configs/network/itc-uvy-oob01-running-config.txt
