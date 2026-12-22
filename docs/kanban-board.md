@@ -45,6 +45,7 @@ kanban-plugin: board
 - [ ] [[Triage survey findings]]
     - Why: the asset survey (2026-12-04 to 12-18) recorded Findings 1-19 in its run records. Most are not yet on this board. Some belong to existing cards (CR-0004, network device hardening, VTP, Phase 1 Document Corrections).
     - Also: Finding 18 - note which servers start by themselves at the next power-on. Whether oob01 had a console session on 2026-12-03. PuTTY profile still has session logging on. Register 6.2 is stale: the rack was pushed back to its original place by the wall at about 21:00 on 2026-12-18 (unpowered, nothing unplugged; owner decision, no PR). Fix the line on the next register edit.
+    - Also (2026-12-22, CR-0004): Findings 13 and 15 are fixed on the devices. Finding 18: only ms01 started by itself at this power-on. Register 6.13 is wrong: the USB-to-RJ45 console cable is black, the USB-to-mini-USB cable is light blue. Fix with the 6.2 line on the next register edit.
     - Done when: every finding is on a card or closed with a reason.
     - Also (2026-12-18, PR #38 R7): build the findings register docs/findings.md, IDs FND-nnn. Then add "Open findings: N" to the README Now block.
 - [ ] [[T470s baseline hardening]]
@@ -54,6 +55,16 @@ kanban-plugin: board
 
 ## Ready
 
+- [ ] [[Apply Device Configuration 1.2 and re-run validation]]
+    - Status 2026-12-03: read-only surveys done on all three devices (PAL entries 2, 3, 4). Saved config matches running config on all three.
+    - Drift vs Device Configuration 1.2: core01 - web server on, vty lines open, MGMT-OUT ACL missing, Vlan1 not shut, no nonegotiate on Gi1/0/48. oob01 - web server on, vty lines open, Gi0/8 description. rtr01 - Gi8 description missing; leftover VLAN 10 to remove.
+    - Next (superseded 2026-12-04, see Paused): write CR-0004 (normal change, all three devices, save config after) and review the plan before any work. Validation stays blocked by H1.
+    - Paused 2026-12-04: waits for the card "Lab asset register and evidence baseline" (gate, decision 2026-12-04). The survey record v0.1 and the PuTTY logs of 26 Nov - 3 Dec were never committed, and the logs have gaps. They are not evidence. When this card resumes, each before state is read again by pasted console output, then CR-0004 is written.
+    - Gate closed 2026-12-18 (PR #37). Before states are now in configs/network/ (read 2026-12-18). Next: write CR-0004 from them.
+    - WIP 2026-12-22: evening session. Goal: CR-0004 written, approved and applied. Validation stays blocked by H1.
+    - Applied 2026-12-22 (PR #39, squash commit 26a0334, CR-0004): all three devices match Device Configuration 1.2 and are saved. 16 of 16 checks passed. Traffic not tested.
+    - Handover 2026-12-22: only the validation re-run is left. It needs a VLAN 20 test host (H1), a live VLAN 10 host (PAW-01 VM on the T470s, Hyper-V not enabled yet) and the rtr01 WAN cable (not identified, in the spare cable bags). Next step: the card "Replacement VLAN 20 test host (blocks validation)". Work is on main, no open branch.
+
 
 
 
@@ -62,15 +73,6 @@ kanban-plugin: board
 
 
 ## WIP
-
-- [ ] [[Apply Device Configuration 1.2 and re-run validation]]
-    - Status 2026-12-03: read-only surveys done on all three devices (PAL entries 2, 3, 4). Saved config matches running config on all three.
-    - Drift vs Device Configuration 1.2: core01 - web server on, vty lines open, MGMT-OUT ACL missing, Vlan1 not shut, no nonegotiate on Gi1/0/48. oob01 - web server on, vty lines open, Gi0/8 description. rtr01 - Gi8 description missing; leftover VLAN 10 to remove.
-    - Next (superseded 2026-12-04, see Paused): write CR-0004 (normal change, all three devices, save config after) and review the plan before any work. Validation stays blocked by H1.
-    - Paused 2026-12-04: waits for the card "Lab asset register and evidence baseline" (gate, decision 2026-12-04). The survey record v0.1 and the PuTTY logs of 26 Nov - 3 Dec were never committed, and the logs have gaps. They are not evidence. When this card resumes, each before state is read again by pasted console output, then CR-0004 is written.
-    - Gate closed 2026-12-18 (PR #37). Before states are now in configs/network/ (read 2026-12-18). Next: write CR-0004 from them.
-    - WIP 2026-12-22: evening session. Goal: CR-0004 written, approved and applied. Validation stays blocked by H1.    
-
 
 
 ## Review

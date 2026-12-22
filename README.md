@@ -4,14 +4,14 @@
 
 ## Status
 
-**Now** (updated 2026-12-18)\
-Phase 1 · Next: CR-0004, apply the ACL fix to the network devices\
-Blocked by: no VLAN 20 test host, no break-glass workstation
+**Now** (updated 2026-12-22)\
+Phase 1 · Next: choose the VLAN 20 test host, then re-run validation\
+Blocked by: no VLAN 20 test host, no VLAN 10 test VM, no break-glass workstation
 
 | Phase | Progress | Status |
 |---|---|---|
 | 0 Governance | `████████ 100%` | Closed 2026-11-06 |
-| 1 Network | `███░░░░░  40%` | Active |
+| 1 Network | `█████░░░  60%` | Active |
 | 2 Identity | `░░░░░░░░   0%` | Not started |
 | 3 Compute | `░░░░░░░░   0%` | Not started |
 | 4 Security & Monitoring | `░░░░░░░░   0%` | Not started |
@@ -20,11 +20,11 @@ Blocked by: no VLAN 20 test host, no break-glass workstation
 | 7 Containers | `░░░░░░░░   0%` | Not started |
 
 <details open>
-<summary><b>Phase 1 Network</b> — 2/5</summary>
+<summary><b>Phase 1 Network</b> — 3/5</summary>
 
 - ✅ [Fabric built and configured](docs/runs/2026-09-11-network-fabric-bringup.md)
 - ✅ [Assets and running configs in the repo](configs/network/)
-- ⬜ Device Configuration 1.2 applied (CR-0004, ACL fix)
+- ✅ [Device Configuration 1.2 applied](docs/changes/CR-0004-apply-device-configuration-1-2.md) (CR-0004, ACL fix)
 - ⬜ Validation passed
 - ⬜ Phase 1 docs match reality
 
