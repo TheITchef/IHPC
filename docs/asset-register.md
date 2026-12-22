@@ -1,12 +1,12 @@
 # Lab Asset Register — lists every item in the lab, where it is, how it is connected, and the evidence for each fact.
 
-**Status:** Draft · **Version:** 0.6 · **Last updated:** 2026-12-18 · **Owner:** Ioannis Mintzivyris
+**Status:** Draft · **Version:** 0.7 · **Last updated:** 2026-12-23 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
 This register is the single list of what the lab holds. Each row is one item or one connection. Each fact carries an evidence code and the date it was verified, or says "unknown".
 
-Version 0.1 covered the power distribution, read on 2026-12-04. Version 0.2 added the rack, the rack elevation, the wall sockets, the lower PDU's bars, the peripherals, the KVM switch, the patch panel and the data cables that pass through it, read on 2026-12-11. Version 0.3 adds the U30 shelf contents, the spare disks, the WAN switch and the backup disk (owner answers and label photos, 2026-12-11 evening). It also adds the server network ports, the cables outside the patch panel, the console equipment and the lower PDU's outputs, read on 2026-12-18. Version 0.4 adds the three network devices, read by console later the same day (6.15). Version 0.5 adds the servers, read by screen and KVM that evening (6.16). Version 0.6 adds the T470s (6.12) and the spare cable bags (6.14). The items left as unknown, by owner decision, are listed in 6.17.
+Version 0.1 covered the power distribution, read on 2026-12-04. Version 0.2 added the rack, the rack elevation, the wall sockets, the lower PDU's bars, the peripherals, the KVM switch, the patch panel and the data cables that pass through it, read on 2026-12-11. Version 0.3 adds the U30 shelf contents, the spare disks, the WAN switch and the backup disk (owner answers and label photos, 2026-12-11 evening). It also adds the server network ports, the cables outside the patch panel, the console equipment and the lower PDU's outputs, read on 2026-12-18. Version 0.4 adds the three network devices, read by console later the same day (6.15). Version 0.5 adds the servers, read by screen and KVM that evening (6.16). Version 0.6 adds the T470s (6.12) and the spare cable bags (6.14). The items left as unknown, by owner decision, are listed in 6.17. Version 0.7 adds the PAW-01 virtual machine and the Ubuntu USB stick, updates the T470s, and stops tracking the rack's position in the room (6.2), and corrects the console cable colours (6.13).
 
 ## 3. Scope
 
@@ -64,7 +64,7 @@ None.
 
 | Item | Make and model | Part number | Serial | Height | Location | Evidence | Verified |
 |---|---|---|---|---|---|---|---|
-| Rack | HP 10642 G2. Label: "ASSY, RACK 10642G2", Rev C. Made 2006-09-22 | 383573-001 | ending 01D7 | 42U | Moved forward from the wall on 2026-12-11 (Lab Asset Survey Run 2026-12-11, Deviation 1). Still forward | L, R | 2026-12-18 |
+| Rack | HP 10642 G2. Label: "ASSY, RACK 10642G2", Rev C. Made 2006-09-22 | 383573-001 | ending 01D7 | 42U | In the owner's home. Its exact position is not tracked: moving it unpowered, with nothing unplugged, is not a change (owner decision, 2026-12-18) | L, S | 2026-12-23 |
 
 The rack was bought used. Height is read from the rail numbers.
 
@@ -231,19 +231,24 @@ The rtr01 WAN cable was unplugged at both ends on a date not recorded, possibly 
 | WAN switch | D-Link DGS-1100-08V2, smart managed switch, 8 ports. H/W A1, F/W 1.00.003 on the label. Own 5 V DC 1 A adapter | EGS110008V2E.A1E | ending 2914 | Owner's computer desk | Port 1: WAN from the provider. Port 2: home router. Ports 3–8: empty. Which wall socket its adapter uses: unknown | L, S | 2026-12-11 |
 | Backup disk (ST750) | Seagate FreeAgent GoFlex, 750 GB, USB external hard disk | 9ZF2NA-500 | ending 1P4G | Owner's computer desk | None | L, S | 2026-12-11 |
 | USB hub | Deltaco, 4 ports, USB 2.0. Model: not read | Unknown | Unknown | Owner's computer desk. Connected only for console sessions | None | S | 2026-12-18 |
-| T470s | Lenovo ThinkPad T470s. BIOS N1WET76W (1.55). Windows 11 Pro 26H2, build 26300.10253. Computer name T470S | 20JTS0NT09 (machine type and model) | ending BZH4 | Owner's computer desk | Wi-Fi (Intel AC 8260): home network, or the phone hotspot for console sessions. Ethernet port (Intel I219-LM): not connected. Console cable 2 on COM3 for console sessions (6.13) | C, S | 2026-12-18 |
+| T470s | Lenovo ThinkPad T470s. Intel Core i5-6300U, 2 cores. 12 GB memory (4 + 8). BIOS N1WET76W (1.55). Windows 11 Pro 26H2, build 26300.10253. Computer name T470S | 20JTS0NT09 (machine type and model) | ending BZH4 | Owner's computer desk | Wi-Fi (Intel AC 8260): home network, or the phone hotspot for console sessions. Ethernet port (Intel I219-LM): no cable. Reserved for the PAW-01 VM; Windows has no address on it. Console cable 2 on COM3 for console sessions (6.13) | C, S | 2026-12-23 |
+| PAW-01 | Virtual machine (VM) on the T470s, Hyper-V. Generation 2, 2 processors, 4 GB memory, 40 GB virtual disk. Ubuntu Desktop 26.04.1 LTS. Computer name paw-01. Test stand-in for the validation re-run, not a hardened workstation | — | — | On the T470s. Off unless a task needs it | Virtual switch vSwitch-VLAN10, tied to the T470s Ethernet port. Address set to 10.10.0.10/24, gateway 10.10.0.1, no DNS. Not yet tested with a cable | C | 2026-12-23 |
+| Ubuntu USB stick | SanDisk, 28.7 GB. Holds Ubuntu Desktop 26.04.1 LTS live, for itc-uvy-ms01 | Not read | Not read | Owner's computer desk | None | S | 2026-12-23 |
 
 The WAN switch has a web management interface. Its settings and password are unknown (Lab Asset Survey Run 2026-12-11, Finding 9).
 
-The T470s's security state as read on 2026-12-18 (BitLocker, Hyper-V, administrators, Defender, firewall) is in Lab Asset Survey Run 2026-12-18, Finding 19. Command output: `docs/runs/evidence/2026-12-18/t470s-powershell.txt`.
+The T470s's security state as read on 2026-12-18 (BitLocker, Hyper-V, administrators, Defender, firewall) is in Lab Asset Survey Run 2026-12-18, Finding 19. Command output: `docs/runs/evidence/2026-12-18/t470s-powershell.txt`. One change since: Hyper-V was enabled on 2026-12-22.
+
+The build of PAW-01 is in `docs/runs/evidence/2026-12-22/t470s-paw-01-build.txt`.
 
 ### 6.13 Console equipment
 
 | Item | Make and model | Location | State as found | Evidence | Verified |
 |---|---|---|---|---|---|
-| Console cable, USB to mini-USB | Not read | In the rack | Mini-USB end in itc-uvy-oob01's mini-USB console port. USB end loose | R | 2026-12-18 |
-| Console cable, USB to RJ45 (light blue) | Not read | In the rack | Both ends free | R | 2026-12-18 |
+| Console cable, USB to mini-USB (light blue) | Not read | In the rack | Mini-USB end in itc-uvy-oob01's mini-USB console port. USB end loose | R | 2026-12-18 |
+| Console cable, USB to RJ45 (black) | Not read | In the rack | Both ends free | R | 2026-12-18 |
 
+- Cable colours corrected in version 0.7: earlier versions gave light blue for the USB-to-RJ45 cable (S, 2026-12-22, CR-0004).
 - itc-uvy-oob01 has two console ports: mini-USB and RJ45 (S, 2026-12-18).
 - No console cable is attached to itc-uvy-core01 or itc-uvy-rtr01 (R, 2026-12-18).
 - The Privileged Access Log calls the mini-USB cable "cable 1". "Cable 2" is the cable used for the RJ45 console sessions in its entries 3 and 4: the USB-to-RJ45 cable.
@@ -321,6 +326,7 @@ These were not surveyed, by owner decision on 2026-12-18: low value, and no effe
 - **Lab Asset Survey Run 2026-12-11** (`docs/runs/2026-12-11-lab-asset-survey.md`) — Block A part 2, and the owner answers of that evening: deviations and findings.
 - **Lab Asset Survey Run 2026-12-18** (`docs/runs/2026-12-18-lab-asset-survey.md`) — the look-only check of the rack and the network device reads.
 - **Running configs** (`configs/network/`) and **console evidence** (`docs/runs/evidence/2026-12-18/`) — sanitised.
+- **PAW-01 build evidence** (`docs/runs/evidence/2026-12-22/t470s-paw-01-build.txt`) — the VM, its settings and what is not proven yet.
 - **Physical Port Map** (`docs/design/physical-port-map.md`) — the design the data paths in 6.9 are checked against.
 - **Privileged Access Log** (`docs/runs/privileged-access-log.md`) — console cable names, 6.13.
 - **Rack Inventory Verification Run** — the server survey of 2026-10-02.
