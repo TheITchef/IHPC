@@ -1,6 +1,6 @@
 # Validation and Handover — defines how the Phase 1 fabric is proven correct, and the state it hands to Phase 2.
 
-**Status:** Approved · **Version:** 1.2 · **Last updated:** 2026-09-29 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.3 · **Last updated:** 2026-12-22 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -15,6 +15,8 @@ The handover records what Phase 1 leaves behind — a routed, filtered, document
 **Version 1.1 corrects the plan against the first bench run.** The plan was written before the fabric existed. Running it found one test that could not pass on a correct fabric, and several places where the plan described a configuration the hardware does not permit. Those corrections are folded into the sections below. The run record holds the evidence.
 
 **Version 1.2 aligns the plan with the corrected management ACLs.** The bench validation on 2026-09-18 found that the management ACL faced the wrong direction, and that the core switch had no default route to the edge. Device Configuration 1.2 corrects both, and closes management services the devices ran by factory default. Several tests in this plan had been written to match the old configuration. The affected tests are corrected in 6.3 and 6.4, and three new tests are added. The same session showed that V18 cannot run as written; it is retired. The test sources are now named: a test host for the lower-tier segments, and PAW-01 for VLAN 10, under the rules in 6.1.
+
+**Version 1.3 names the test hosts the lab has today.** The PN52 is gone, so its roles are reassigned. The test host for VLAN 20 is now itc-uvy-ms01, started from a USB stick. PAW-01 joins VLAN 10 as a virtual machine (VM) on the T470s. The rules in 6.1 cover both. V12, V16 and V24 are corrected so they can run as written, and 6.8 and 6.9.2 state the current position.
 
 ## 3. Scope
 
@@ -40,6 +42,7 @@ This card validates the Phase 1 fabric, so it depends on every approved Phase 1 
 - **VLAN and IP Address Plan** (Approved 1.0) — the VLAN IDs, subnets, and gateway addresses. The source for every concrete address a test uses as a source or destination.
 - **Routing and ACL Design** (Approved 1.1) — the routing responsibilities, the transit link, the static return route, and the management flow matrix. Defines what "routes where allowed, denies where required" means — the expected results the routing, ACL, and NAT tests check against.
 - **Device Configuration and Bring-Up** (Approved 1.2) — the configuration actually applied to each device. The fabric under test; every test proves a line of this document does what it was written to do.
+- **Lab Asset Register** (Draft 0.6) — the cable path from the test host to its switch port.
 
 ## 5. Deliverables
 
@@ -75,14 +78,26 @@ The tests are grouped by the claim each group proves. Six groups follow: the sta
 
 **Test sources.** Two stand-ins are used, one per trust tier:
 
-- **The test host** (the PN52) — for the lower-tier segments (VLAN 20). It connects to the core switch's temporary test port, Gi1/0/40, assigned to the VLAN under test and reverted afterwards.
-- **PAW-01** — for VLAN 10 only, at 10.10.0.10 on the management switch's Gi0/8, connected under the break-glass terms in 6.9.2.
+- **The test host** (itc-uvy-ms01) — for the Servers segment (VLAN 20). It runs Ubuntu live from a USB stick: nothing is installed and its disk is not used. Its first network port (LOM1) connects through patch panel port 3 to the core switch's Gi1/0/3, called the VLAN 20 test port in the tests. That port is already in VLAN 20 and is held shut between sessions.
+- **PAW-01** — for VLAN 10 only, at 10.10.0.10 on the management switch's Gi0/8, connected under the break-glass terms in 6.9.2. It is a VM on the T470s. The VM alone uses the T470s's Ethernet port; Windows has no address on it.
 
-Three rules apply to every test session:
+Both use fixed addresses, because no DHCP service exists yet:
 
-- **No dual-homing.** A stand-in on a lab port has no other network connection — Wi-Fi off, nothing else plugged in. The session of 2026-09-18 broke this rule; its run record states the exposure.
-- **Tiers do not mix.** The test host never connects to VLAN 10. PAW-01 never connects to any other segment.
-- **Test connections are temporary.** The test port is shut and unassigned again when the session ends.
+| Stand-in | Address | Gateway | DNS server (turns names into addresses) |
+|---|---|---|---|
+| Test host | 10.20.0.50/24 | 10.20.0.1 | 8.8.8.8 |
+| PAW-01 | 10.10.0.10/24 | 10.10.0.1 | None |
+
+On Linux, `ping` runs until it is stopped. Add `-c 4` to send four packets.
+
+The cable from LOM1 to Gi1/0/3 is known from its tag only. If the port does not come up when it is opened, the host-sourced tests stop until the path is found.
+
+Four rules apply to every test session:
+
+- **No dual-homing.** A stand-in on a lab port is disconnected from every other network. For PAW-01 this covers the whole T470s: while Gi0/8 is connected, it is disconnected from every other network, phone hotspot included, and results are sent on afterwards. A console cable is allowed. The session of 2026-09-18 broke this rule; its run record states the exposure.
+- **Tiers do not mix.** The test host never connects to VLAN 10. PAW-01 never connects to any other segment. The test host's other cabled ports stay shut: Gi1/0/4 on the core switch (LOM2) and Gi0/3 on the management switch (iLO, its management controller, which belongs to VLAN 10).
+- **Test connections are temporary.** Gi1/0/3 and Gi0/8 are shut again when the session ends.
+- **Opening a test port is a change.** Gi1/0/3 and Gi0/8 are opened only under an approved change record (see Operational Change Procedure).
 
 ### 6.1.1 Bench prerequisites — power tiers
 
@@ -137,7 +152,7 @@ Note: V6 records the SVI state as found at the bench. A host-segment SVI (Vlan10
 |----|------|--------|----------|----------------|
 | V10 | Both ACLs are applied on the management gateway | `show ip interface Vlan10 \| include access list` on the core switch | Inbound access list `MGMT-IN`; outgoing access list `MGMT-OUT`.<br><br>*REQUIRES: core switch powered; no live connection needed.* | |
 | V11 | The ACLs match the design | `show ip access-lists MGMT-IN` and `show ip access-lists MGMT-OUT` on the core switch | Each holds one line only: `deny ip any any log`. No permit lines: the flow matrix's flows stay inside VLAN 10 and never reach the gateway.<br><br>*REQUIRES: core switch powered; no live connection needed.* | |
-| V12 | Servers segment cannot route into management | Test host on the VLAN 20 test port (10.20.0.50, gateway .1); `ping 10.10.0.10`, then `ping 10.10.0.1` | `ping 10.10.0.10` fails, and the MGMT-OUT counter increments (V13). The target must be live: a ping to an absent host stops at ARP and never reaches the ACL (run of 2026-09-18). `ping 10.10.0.1` replies — expected: traffic to the switch's own address is not routed into VLAN 10, so MGMT-OUT does not see it. The switch offers no management service at that address (V30).<br><br>*REQUIRES: core switch powered; test host on the VLAN 20 test port; PAW-01 live at 10.10.0.10 on its VLAN 10 port.* | |
+| V12 | Servers segment cannot route into management | Test host on the VLAN 20 test port (10.20.0.50, gateway .1); `ping 10.10.0.10`, then `ping 10.10.0.1`. First confirm the target is live: run V28, then `show ip arp 10.10.0.10` on the core switch must list a hardware address | `ping 10.10.0.10` fails, and the MGMT-OUT counter increments (V13). The target must be live: a ping to an absent host stops at ARP and never reaches the ACL (run of 2026-09-18). `ping 10.10.0.1` replies — expected: traffic to the switch's own address is not routed into VLAN 10, so MGMT-OUT does not see it. The switch offers no management service at that address (V30).<br><br>*REQUIRES: core switch powered; test host on the VLAN 20 test port; PAW-01 live at 10.10.0.10 on its VLAN 10 port.* | |
 | V13 | The deny is logging | After V12, `show ip access-lists MGMT-OUT` on the core switch | Match counter on `deny ip any any log` has incremented.<br><br>*REQUIRES: V12 run first (the traffic the counter records).* | |
 | V28 | VLAN 10 hosts cannot reach the switch's own addresses | PAW-01 on its VLAN 10 port (10.10.0.10, gateway .1); `ping 10.10.0.1`, then `show ip access-lists MGMT-IN` on the core switch | Ping fails, and the MGMT-IN counter increments. The ping ends at the switch's Vlan10 interface, where MGMT-IN applies.<br><br>*REQUIRES: core switch powered; PAW-01 connected under break-glass.* | |
 | V29 | The default VLAN's interface is shut | `show run interface Vlan1` on the core switch | `shutdown` present.<br><br>*REQUIRES: core switch powered; no live connection needed.* | |
@@ -153,7 +168,7 @@ Note: V6 records the SVI state as found at the bench. A host-segment SVI (Vlan10
 |----|------|--------|----------|----------------|
 | V14 | Interfaces are zoned correctly | `show zone security` and `show zone-pair security` on the edge router | Vlan30 in INSIDE, Gi8 in OUTSIDE; one zone-pair IN-OUT (inside→outside) only; no outside→inside pair. The inside zone member is the VLAN interface, not Gi7, because zone membership follows the Layer 3 interface.<br><br>*REQUIRES: edge router powered; no live connection needed.* | |
 | V15 | Only outbound is inspected | `show policy-map type inspect zone-pair` on the edge router | INSIDE-TO-OUTSIDE inspects tcp/udp/icmp; class-default drops; no inbound policy exists.<br><br>*REQUIRES: edge router powered; no live connection needed.* | |
-| V16 | Outbound session works and returns | Test host on the VLAN 20 test port (gateway .1); `ping 8.8.8.8`, then browse to an HTTPS site | Both succeed — replies return via stateful inspection.<br><br>*REQUIRES: full fabric powered (core + edge); WAN link up with ISP DHCP lease; test host on the VLAN 20 test port.* | |
+| V16 | Outbound session works and returns | Test host on the VLAN 20 test port (gateway .1); `ping 8.8.8.8`, then open an HTTPS site by name in Firefox | Both succeed — replies return via stateful inspection.<br><br>*REQUIRES: full fabric powered (core + edge); WAN link up with ISP DHCP lease; test host on the VLAN 20 test port.* | |
 | V17 | Inbound is refused | From an external host, attempt a connection to the WAN address (`curl` to the public address, or an external port scan) | Connection refused or times out — no session established.<br><br>*REQUIRES: edge router powered and WAN link up; an external vantage point outside the lab (a host on the internet side, or a phone on cellular) to originate the inbound attempt; the current ISP-assigned WAN address noted.* | |
 | V18 | RETIRED in version 1.2 | — | The inbound deny works by the absence of an outside-to-inside zone-pair, and leaves no counter (run of 2026-09-18, Finding 3). The proof is V14 and V17 together. The ID is kept so that run records citing it stay valid. | |
 
@@ -175,7 +190,7 @@ Note: V6 records the SVI state as found at the bench. A host-segment SVI (Vlan10
 
 | ID | Test | Method | Expected | Actual (bench) |
 |----|------|--------|----------|----------------|
-| V24 | The router transit port carries the transit VLAN | `show run interface Gi7` on the edge router | Gi7 is an access port in VLAN 30. The transit address sits on `interface Vlan30`, not on the physical port — the 891F's LAN ports are Layer 2 only and cannot be converted to routed ports (see Device Configuration 1.1).<br><br>*REQUIRES: edge router powered; no live connection needed.* | |
+| V24 | The router transit port carries the transit VLAN | `show run interface Gi7` and `show interfaces Gi7 switchport` on the edge router | Gi7 is an access port in VLAN 30. The transit address sits on `interface Vlan30`, not on the physical port — the 891F's LAN ports are Layer 2 only and cannot be converted to routed ports (see Device Configuration 1.1). The router leaves the access-mode line out of its configuration, so the second command proves the mode: static access, VLAN 30.<br><br>*REQUIRES: edge router powered; no live connection needed.* | |
 | V25 | Both ends are addressed per the /30 | Core: `show ip interface brief \| include Vlan30`; edge: `show ip interface brief \| include Vlan30` | Core Vlan30 = 10.30.0.1, edge Vlan30 = 10.30.0.2, both up.<br><br>*REQUIRES: both devices powered; transit link cabled.* | |
 | V26 | The link passes traffic both ways | Core console `ping 10.30.0.2`; edge console `ping 10.30.0.1` | Both reply — the link carries traffic in both directions.<br><br>*REQUIRES: both devices powered; transit link live at both ends.* | |
 | V27 | The edge's return route points across transit | `show ip route static` on the edge router | Static route 10.20.0.0/24 → 10.30.0.1 present, and no route to 10.10.0.0/24. The routing table also carries the default route the ISP's DHCP lease installs, and may carry host routes belonging to the ISP; those are expected and not part of this design.<br><br>*REQUIRES: edge router powered; no live connection needed.* | |
@@ -191,7 +206,7 @@ Note: V6 records the SVI state as found at the bench. A host-segment SVI (Vlan10
 
 The second bench session (2026-09-18) ran the host-dependent tests. Outbound access, NAT translation, management's lack of an internet path, and the inbound deny were demonstrated. The same session found that the management ACL faced the wrong direction and that the core switch had no default route. Its run record holds the evidence.
 
-The configuration is corrected in Device Configuration 1.2. Because the configuration changed, the whole plan is to be re-run against it, including the new tests V29, V30, and V31. Until that run, the management posture is not validated, and Phase 2 should treat the fabric's filtering as configured-and-inspected rather than demonstrated.
+The configuration is corrected in Device Configuration 1.2, which was applied to all three devices on 2026-12-22 (CR-0004). Its configuration checks passed; no traffic was tested. Because the configuration changed, the whole plan is to be re-run against it, including the new tests V29, V30, and V31. Until that run, the management posture is not validated, and Phase 2 should treat the fabric's filtering as configured-and-inspected rather than demonstrated.
 
 ### 6.9 Loose-end closures
 
@@ -209,11 +224,11 @@ Two build-time exceptions bypassed the fabric's own rules during construction. B
 
 *What it was.* A privileged host with a path into the lab, used during build.
 
-*Decision.* The T470 is the sole lab-access host and carries the PAW-01 name. The break-glass terms apply to it: no standing access, physical reconnect required to use, use logged. It is not left permanently connected — reconnection is a deliberate, logged act when break-glass is invoked.
+*Decision.* The T470s is the sole lab-access host and carries the PAW-01 name. The break-glass terms apply to it: no standing access, physical reconnect required to use, use logged. It is not left permanently connected — reconnection is a deliberate, logged act when break-glass is invoked.
 
-*Current state, honestly stated.* PAW-01 is at present a vanilla Ubuntu install with general internet access — not a hardened, single-purpose privileged access workstation. The control that is real today is **physical**: the host cannot reach the lab without being deliberately reconnected, and that reconnection is logged. Host hardening — dedicating the machine to lab administration, restricting general internet use and installed software — is deferred future work, not a Phase 1 claim. The document does not describe PAW-01 as a hardened PAW, because it is not one yet; it describes the physical break-glass control that genuinely holds.
+*Current state, honestly stated (2026-12-22).* The T470s runs Windows 11 Pro with general internet access. It is not a hardened, single-purpose privileged access workstation. Windows itself reaches the lab by console cable only. The connection to VLAN 10 is reserved for the PAW-01 VM, which is not built yet. The control that is real today is **physical**: the T470s cannot reach the lab without being deliberately connected, and each connection is logged in the Privileged Access Log. Hardening is deferred future work, not a Phase 1 claim.
 
-The PN52 is explicitly **not** a lab-access host. It is a document and Git workstation only, sitting outside the fabric's trust boundary, and is used for console access at the bench only when physically cabled to a device's console port. Separating the two roles onto two machines is what lets the lab-access host stay disconnected by default while remote document work continues uninterrupted. The PN52 is also the test host for the lower-tier segments, under the rules in 6.1; it never connects to VLAN 10.
+*One workstation, not two.* Until November 2026 a second machine, the PN52, held the document and Git work. It is gone, and the T470s now does that work too. This is a weaker separation than the original decision assumed, and the lab has no second workstation if the T470s fails.
 
 *Status: decided, applied at the bench.* PAW-01 ends Phase 1 physically disconnected from the lab, reconnected only under break-glass.
 
@@ -238,4 +253,8 @@ The PN52 is explicitly **not** a lab-access host. It is a document and Git works
 - **Network Fabric Bring-Up Run (2026-09-11)** — the first execution of this plan, and the source of the corrections in version 1.1.
 - **Phase 1 Validation Run (2026-09-18)** — the second execution, and the source of the corrections in version 1.2.
 - **Naming Convention** — the convention behind the hostnames used here *(not yet written)*.
+- **CR-0004 Apply Device Configuration 1.2** — the change that applied the configuration under test.
+- **Lab Asset Register** — the cable paths and port facts behind the test hosts.
+- **Operational Change Procedure** — the process for opening the test ports.
+- **Privileged Access Log** — where each PAW-01 connection is recorded.
 - **Master Document** — where this document sits in the repository.
