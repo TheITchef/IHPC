@@ -1,10 +1,12 @@
-! itc-uvy-rtr01 — running-config as found, read 2026-12-18 ~17:39 by console (show running-config)
-! WAN cable unplugged (Gi8 down). Sanitised per Lab Asset Survey Run 2026-12-04, 6.2, and 2026-12-18, 6.2.
-! Serial in "license udi" shortened. Raw copy: C:\IHPC-raw\2026-12-18\ (not in the repository)
+! itc-uvy-rtr01 — running-config after CR-0004, read 2026-12-22 ~19:48 by console (show running-config)
+! Sanitised per Lab Asset Survey Run 2026-12-04, 6.2, and 2026-12-18, 6.2. Nothing secret was present.
+! WAN cable unplugged (Gi8 down). Serial in "license udi" shortened.
 !
 Building configuration...
 
-Current configuration : 2711 bytes
+Current configuration : 2797 bytes
+!
+! Last configuration change at 18:27:51 UTC Tue Dec 22 2026
 !
 version 15.4
 service timestamps debug datetime msec
@@ -142,6 +144,7 @@ interface GigabitEthernet7
  no ip address
 !
 interface GigabitEthernet8
+ description WAN to ISP
  ip address dhcp
  ip nat outside
  ip virtual-reassembly in

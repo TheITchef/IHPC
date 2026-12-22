@@ -1,6 +1,6 @@
 # CR-0004 Apply Device Configuration 1.2 — plans and records the change that brings the three network devices in line with their approved design.
 
-**Status:** Approved · **Version:** 1.0 · **Last updated:** 2026-12-22 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.1 · **Last updated:** 2026-12-22 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -201,11 +201,61 @@ These checks prove the configuration. They do not prove that traffic is blocked.
 
 ### 6.8 Outcome
 
-To be written after the work.
+Added 2026-12-22.
+
+**Result: completed.** All three devices match Device Configuration 1.2, and each configuration is saved.
+
+| Item | Time |
+|---|---|
+| Plan approved (PR #39) | 19:02 |
+| PDU-01 on | 19:22 |
+| Console session | 19:28 to 19:59 |
+| PDU-01 off | 19:59 |
+
+**Steps.** The preparation, the three devices and the close were done in the planned order. When PDU-01 was switched on, only itc-uvy-ms01 started by itself. It was then switched off. All four servers were off before PDU-01 was switched off.
+
+**Verification results**
+
+| # | Device | Result |
+|---|---|---|
+| 1 | core01 | PASS. Outgoing MGMT-OUT, inbound MGMT-IN. |
+| 2 | core01 | PASS. One deny line in each list. |
+| 3 | core01 | PASS. HTTP and HTTPS disabled. |
+| 4 | core01 | PASS. `transport input none` on vty 0-4 and 5-15. |
+| 5 | core01 | PASS. Vlan1 administratively down, Vlan10 and Vlan30 up, Vlan20 down. |
+| 6 | core01 | PASS. Negotiation off. |
+| 7 | core01 | PASS. Gi1/0/48 trunking, VLAN 10 only. |
+| 8 | core01 | PASS. 5 of 5 replies. |
+| 9 | rtr01 | PASS. Description WAN to ISP. |
+| 10 | rtr01 | PASS. The mode line stays hidden in the configuration. An extra read, `show interfaces GigabitEthernet7 switchport`, shows static access, VLAN 30. |
+| 11 | rtr01 | PASS. VLAN 10 is gone. VLAN 30 holds Gi7. |
+| 12 | rtr01 | PASS. 5 of 5 replies. |
+| 13 | oob01 | PASS. HTTP and HTTPS disabled. |
+| 14 | oob01 | PASS. `transport input none` on vty 0-4 and 5-15. |
+| 15 | oob01 | PASS. New description, still shut. |
+| 16 | oob01 | PASS. Gi0/9 trunking, VLAN 10 only. |
+
+The new running configs were compared with the before state. Only the planned lines differ. Blocked traffic was not tested (see 6.7).
+
+**Departures from the steps**
+
+1. The itc-uvy-core01 configuration was saved a second time. The first try of that second save failed: the next pasted line was taken as the filename. Nothing was written, and the repeat succeeded. No effect.
+2. The output of entering the commands on itc-uvy-oob01 was not captured before the console was closed. The checks and the full configuration prove the result. Whether a command printed a message is not known.
+
+**Noted during the work, not changed here**
+
+- The USB-to-RJ45 console cable is black and the USB-to-mini-USB cable is light blue. The Lab Asset Register, 6.13, gives light blue for the USB-to-RJ45 cable. For the card "Triage survey findings".
+- Finding 18: only itc-uvy-ms01 started at this power-on. For the same card.
+
+**Evidence:** `configs/network/`, `docs/runs/evidence/2026-12-22/` and Privileged Access Log entry 8.
 
 ### 6.9 Post-implementation review
 
-To be written after the work.
+Added 2026-12-22.
+
+- **Did it achieve its reason?** Yes, for the configuration: MGMT-OUT is applied, and Findings 13 and 15 are fixed on the devices. That other segments are blocked is not yet proven by traffic. Test V12 in the validation re-run gives that proof.
+- **What went well:** each device was checked before it was saved, and compared line by line with its before state.
+- **What changes next time:** the full console session is saved and checked before the cable is unplugged. A save command is pasted alone, because its prompt takes the next line as an answer.
 
 ## 7. Acceptance criteria
 

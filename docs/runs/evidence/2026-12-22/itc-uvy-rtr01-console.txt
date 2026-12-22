@@ -1,0 +1,160 @@
+! itc-uvy-rtr01 — console session for CR-0004, 2026-12-22, about 19:44 to 19:52
+! Path: console, USB-to-RJ45 cable (cable 2), directly into the T470s, COM3 9600 8N1. Privileged Access Log entry 8.
+! Sanitised per Lab Asset Survey Run 2026-12-04, 6.2, and 2026-12-18, 6.2.
+! WAN cable unplugged. Empty prompt lines cut.
+
+itc-uvy-rtr01>enable
+itc-uvy-rtr01#terminal length 0
+itc-uvy-rtr01#show clock
+*18:27:06.135 UTC Tue Dec 22 2026
+itc-uvy-rtr01#show running-config interface GigabitEthernet8
+Building configuration...
+
+Current configuration : 148 bytes
+!
+interface GigabitEthernet8
+ ip address dhcp
+ ip nat outside
+ ip virtual-reassembly in
+ zone-member security OUTSIDE
+ duplex auto
+ speed auto
+end
+
+itc-uvy-rtr01#show running-config interface GigabitEthernet7
+Building configuration...
+
+Current configuration : 115 bytes
+!
+interface GigabitEthernet7
+ description transit to itc-uvy-core01
+ switchport access vlan 30
+ no ip address
+end
+
+itc-uvy-rtr01#show vlan-switch
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gi0, Gi1, Gi2, Gi3, Gi4, Gi5
+                                                Gi6
+10   MGMT                             active
+30   transit                          active    Gi7
+1002 fddi-default                     act/unsup
+1003 token-ring-default               act/unsup
+1004 fddinet-default                  act/unsup
+1005 trnet-default                    act/unsup
+
+VLAN Type  SAID       MTU   Parent RingNo BridgeNo Stp  BrdgMode Trans1 Trans2
+---- ----- ---------- ----- ------ ------ -------- ---- -------- ------ ------
+1    enet  100001     1500  -      -      -        -    -        1002   1003
+10   enet  100010     1500  -      -      -        -    -        0      0
+30   enet  100030     1500  -      -      -        -    -        0      0
+1002 fddi  101002     1500  -      -      -        -    -        1      1003
+1003 tr    101003     1500  1005   0      -        -    srb      1      1002
+1004 fdnet 101004     1500  -      -      1        ibm  -        0      0
+1005 trnet 101005     1500  -      -      1        ibm  -        0      0
+itc-uvy-rtr01#$erface brief | include GigabitEthernet7|GigabitEthernet8|Vlan
+GigabitEthernet7           unassigned      YES unset  up                    up
+GigabitEthernet8           unassigned      YES NVRAM  down                  down
+Vlan1                      unassigned      YES unset  down                  down
+Vlan30                     10.30.0.2       YES NVRAM  up                    up
+itc-uvy-rtr01#ping 10.30.0.1
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.30.0.1, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/2/4 ms
+itc-uvy-rtr01#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+itc-uvy-rtr01(config)#interface GigabitEthernet8
+itc-uvy-rtr01(config-if)# description WAN to ISP
+itc-uvy-rtr01(config-if)#exit
+itc-uvy-rtr01(config)#interface GigabitEthernet7
+itc-uvy-rtr01(config-if)# switchport mode access
+itc-uvy-rtr01(config-if)#exit
+itc-uvy-rtr01(config)#no vlan 10
+itc-uvy-rtr01(config)#end
+itc-uvy-rtr01#
+*Dec 22 18:27:51.479: %SYS-5-CONFIG_I: Configured from console by console
+itc-uvy-rtr01#
+itc-uvy-rtr01#show running-config interface GigabitEthernet8
+Building configuration...
+
+Current configuration : 172 bytes
+!
+interface GigabitEthernet8
+ description WAN to ISP
+ ip address dhcp
+ ip nat outside
+ ip virtual-reassembly in
+ zone-member security OUTSIDE
+ duplex auto
+ speed auto
+end
+
+itc-uvy-rtr01#show running-config interface GigabitEthernet7
+Building configuration...
+
+Current configuration : 115 bytes
+!
+interface GigabitEthernet7
+ description transit to itc-uvy-core01
+ switchport access vlan 30
+ no ip address
+end
+
+itc-uvy-rtr01#show vlan-switch
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gi0, Gi1, Gi2, Gi3, Gi4, Gi5
+                                                Gi6
+30   transit                          active    Gi7
+1002 fddi-default                     act/unsup
+1003 token-ring-default               act/unsup
+1004 fddinet-default                  act/unsup
+1005 trnet-default                    act/unsup
+
+VLAN Type  SAID       MTU   Parent RingNo BridgeNo Stp  BrdgMode Trans1 Trans2
+---- ----- ---------- ----- ------ ------ -------- ---- -------- ------ ------
+1    enet  100001     1500  -      -      -        -    -        1002   1003
+30   enet  100030     1500  -      -      -        -    -        0      0
+1002 fddi  101002     1500  -      -      -        -    -        1      1003
+1003 tr    101003     1500  1005   0      -        -    srb      1      1002
+1004 fdnet 101004     1500  -      -      1        ibm  -        0      0
+1005 trnet 101005     1500  -      -      1        ibm  -        0      0
+itc-uvy-rtr01#$erface brief | include GigabitEthernet7|GigabitEthernet8|Vlan
+GigabitEthernet7           unassigned      YES unset  up                    up
+GigabitEthernet8           unassigned      YES NVRAM  down                  down
+Vlan1                      unassigned      YES unset  down                  down
+Vlan30                     10.30.0.2       YES NVRAM  up                    up
+itc-uvy-rtr01#ping 10.30.0.1
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.30.0.1, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/2/4 ms
+itc-uvy-rtr01#
+itc-uvy-rtr01#copy running-config startup-config
+Destination filename [startup-config]?
+Building configuration...
+[OK]
+itc-uvy-rtr01#show interfaces GigabitEthernet7 switchport
+Name: Gi7
+Switchport: Enabled
+Administrative Mode: static access
+Operational Mode: static access
+Administrative Trunking Encapsulation: dot1q
+Operational Trunking Encapsulation: native
+Negotiation of Trunking: Disabled
+Access Mode VLAN: 30 (transit)
+Trunking Native Mode VLAN: 1 (default)
+Trunking VLANs Enabled: ALL
+Trunking VLANs Active: 30
+Protected: false
+Priority for untagged frames: 0
+Override vlan tag priority: FALSE
+Voice VLAN: none
+Appliance trust: none
+
+itc-uvy-rtr01#show running-config
+! Recorded in configs/network/itc-uvy-rtr01-running-config.txt
