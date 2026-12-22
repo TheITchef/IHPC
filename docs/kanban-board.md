@@ -6,9 +6,6 @@ kanban-plugin: board
 
 ## Backlog
 
-- [ ] [[Replacement VLAN 20 test host (blocks validation)]]
-    - Why: the PN52 was the VLAN 20 test host and is sold. Validation (E2) needs a host in VLAN 20.
-    - Done when: a replacement is chosen and named on this card.
 - [ ] [[Network device hardening - console auth, exec-timeout, PoE, Null0]]
     - Why: 2026-11-26, oob01 has no console login and no enable password. The design defers users (device-configuration.md line 80). Also: PoE off on unused ports, Null0 for unused 10.x on core01.
     - Done when: every network device asks for a login on the console, logs out idle sessions, and the design says so.
@@ -74,6 +71,10 @@ kanban-plugin: board
 
 ## WIP
 
+- [ ] [[Replacement VLAN 20 test host (blocks validation)]]
+    - Why: the PN52 was the VLAN 20 test host and is sold. Validation (E2) needs a host in VLAN 20.
+    - Done when: a replacement is chosen and named on this card.
+    - WIP 2026-12-22: evening session. Desk work only, the rack stays off. Goal: choose the machine and write it on this card.
 
 ## Review
 
