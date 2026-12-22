@@ -4,9 +4,9 @@
 
 ## Status
 
-**Now** (updated 2026-12-22)\
-Phase 1 · Next: prepare the test hosts, then re-run validation\
-Blocked by: ms01 not yet started from a Linux USB stick, no VLAN 10 test VM, rtr01 WAN cable not identified, no break-glass workstation
+**Now** (updated 2026-12-23)\
+Phase 1 · Next: change record for the test ports, then re-run validation\
+Blocked by: ms01 not yet started from a Linux USB stick, rtr01 WAN cable not identified, no break-glass workstation
 
 | Phase | Progress | Status |
 |---|---|---|

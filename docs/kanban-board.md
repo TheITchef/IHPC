@@ -14,6 +14,7 @@ kanban-plugin: board
     - Why: the documents do not match the lab. Known: the port map labels the T470s as PAW-02. To verify: core01 is 48P, esxi01 has 8 NICs, the iLO name itc-uvy-ms-01, dc01 iDRAC placement.
     - Done when: the Phase 1 design documents match the devices after validation.
     - Verified 2026-12-03: core01 is WS-C3850-48P (show version). The port map still says 48T.
+    - Also (2026-12-23): validation plan 1.3, 6.9.2 says the PAW-01 VM is not built yet. It is built (PR #41).
     - Stale facts known 2026-12-04, not to be trusted until fixed: Operational Change Procedure 6.7 names the PN52 as break-glass workstation. The Privileged Access Log baseline (2026-10-08) is out of date. Project instructions section 11 (esxi01 "ESXi 8.0", dc01 RAID1). Each is corrected against the asset register.
 - [ ] [[Privileged Access Log 1.1 — break-glass from another workstation]]
     - Why: the PN52 is gone. The Wi-Fi-off rule assumed two workstations (H4), and no break-glass workstation exists (H2).
@@ -41,13 +42,14 @@ kanban-plugin: board
 
 - [ ] [[Triage survey findings]]
     - Why: the asset survey (2026-12-04 to 12-18) recorded Findings 1-19 in its run records. Most are not yet on this board. Some belong to existing cards (CR-0004, network device hardening, VTP, Phase 1 Document Corrections).
-    - Also: Finding 18 - note which servers start by themselves at the next power-on. Whether oob01 had a console session on 2026-12-03. PuTTY profile still has session logging on. Register 6.2 is stale: the rack was pushed back to its original place by the wall at about 21:00 on 2026-12-18 (unpowered, nothing unplugged; owner decision, no PR). Fix the line on the next register edit.
-    - Also (2026-12-22, CR-0004): Findings 13 and 15 are fixed on the devices. Finding 18: only ms01 started by itself at this power-on. Register 6.13 is wrong: the USB-to-RJ45 console cable is black, the USB-to-mini-USB cable is light blue. Fix with the 6.2 line on the next register edit.
+    - Also: Finding 18 - note which servers start by themselves at the next power-on. Whether oob01 had a console session on 2026-12-03. PuTTY profile still has session logging on.
+    - Also (2026-12-22, CR-0004): Findings 13 and 15 are fixed on the devices. Finding 18: only ms01 started by itself at this power-on.
     - Done when: every finding is on a card or closed with a reason.
     - Also (2026-12-18, PR #38 R7): build the findings register docs/findings.md, IDs FND-nnn. Then add "Open findings: N" to the README Now block.
 - [ ] [[T470s baseline hardening]]
-    - Why: Finding 19 (2026-12-18). Hyper-V not enabled (needed for the PAW-01 VM, D7). Daily account is a local administrator. Computer name not to the itc-uvy- pattern. BitLocker stays with its own card (D8).
-    - Done when: Hyper-V enabled, separate admin account, daily account standard user, name set, recorded in the register.
+    - Why: Finding 19 (2026-12-18). Daily account is a local administrator. Computer name not to the itc-uvy- pattern. BitLocker stays with its own card (D8).
+    - Hyper-V enabled 2026-12-22.
+    - Done when: separate admin account, daily account standard user, name set, recorded in the register.
 
 
 ## Ready
@@ -72,12 +74,13 @@ kanban-plugin: board
     - WIP 2026-12-22: evening session. Goal: CR-0004 written, approved and applied. Validation stays blocked by H1.
     - Applied 2026-12-22 (PR #39, squash commit 26a0334, CR-0004): all three devices match Device Configuration 1.2 and are saved. 16 of 16 checks passed. Traffic not tested.
     - Handover 2026-12-22: only the validation re-run is left. Test host chosen: itc-uvy-ms01 on core01 Gi1/0/3 (see Done). Work is on main, no open branch.
-    - Before the re-run: a Linux USB stick that boots on ms01 (Gi1/0/3 stays shut until Linux is on the screen), the PAW-01 VM on the T470s (Hyper-V not enabled yet), the rtr01 WAN cable (in the spare cable bags), and a change record to open the test ports (Gi1/0/3 and Gi0/8).
+    - Before the re-run: a boot test of the Linux USB stick on ms01 (Gi1/0/3 stays shut until Linux is on the screen), the rtr01 WAN cable (in the spare cable bags), and a change record to open the test ports (Gi1/0/3 and Gi0/8).
     - Stick ready 2026-12-22: SanDisk 28.7 GB, Ubuntu Desktop 26.04.1 LTS live. ISO SHA-256 601e30fb...cf1bda1f matches Ubuntu's list. Written with Rufus 4.16 (DD mode), read back: only 12 bytes differ, all in the partition table header (expected).
     - Test boot on the T470s passed: UEFI, Secure Boot on. ping, nmcli, wget and Firefox present; no curl. Not proven yet: that ms01 boots it.
-    - Handover 2026-12-22 (late): on ms01 choose "Try Ubuntu" - the window opens with "Install Ubuntu" selected. Add the stick to the asset register on its next edit.
+    - Handover 2026-12-22 (late): on ms01 choose "Try Ubuntu" - the window opens with "Install Ubuntu" selected.
     - Validation plan 1.3 approved 2026-12-22 (PR #40, squash commit b2898b4): ms01 and PAW-01 named as test hosts, PN52 removed.
-    - Handover 2026-12-22 (23:40): next, off-rack: enable Hyper-V and build the PAW-01 VM. Its operating system is not decided. Then the change record. It includes a printed run sheet (commands, expected results, what to do on failure), because the T470s is offline while Gi0/8 is connected. Work is on main, no open branch.
+    - PAW-01 VM built 2026-12-23 (PR #41, squash commit a2f65ad): 10.10.0.10/24 set, off, no cable. Not proven yet: address active, IPv6 off. First command at the re-run: ip -br addr.
+    - Handover 2026-12-23: next, off-rack: write the change record to open Gi1/0/3 and Gi0/8, with a printed run sheet (commands, expected results, what to do on failure), because the T470s is offline while Gi0/8 is connected. Work is on main, no open branch.
 
 ## Review
 
