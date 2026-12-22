@@ -1,0 +1,286 @@
+T470s - build of the PAW-01 VM, 2026-12-22 23:45 to 2026-12-23 00:36
+Card: Apply Device Configuration 1.2 and re-run validation.
+No lab cable was connected and the rack was not touched: no Privileged Access Log entry, no change record
+(Operational Change Procedure, section 3: changes to PAW-01 are out of scope).
+Sanitised: local Windows user name replaced with <USER>.
+Windows output was pasted as text. VM output was photographed and typed up from the photos.
+PAW-01 here is a test stand-in for the validation re-run. It is not a hardened workstation.
+
+==============================================================================
+1. Before the build (T470s, PowerShell, 23:46 to 23:49)
+==============================================================================
+
+PS C:\IHPC> Get-CimInstance Win32_Processor | Format-List Name, NumberOfCores, NumberOfLogicalProcessors, VirtualizationFirmwareEnabled, SecondLevelAddressTranslationExtensions, VMMonitorModeExtensions
+
+Name                                    : Intel(R) Core(TM) i5-6300U CPU @ 2.40GHz
+NumberOfCores                           : 2
+NumberOfLogicalProcessors               : 4
+VirtualizationFirmwareEnabled           : False
+SecondLevelAddressTranslationExtensions : False
+VMMonitorModeExtensions                 : False
+
+Note: the three False lines are misleading. A running hypervisor hides these features from Windows.
+
+PS C:\IHPC> Get-CimInstance Win32_PhysicalMemory | Format-Table DeviceLocator, @{n='GB';e={$_.Capacity/1GB}}, Speed
+
+DeviceLocator  GB Speed
+-------------  -- -----
+ChannelA-DIMM0  4  2133
+ChannelB-DIMM0  8  2133
+
+PS C:\IHPC> Get-CimInstance Win32_OperatingSystem | Format-List BuildNumber, @{n='FreeRAM_GB';e={[math]::Round($_.FreePhysicalMemory/1MB,1)}}
+
+BuildNumber : 26300
+FreeRAM_GB  : 4.4
+
+PS C:\IHPC> Get-Volume -DriveLetter C | Format-List @{n='Size_GB';e={[math]::Round($_.Size/1GB,1)}}, @{n='Free_GB';e={[math]::Round($_.SizeRemaining/1GB,1)}}
+
+Size_GB : 237.3
+Free_GB : 175.9
+
+PS C:\IHPC> (Get-CimInstance Win32_ComputerSystem).HypervisorPresent
+True
+
+PS C:\IHPC> Get-ChildItem "$env:USERPROFILE\Downloads" -Filter *.iso | Format-Table Name, Length
+
+Name                                 Length
+----                                 ------
+ubuntu-26.04.1-desktop-amd64.iso 6482409472
+
+PS C:\IHPC> Get-Service vmms, vmcompute, hns -ErrorAction SilentlyContinue | Format-Table Name, Status, StartType
+
+Name       Status StartType
+----       ------ ---------
+hns       Running    Manual
+vmcompute Running    Manual
+vmms      Running Automatic
+
+PS C:\IHPC> Get-CimInstance -Namespace root\Microsoft\Windows\DeviceGuard -ClassName Win32_DeviceGuard | Format-List VirtualizationBasedSecurityStatus, SecurityServicesConfigured, SecurityServicesRunning
+
+VirtualizationBasedSecurityStatus : 2
+SecurityServicesConfigured        : {0}
+SecurityServicesRunning           : {0}
+
+PS C:\IHPC> (Get-CimInstance Win32_OperatingSystem).LastBootUpTime
+
+Tuesday, December 22, 2026 10:48:48 PM
+
+PS C:\IHPC> Get-WinEvent -LogName Setup -ErrorAction SilentlyContinue | Where-Object Message -match 'Hyper-V' | Select-Object -First 10 | Format-List TimeCreated, Id, Message
+(the three entries of 2026-12-22; four older entries of 2026-11-18 left out)
+
+TimeCreated : 12/22/2026 4:35:26 PM
+Id          : 9
+Message     : Selectable update Microsoft-Hyper-V of package
+              Microsoft-Hyper-V-ClientEdition was successfully turned on.
+
+TimeCreated : 12/22/2026 4:29:35 PM
+Id          : 13
+Message     : A reboot is necessary before the selectable update
+              Microsoft-Hyper-V of package Microsoft-Hyper-V-ClientEdition can
+              be turned on.
+
+TimeCreated : 12/22/2026 4:29:27 PM
+Id          : 7
+Message     : Initiating changes to turn on update Microsoft-Hyper-V of package
+              Microsoft-Hyper-V-ClientEdition. Client id: DISM Package Manager
+              Provider.
+
+Result: Hyper-V was enabled on 2026-12-22, 16:29 to 16:35, before this session.
+The board still listed it as open at 23:40.
+
+PS C:\IHPC> Get-VM | Format-Table Name, State, Generation, Path
+(no output: no VM existed)
+
+PS C:\IHPC> Get-VMSwitch | Format-Table Name, SwitchType, NetAdapterInterfaceDescription, AllowManagementOS
+
+Name           SwitchType NetAdapterInterfaceDescription AllowManagementOS
+----           ---------- ------------------------------ -----------------
+Default Switch   Internal                                             True
+
+PS C:\IHPC> Get-VMHost | Format-List VirtualMachinePath, VirtualHardDiskPath
+
+VirtualMachinePath  : C:\ProgramData\Microsoft\Windows\Hyper-V
+VirtualHardDiskPath : C:\ProgramData\Microsoft\Windows\Virtual Hard Disks
+
+==============================================================================
+2. VM created (T470s, elevated PowerShell, about 23:51)
+==============================================================================
+
+Command block as supplied. Its own output was not captured; the checks below show the result.
+
+& {
+  $ErrorActionPreference = 'Stop'
+  $vm  = 'PAW-01'
+  $iso = "$env:USERPROFILE\Downloads\ubuntu-26.04.1-desktop-amd64.iso"
+  $vhd = "C:\ProgramData\Microsoft\Windows\Virtual Hard Disks\$vm.vhdx"
+
+  if (-not (Test-Path $iso)) { throw "ISO not found: $iso" }
+
+  New-VM -Name $vm -Generation 2 -MemoryStartupBytes 4GB -NewVHDPath $vhd -NewVHDSizeBytes 40GB | Out-Null
+  Set-VM -Name $vm -ProcessorCount 2 -StaticMemory -AutomaticCheckpointsEnabled $false -AutomaticStartAction Nothing -AutomaticStopAction ShutDown
+  $dvd = Add-VMDvdDrive -VMName $vm -Path $iso -Passthru
+  Set-VMFirmware -VMName $vm -EnableSecureBoot On -SecureBootTemplate MicrosoftUEFICertificateAuthority -FirstBootDevice $dvd
+}
+
+PS C:\IHPC> Get-VM PAW-01 | Format-List Name, State, Generation, ProcessorCount, MemoryStartup, DynamicMemoryEnabled, AutomaticCheckpointsEnabled, AutomaticStartAction, AutomaticStopAction
+
+Name                        : PAW-01
+State                       : Off
+Generation                  : 2
+ProcessorCount              : 2
+MemoryStartup               : 4294967296
+DynamicMemoryEnabled        : False
+AutomaticCheckpointsEnabled : False
+AutomaticStartAction        : Nothing
+AutomaticStopAction         : ShutDown
+
+PS C:\IHPC> Get-VMFirmware PAW-01 | Format-List SecureBoot, SecureBootTemplate
+
+SecureBoot         : On
+SecureBootTemplate : MicrosoftUEFICertificateAuthority
+
+PS C:\IHPC> Get-VMNetworkAdapter PAW-01 | Format-List Name, SwitchName, Connected
+
+Name       : Network Adapter
+SwitchName :
+Connected  : False
+
+PS C:\IHPC> Get-VMDvdDrive PAW-01 | Format-List Path
+
+Path : C:\Users\<USER>\Downloads\ubuntu-26.04.1-desktop-amd64.iso
+
+PS C:\IHPC> Get-VHD "C:\ProgramData\Microsoft\Windows\Virtual Hard Disks\PAW-01.vhdx" | Format-List VhdType, Size, FileSize
+
+VhdType  : Dynamic
+Size     : 42949672960
+FileSize : 4194304
+
+==============================================================================
+3. Ubuntu installed, first checks (VM terminal, photo, 00:16)
+==============================================================================
+
+Ubuntu Desktop 26.04.1 LTS installed to the virtual disk with no network attached.
+The installer screens were not recorded.
+
+labadmin@paw-01:~$ hostname
+paw-01
+labadmin@paw-01:~$ findmnt /
+TARGET SOURCE    FSTYPE OPTIONS
+/      /dev/sda2 ext4   rw,relatime
+labadmin@paw-01:~$ mokutil --sb-state
+SecureBoot enabled
+labadmin@paw-01:~$ nmcli device
+DEVICE  TYPE      STATE                   CONNECTION
+lo      loopback  connected (externally)  lo
+eth0    ethernet  unavailable             --
+labadmin@paw-01:~$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+eth0             DOWN
+
+==============================================================================
+4. Fixed address set (VM terminal, photos, 00:24 and 00:27)
+==============================================================================
+
+Mistyped commands that changed nothing are left out.
+
+labadmin@paw-01:~$ sudo nmcli connection add type ethernet ifname eth0 con-name mgmt-vlan10 ipv4.method manual ipv4.addresses 10.10.0.10/24 ipv4.gateway 10.10.0.1 ipv6.method disabled
+Connection 'mgmt-vlan10' (92b78a15-3246-4ecf-bc53-47bd5f2c2761) successfully added.
+
+The installer had left a second ethernet profile, netplan-eth0. It could have competed for eth0, so it was removed.
+
+labadmin@paw-01:~$ sudo nmcli connection delete netplan-eth0
+Connection 'netplan-eth0' (626dd384-8b3d-3690-9511-192b2c79b3fd) successfully deleted.
+
+==============================================================================
+5. After a restart of the VM (VM terminal, photo, 00:31)
+==============================================================================
+
+labadmin@paw-01:~$ nmcli connection show
+NAME         UUID                                  TYPE      DEVICE
+lo           bcd0a341-d860-42ef-9499-2bd9ac9c4760  loopback  lo
+mgmt-vlan10  92b78a15-3246-4ecf-bc53-47bd5f2c2761  ethernet  --
+
+labadmin@paw-01:~$ nmcli -f ipv4 connection show mgmt-vlan10
+(shortened to the lines that matter)
+ipv4.method:                            manual
+ipv4.dns:                               --
+ipv4.addresses:                         10.10.0.10/24
+ipv4.gateway:                           10.10.0.1
+
+Result: the settings survived the restart, and netplan-eth0 did not come back.
+
+==============================================================================
+6. VM connected to the T470s Ethernet port (T470s, elevated PowerShell, 00:32)
+==============================================================================
+
+Command block as supplied. Its own output was not captured; the checks below show the result.
+
+& {
+  $ErrorActionPreference = 'Stop'
+  $nic = Get-NetAdapter -Name 'Ethernet'
+  if ($nic.InterfaceDescription -notmatch 'I219-LM') { throw "Wrong adapter: $($nic.InterfaceDescription)" }
+  if ($nic.Status -eq 'Up') { throw 'Ethernet has a live cable. Unplug it first.' }
+  New-VMSwitch -Name 'vSwitch-VLAN10' -NetAdapterName 'Ethernet' -AllowManagementOS $false | Out-Null
+  Connect-VMNetworkAdapter -VMName PAW-01 -SwitchName 'vSwitch-VLAN10'
+}
+
+PS C:\IHPC> Get-VMSwitch | Format-Table Name, SwitchType, NetAdapterInterfaceDescription, AllowManagementOS
+
+Name           SwitchType NetAdapterInterfaceDescription       AllowManagementOS
+----           ---------- ------------------------------       -----------------
+Default Switch   Internal                                                   True
+vSwitch-VLAN10   External Intel(R) Ethernet Connection I219-LM             False
+
+PS C:\IHPC> Get-VMNetworkAdapter PAW-01 | Format-List SwitchName, Connected
+
+SwitchName : vSwitch-VLAN10
+Connected  : True
+
+PS C:\IHPC> Get-NetAdapter | Format-Table Name, InterfaceDescription, Status
+
+Name                         InterfaceDescription                     Status
+----                         --------------------                     ------
+Wi-Fi                        Intel(R) Dual Band Wireless-AC 8260      Up
+vEthernet (Default Switch)   Hyper-V Virtual Ethernet Adapter         Up
+Ethernet                     Intel(R) Ethernet Connection I219-LM     Disconnec...
+Bluetooth Network Connection Bluetooth Device (Personal Area Network) Disconnec...
+
+PS C:\IHPC> Get-NetAdapterBinding -Name 'Ethernet' | Where-Object Enabled | Format-Table DisplayName, ComponentID
+
+DisplayName                       ComponentID
+-----------                       -----------
+Microsoft LLDP Protocol Driver    ms_lldp
+Hyper-V Extensible Virtual Switch vms_pp
+Nested Network Virtualization     ms_l1vhlwf
+
+Result: Windows has no IPv4 or IPv6 on the Ethernet port. LLDP (a protocol that announces a device to its
+neighbour) is still enabled on it. It carries no address.
+The switch does no VLAN tagging. The VM joins VLAN 10 only because itc-uvy-oob01 Gi0/8 is in VLAN 10.
+
+VM terminal, photo, 00:34, no cable in the port:
+
+labadmin@paw-01:~$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+eth0             DOWN
+labadmin@paw-01:~$ ip route
+(no output)
+
+==============================================================================
+7. As left (T470s, elevated PowerShell, 00:36)
+==============================================================================
+
+PS C:\IHPC> Stop-VM PAW-01
+PS C:\IHPC> Set-VMDvdDrive -VMName PAW-01 -Path $null
+PS C:\IHPC> Get-VM PAW-01 | Format-List Name, State
+
+Name  : PAW-01
+State : Off
+
+==============================================================================
+Not proven yet
+==============================================================================
+
+- That eth0 comes up with 10.10.0.10/24 and the route via 10.10.0.1.
+- That eth0 takes no IPv6 address.
+Both need a live cable to itc-uvy-oob01 Gi0/8, which needs an approved change record.
+First command of that session, in the VM: ip -br addr
