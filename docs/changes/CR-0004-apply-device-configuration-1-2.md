@@ -1,6 +1,6 @@
 # CR-0004 Apply Device Configuration 1.2 — plans and records the change that brings the three network devices in line with their approved design.
 
-**Status:** Draft · **Version:** 0.1 · **Last updated:** 2026-12-22 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.0 · **Last updated:** 2026-12-22 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
