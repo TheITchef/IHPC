@@ -60,7 +60,8 @@ kanban-plugin: board
     - Gate closed 2026-12-18 (PR #37). Before states are now in configs/network/ (read 2026-12-18). Next: write CR-0004 from them.
     - WIP 2026-12-22: evening session. Goal: CR-0004 written, approved and applied. Validation stays blocked by H1.
     - Applied 2026-12-22 (PR #39, squash commit 26a0334, CR-0004): all three devices match Device Configuration 1.2 and are saved. 16 of 16 checks passed. Traffic not tested.
-    - Handover 2026-12-22: only the validation re-run is left. It needs a VLAN 20 test host (H1), a live VLAN 10 host (PAW-01 VM on the T470s, Hyper-V not enabled yet) and the rtr01 WAN cable (not identified, in the spare cable bags). Next step: the card "Replacement VLAN 20 test host (blocks validation)". Work is on main, no open branch.
+    - Handover 2026-12-22: only the validation re-run is left. Test host chosen: itc-uvy-ms01 on core01 Gi1/0/3 (see Done). Work is on main, no open branch.
+    - Before the re-run: a Linux USB stick that boots on ms01 (Gi1/0/3 stays shut until Linux is on the screen), the PAW-01 VM on the T470s (Hyper-V not enabled yet), the rtr01 WAN cable (in the spare cable bags), the validation plan corrected (it still names the PN52 and port 40), and a change record to open the test ports.
 
 
 
@@ -71,10 +72,6 @@ kanban-plugin: board
 
 ## WIP
 
-- [ ] [[Replacement VLAN 20 test host (blocks validation)]]
-    - Why: the PN52 was the VLAN 20 test host and is sold. Validation (E2) needs a host in VLAN 20.
-    - Done when: a replacement is chosen and named on this card.
-    - WIP 2026-12-22: evening session. Desk work only, the rack stays off. Goal: choose the machine and write it on this card.
 
 ## Review
 
@@ -82,6 +79,13 @@ kanban-plugin: board
 
 ## Done
 
+- [ ] [[Replacement VLAN 20 test host (blocks validation)]]
+    - Why: the PN52 was the VLAN 20 test host and is sold. Validation (E2) needs a host in VLAN 20.
+    - Done when: a replacement is chosen and named on this card.
+    - WIP 2026-12-22: evening session. Desk work only, the rack stays off. Goal: choose the machine and write it on this card.
+    - Decision 2026-12-22 (D6): itc-uvy-ms01, live Linux from USB, nothing installed. 10.20.0.50 on core01 Gi1/0/3. Fallback: itc-uvy-esxi01 on Gi1/0/1.
+    - Why: cabled to a VLAN 20 port, and its iLO has its own port. The T470s is needed in VLAN 10 at the same time.
+    - Before the test: prove ms01 boots Linux from USB. Keep Gi1/0/3 shut until Linux is on the screen.
 - [ ] [[README status page]] — Done 2026-12-18: PR #38, squash commit f2935b6. README is the status page; decisions R1–R8 in the PR.
 - [ ] [[Lab asset register and evidence baseline]] — Done 2026-12-18: PR #37, squash commit 5be3039. Register docs/asset-register.md v0.6; run records 2026-12-04, 12-11, 12-18; configs/network/. Open items moved to the cards "Triage survey findings" and "T470s baseline hardening"
 - [ ] [[Change-Management SOP 1.1 — scope, lifecycle by type, approval evidence]] — Cancelled: superseded by lighter operating model (2026-11-06); PR #33 closed unmerged

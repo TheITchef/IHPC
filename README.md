@@ -5,8 +5,8 @@
 ## Status
 
 **Now** (updated 2026-12-22)\
-Phase 1 · Next: choose the VLAN 20 test host, then re-run validation\
-Blocked by: no VLAN 20 test host, no VLAN 10 test VM, no break-glass workstation
+Phase 1 · Next: prepare the test hosts, then re-run validation\
+Blocked by: ms01 not yet started from a Linux USB stick, no VLAN 10 test VM, rtr01 WAN cable not identified, no break-glass workstation
 
 | Phase | Progress | Status |
 |---|---|---|
