@@ -73,7 +73,9 @@ kanban-plugin: board
     - Applied 2026-12-22 (PR #39, squash commit 26a0334, CR-0004): all three devices match Device Configuration 1.2 and are saved. 16 of 16 checks passed. Traffic not tested.
     - Handover 2026-12-22: only the validation re-run is left. Test host chosen: itc-uvy-ms01 on core01 Gi1/0/3 (see Done). Work is on main, no open branch.
     - Before the re-run: a Linux USB stick that boots on ms01 (Gi1/0/3 stays shut until Linux is on the screen), the PAW-01 VM on the T470s (Hyper-V not enabled yet), the rtr01 WAN cable (in the spare cable bags), the validation plan corrected (it still names the PN52 and port 40), and a change record to open the test ports.
-    - WIP 2026-12-22 (21:24): desk work, rack off. Goal: Linux USB stick for ms01. Image: Ubuntu Desktop 26.04.1 LTS, run live, never installed.
+    - Stick ready 2026-12-22: SanDisk 28.7 GB, Ubuntu Desktop 26.04.1 LTS live. ISO SHA-256 601e30fb...cf1bda1f matches Ubuntu's list. Written with Rufus 4.16 (DD mode), read back: only 12 bytes differ, all in the partition table header (expected).
+    - Test boot on the T470s passed: UEFI, Secure Boot on. ping, nmcli, wget and Firefox present; no curl. Not proven yet: that ms01 boots it.
+    - Handover 2026-12-22 (late): on ms01 choose "Try Ubuntu" - the window opens with "Install Ubuntu" selected. Next, off-rack: correct the validation plan. Add the stick to the asset register on its next edit. Work is on main, no open branch.
 
 ## Review
 
