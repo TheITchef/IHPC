@@ -302,12 +302,12 @@ Added 2026-12-23.
 | Item | Time |
 |---|---|
 | Plan approved (PR #42) | 01:34 |
-| PDU-01 on | Between 18:55 and 18:58 (not noted) |
+| PDU-01 on | Between 18:55 and 18:58 (not noted). The itc-uvy-oob01 clock puts its start at about 18:57. |
 | Console session | About 19:10 to 21:24 |
 | Hold: itc-uvy-ms01 did not start | 19:58 to 20:04 |
 | Plan addition A2a approved | By 20:04 |
 | Gi1/0/3 open | 20:16 to 21:19 |
-| Gi0/8 open | 20:31 to 21:15 |
+| Gi0/8 open | 20:31 to about 21:14 |
 | PDU-01 off | 21:25 |
 
 **Verification results**
@@ -317,7 +317,7 @@ Added 2026-12-23.
 | 1 | oob01 | PASS. `disabled`. |
 | 2 | oob01 | PASS, with a note. The only difference is how the built-in certificate is shown: in full, or as a file name. |
 | 3 | core01 | PASS. `disabled`. |
-| 4 | core01 | DEVIATION. Certificate lines as in check 2, and one real difference: `length 0` under `line con 0` (departure 6). |
+| 4 | core01 | DEVIATION. Certificate lines as in check 2, and one real difference: `length 0` under `line con 0` (departure 6). Response: Continue. The line only changes how the console shows long output. The choice was written down at the review, not at the time. |
 | 5 | rtr01 | PASS. No cable. |
 | 6 | T470s | PASS. No cable. State Off. |
 
@@ -328,10 +328,11 @@ Added 2026-12-23.
 3. A2: the retry used a rear USB port. A third start followed under step A2a, and it worked.
 4. Tests that need no host were run before A2 was finished. This saved time and affects no result.
 5. B1: `wsl --shutdown` was added, to free memory for PAW-01. WSL is the Linux environment used for a course.
-6. `terminal length 0` changed the running configuration of itc-uvy-core01. The run sheet says it does not. It was not removed by hand. It was not saved, so the power-off should have cleared it. To be checked at the next session.
-7. C6: the WAN cable was never plugged in. It has no label yet.
+6. `terminal length 0` changed the running configuration of itc-uvy-core01. The run sheet says it does not. It was not removed by hand. It was not saved, so the power-off should have cleared it. The command was also used on itc-uvy-rtr01, and the plan had no check for that device. Both are to be checked at the next session.
+7. C6: the WAN cable was never plugged in. It was labelled after the session, with "WAN" and not "rtr01 WAN" (owner statement).
+8. A2: the step says STOP after the second failed start, and STOP means go to Close. The Operational Change Procedure (6.5) says that a hold ends the session. The work was held instead, A2a was approved, and the session continued the same evening. No port was open during the hold.
 
-**Rule kept:** the T470s was on no other network while it was connected to Gi0/8. Wi-Fi was off at 20:43. The switch logged the port coming up at about 20:44. The cable was out before Wi-Fi was turned on again.
+**Rule kept:** the T470s was on no other network while it was connected to Gi0/8. Wi-Fi was off at 20:43. The switch logged the port coming up at about 20:44. The cable was out before Wi-Fi was turned on again (owner statement). No log line shows the cable coming out: that part of the itc-uvy-oob01 output was not kept.
 
 **Evidence:** Phase 1 Validation Run 2026-12-23, `docs/runs/evidence/2026-12-23/` and Privileged Access Log entry 9.
 
@@ -344,7 +345,9 @@ Added 2026-12-23.
 - **What changes next time:**
   - The test host is started and checked before the session, clock included.
   - `terminal length 0` is treated as a change to the running configuration.
-  - The checks for "no differences" name the certificate lines as expected.
+  - The checks for "no differences" name the certificate lines as expected, and cover every device used.
+  - `show logging` is read on every device before power-off.
+  - If a STOP line is reached, Close is done. A changed plan is run in a new session.
 - **SC-01:** opening Gi0/8 has now worked once as a normal change. It can become an active standard change at the next revision of the Operational Change Procedure.
 
 ## 7. Acceptance criteria

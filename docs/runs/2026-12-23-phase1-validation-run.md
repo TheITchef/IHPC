@@ -1,6 +1,6 @@
 # Phase 1 Validation Run 2026-12-23 — records the third bench session, which tested the corrected Phase 1 configuration with real traffic.
 
-**Status:** Draft · **Version:** 0.1 · **Last updated:** 2026-12-23 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.0 · **Last updated:** 2026-12-23 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -43,12 +43,14 @@ This session sent that traffic. A server in the Servers segment tried to reach a
 | Prerequisites checked | 13:24 to 13:52 |
 | Session open, repository checked | 18:36 |
 | T470s on the phone hotspot | 18:53 |
-| PDU-01 on | Between 18:55 and 18:58 (not noted) |
+| PDU-01 on | Between 18:55 and 18:58 (not noted). The itc-uvy-oob01 clock puts its start at about 18:57. |
 | Console session | About 19:10 to 21:24 |
 | Gi1/0/3 open | 20:16 to 21:19 |
-| Gi0/8 open | 20:31 to 21:15 |
+| Gi0/8 open | 20:31 to about 21:14 |
 | T470s offline (Part B) | 20:43 to about 21:10 |
 | PDU-01 off | 21:25 |
+
+**Servers at power-on:** only itc-uvy-ms01 started by itself. itc-uvy-dc01, itc-uvy-esxi01 and itc-uvy-esxi02 stayed off (owner statement). It was the same on 2026-12-22.
 
 **Prerequisites, checked before the session**
 
@@ -98,7 +100,7 @@ The core01 clock is about 20 minutes fast. Its log times are UTC plus 20 minutes
 |---|---|
 | V10 | PASS |
 | V11 | PASS. One deny line in each list. |
-| V12 | **PASS.** From 10.20.0.50, the ping to 10.10.0.10 failed: 0 of 4, `Packet filtered` from 10.20.0.1. The target was alive: core01 held its hardware address. 10.10.0.1 replied 4 of 4, as designed. |
+| V12 | **PASS.** From 10.20.0.50, the ping to 10.10.0.10 failed: 0 of 4, `Packet filtered` from 10.20.0.1. The target was alive: core01 held its hardware address, and logged traffic from it before the test (V28, 20:54) and after it (V23, 21:05). 10.10.0.1 replied 4 of 4, as designed. |
 | V13 | **PASS.** MGMT-OUT went from no matches to 4, one for each packet. The log shows `MGMT-OUT denied icmp 10.20.0.50 -> 10.10.0.10`. |
 | V28 | PASS. From PAW-01, the ping to 10.10.0.1 failed: 0 of 4. MGMT-IN went from 54 to 62, and the log names the ping. |
 | V29 | PASS |
@@ -138,13 +140,13 @@ The core01 clock is about 20 minutes fast. Its log times are UTC plus 20 minutes
 
 **Finding 1 — itc-uvy-ms01 lost its BIOS settings.** At power-on it reset them to factory defaults (18:58). Its clock went back to 2001-01-01. The cause is not known. A weak battery on the system board is one possible cause. The settings held through the restarts that followed. Whether they survive with the power off is not tested.
 
-**Finding 2 — a wrong clock stopped Ubuntu from starting.** Two starts from the USB stick did not reach the desktop. The first stopped while reading the package list. After the clock was set, the third start worked, with the same stick, port and menu choice as the second. The likely reason is that Ubuntu checks a signature with a date on it.
+**Finding 2 — a wrong clock stopped Ubuntu from starting.** Two starts from the USB stick did not reach the desktop. Both stopped at the same line, while reading the package list (first start: photo; second start: owner statement). Then only the clock was set, and the third start worked, with the same stick, port and menu choice as the second. The likely reason is that Ubuntu checks a signature with a date on it. This was not tested.
 
 **Finding 3 — itc-uvy-ms01 has a failed memory module.** Processor 1, DIMM 12, uncorrectable error. The server leaves it out: Ubuntu saw 220 GiB. The owner knew of the fault, but it was not recorded. The Rack Inventory Verification Run (2026-10-02) gives 256 GB.
 
 **Finding 4 — the itc-uvy-ms01 disk holds a Windows partition that was not shut down cleanly.** Ubuntu tried to open it at start-up and fell back to read-only. The plan says the disk is not used. That is not fully true for a live system.
 
-**Finding 5 — `terminal length 0` left a line in the running configuration of itc-uvy-core01.** `length 0` appeared under `line con 0`. CR-0005 and the Lab Asset Survey Run 2026-12-18 say the command changes no configuration. It was not saved.
+**Finding 5 — `terminal length 0` left a line in the running configuration of itc-uvy-core01.** `length 0` appeared under `line con 0`. CR-0005 and the Lab Asset Survey Run 2026-12-18 say the command changes no configuration. It was not saved. The command was also used on the other two devices. itc-uvy-oob01 shows no such line. itc-uvy-rtr01 was not compared.
 
 **Finding 6 — the itc-uvy-core01 clock is not synchronised.** It is about 20 minutes fast. itc-uvy-oob01 has no set time. Log lines from different devices cannot be compared directly. Time was deferred in the design.
 
@@ -164,14 +166,15 @@ Departures from the CR-0005 steps are in its Outcome.
 ### 6.6 State at end of session
 
 - Gi1/0/3 and Gi0/8 are shut. No configuration was saved. The rack is off.
-- The itc-uvy-rtr01 WAN cable is unplugged. It lies on the owner's bench without a label.
+- The itc-uvy-rtr01 WAN cable is unplugged. It lies on the owner's bench. It was labelled "WAN" after the session (owner statement).
 - The management segment is closed in both directions, shown by traffic.
 - The BIOS clock of itc-uvy-ms01 is set. Its other settings are at factory defaults.
 
 ### 6.7 What is left
 
 - V16, V17, V21 and V22, and V23 again with the internet link up. They need a new change record.
-- At the start of that session: read the itc-uvy-ms01 clock before Ubuntu is started, and check that `length 0` is gone from itc-uvy-core01.
+- At the start of that session: read the itc-uvy-ms01 clock before Ubuntu is started, and check that no `length 0` line is in the running configuration of itc-uvy-core01 and itc-uvy-rtr01.
+- Before power-off: read `show logging` on every device used. The log is lost when the power goes.
 
 Phase 1 is not fully validated until these tests have run.
 
