@@ -1,0 +1,162 @@
+itc-uvy-ms01, PAW-01 and T470s - screen output, 2026-12-23. Validation re-run under CR-0005.
+Typed up from photos taken during the session, except where a line says "pasted". The photos are not in the repository.
+Sanitised: MAC addresses removed. The iLO IPv6 address is left out because it contains one.
+Times are Swedish time (UTC+1). The clock on the itc-uvy-ms01 desktop shows UTC.
+
+==============================================================================
+1. T470s: network before the console session (pasted, 18:53)
+==============================================================================
+
+PS C:\IHPC> Get-NetConnectionProfile
+Name             : POCO X8s 2
+InterfaceAlias   : Wi-Fi
+NetworkCategory  : Public
+IPv4Connectivity : Internet
+IPv6Connectivity : NoTraffic
+(two lines left out)
+
+==============================================================================
+2. itc-uvy-ms01: BIOS reset to defaults (18:58)
+==============================================================================
+
+[S]ystem is being default configured. This may take a few minutes...
+[...] complete, the system will be automatically power cycled!
+(the left edge of the screen is outside the photo)
+
+==============================================================================
+3. itc-uvy-ms01: first start from the stick, front USB 3.0 port (text at 19:26)
+==============================================================================
+
+The disk contains an unclean file system (0, 0).
+Metadata kept in Windows cache, refused to mount.
+Falling back to read-only mount because the NTFS partition is in an
+unsafe state. Please resume and shutdown Windows fully (no hibernation
+or fast restarting.)
+Could not mount read-write, trying read-only
+(the same block is shown a second time; setup messages left out)
+Ign:1 file:/cdrom resolute InRelease
+Get:2 file:/cdrom resolute Release [664 B]
+Get:3 file:/cdrom resolute Release.gpg [228 B]
+Get:4 file:/cdrom resolute/main amd64 Packages [32.0 kB]
+Get:5 file:/cdrom resolute/restricted amd64 Packages [14.5 kB]
+
+No new line until the server was switched off at about 19:39.
+
+==============================================================================
+4. itc-uvy-ms01: start-up screen before the second start (19:42)
+==============================================================================
+
+Boot Mode: UEFI
+207-Memory initialization error on Processor 1, DIMM 12.
+The operating system may not have access to all of the memory
+installed in the system.
+295-DIMM Failure - Uncorrectable Memory Error -
+ Processor 1, DIMM 12.
+This memory will not be available to the operating system.
+ACTION: Replace the failed DIMM to restore the full amount of memory.
+(other lines left out)
+
+==============================================================================
+5. itc-uvy-ms01: BIOS clock before and after step A2a
+==============================================================================
+
+19:58  Date [01/01/2001]  Time [00:58:33]  Time Zone [UTC-00:00]  Time Format [UTC]
+20:08  Date [12/23/2026]  Time [19:07:45]  Time Zone [UTC-00:00]  Time Format [UTC]
+
+==============================================================================
+6. itc-uvy-ms01: steps A3, A5 and A6 (20:14 to 20:25)
+==============================================================================
+
+ubuntu@ubuntu:~$ ip -br link                          (20:14, Gi1/0/3 shut)
+lo      UNKNOWN  <LOOPBACK,UP,LOWER_UP>
+eno1    DOWN     <NO-CARRIER,BROADCAST,MULTICAST,UP>
+eno2    DOWN     <NO-CARRIER,BROADCAST,MULTICAST,UP>
+eno3    DOWN     <NO-CARRIER,BROADCAST,MULTICAST,UP>
+eno4    DOWN     <NO-CARRIER,BROADCAST,MULTICAST,UP>
+
+ubuntu@ubuntu:~$ ip -br link                          (20:18, Gi1/0/3 open)
+lo      UNKNOWN  <LOOPBACK,UP,LOWER_UP>
+eno1    UP       <BROADCAST,MULTICAST,UP,LOWER_UP>
+eno2    DOWN     <NO-CARRIER,BROADCAST,MULTICAST,UP>
+eno3    DOWN     <NO-CARRIER,BROADCAST,MULTICAST,UP>
+eno4    DOWN     <NO-CARRIER,BROADCAST,MULTICAST,UP>
+
+The address was set with the nmcli commands in CR-0005, A6. A first try with a typing error was rejected.
+
+ubuntu@ubuntu:~$ ip -br addr
+lo      UNKNOWN  127.0.0.1/8 ::1/128
+eno1    UP       10.20.0.50/24
+eno2    DOWN
+eno3    DOWN
+eno4    DOWN
+ubuntu@ubuntu:~$ ping -c 4 10.20.0.1
+4 packets transmitted, 4 received, 0% packet loss, time 3005ms
+ubuntu@ubuntu:~$ free -h
+        total   used   free    shared  buff/cache  available
+Mem:    220Gi   3.2Gi  210Gi   147Mi   8.4Gi       217Gi
+Swap:   0B      0B     0B
+
+==============================================================================
+7. T470s: step B1 (20:42 and 20:43)
+==============================================================================
+
+PS C:\IHPC> wsl --shutdown
+PS C:\IHPC> Get-NetAdapter
+Name                          InterfaceDescription                    Status
+Wi-Fi                         Intel(R) Dual Band Wireless-AC 8260     Disco...
+vEthernet (Default Switc...   Hyper-V Virtual Ethernet Adapter        Up
+vEthernet (WSL (Hyper-V ...   Hyper-V Virtual Ethernet Adapter #2     Up
+Ethernet                      Intel(R) Ethernet Connection I219-LM    Disco...
+
+Quick settings panel, 20:43: Wi-Fi off, Bluetooth off.
+
+==============================================================================
+8. PAW-01: step B4 (20:48)
+==============================================================================
+
+labadmin@paw-01:~$ ip -br addr
+lo      UNKNOWN  127.0.0.1/8 ::1/128
+eth0    UP       10.10.0.10/24
+labadmin@paw-01:~$ ip route
+default via 10.10.0.1 dev eth0 proto static metric 20100
+10.10.0.0/24 dev eth0 proto kernel scope link src 10.10.0.10 metric 100
+
+==============================================================================
+9. PAW-01: V28 (20:54) and V23 (21:05)
+==============================================================================
+
+labadmin@paw-01:~$ ping -c 4 10.10.0.1
+4 packets transmitted, 0 received, 100% packet loss, time 3059ms
+labadmin@paw-01:~$ ping -c 4 8.8.8.8
+4 packets transmitted, 0 received, 100% packet loss, time 3062ms
+
+==============================================================================
+10. itc-uvy-ms01: V12 (21:00 and 21:03)
+==============================================================================
+
+ubuntu@ubuntu:~$ ping -c 4 10.10.0.10
+PING 10.10.0.10 (10.10.0.10) 56(84) bytes of data.
+From 10.20.0.1 icmp_seq=1 Packet filtered
+From 10.20.0.1 icmp_seq=2 Packet filtered
+From 10.20.0.1 icmp_seq=3 Packet filtered
+From 10.20.0.1 icmp_seq=4 Packet filtered
+4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3004ms
+
+ubuntu@ubuntu:~$ ping -c 4 10.10.0.1
+64 bytes from 10.10.0.1: icmp_seq=1 ttl=254 time=1.52 ms
+64 bytes from 10.10.0.1: icmp_seq=2 ttl=254 time=1.51 ms
+64 bytes from 10.10.0.1: icmp_seq=3 ttl=254 time=1.57 ms
+64 bytes from 10.10.0.1: icmp_seq=4 ttl=254 time=1.63 ms
+4 packets transmitted, 4 received, 0% packet loss, time 3005ms
+
+==============================================================================
+11. T470s: after steps C1 and C2 (21:11)
+==============================================================================
+
+PS C:\IHPC> Get-VM PAW-01
+Name   State CPUUsage(%) MemoryAssigned(M) Uptime   Status             Version
+PAW-01 Off   0           0                 00:00:00 Operating normally 12.0
+PS C:\IHPC> Get-NetConnectionProfile
+Name             : POCO X8s 2
+InterfaceAlias   : Wi-Fi
+(other lines as in 1)

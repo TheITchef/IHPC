@@ -1,0 +1,124 @@
+! itc-uvy-rtr01 — console session for CR-0005, 2026-12-23, 19:35 to about 19:38
+! Path: console, USB-to-RJ45 cable (cable 2), directly into the T470s, COM3 9600 8N1. Privileged Access Log entry 9.
+! Sanitised per Lab Asset Survey Run 2026-12-04, 6.2, and 2026-12-18, 6.2. MAC addresses removed.
+! Empty lines and empty prompt lines cut. Text copied from the PuTTY window; long lines cut at the window edge
+! were completed from pastes or photos of the same session, or are marked.
+! WAN cable unplugged for the whole session: Gi8 is down.
+
+! ===== Tests V14, V15, V19, V20, V24, V25, V26, V27, V30 =====
+itc-uvy-rtr01>en
+itc-uvy-rtr01#terminal length 0
+itc-uvy-rtr01#show zone security
+zone self
+Description: System Defined Zone
+zone INSIDE
+ Member Interfaces:
+ Vlan30
+zone OUTSIDE
+ Member Interfaces:
+ GigabitEthernet8
+itc-uvy-rtr01#show zone-pair security
+Zone-pair name IN-OUT
+    Source-Zone INSIDE  Destination-Zone OUTSIDE
+    service-policy INSIDE-TO-OUTSIDE
+itc-uvy-rtr01#show policy-map type inspect zone-pair
+policy exists on zp IN-OUT
+  Zone-pair: IN-OUT
+  Service-policy inspect : INSIDE-TO-OUTSIDE
+    Class-map: LAB-OUT (match-any)
+      Match: protocol tcp
+        0 packets, 0 bytes
+        30 second rate 0 bps
+      Match: protocol udp
+        0 packets, 0 bytes
+        30 second rate 0 bps
+      Match: protocol icmp
+        0 packets, 0 bytes
+        30 second rate 0 bps
+   Inspect
+        Session creations since subsystem startup or last reset 0
+        Current session counts (estab/half-open/terminating) [0:0:0]
+        Maxever session counts (estab/half-open/terminating) [0:0:0]
+        Last session created never
+        Last statistic reset never
+        Last session creation rate 0
+        Maxever session creation rate 0
+        Last half-open session total 0
+        TCP reassembly statistics
+        received 0 packets out-of-order; dropped 0
+        peak memory usage 0 KB; current usage: 0 KB
+        peak queue length 0
+    Class-map: class-default (match-any)
+      Match: any
+      Drop
+        0 packets, 0 bytes
+itc-uvy-rtr01#show ip nat statistics
+Total active translations: 0 (0 static, 0 dynamic; 0 extended)
+Peak translations: 0
+Outside interfaces:
+  GigabitEthernet8
+Inside interfaces:
+  Vlan30
+Hits: 0  Misses: 0
+CEF Translated packets: 0, CEF Punted packets: 0
+Expired translations: 0
+Dynamic mappings:
+-- Inside Source
+[Id: 1] access-list NAT-SRV interface GigabitEthernet8 refcount 0
+Total doors: 0
+Appl doors: 0
+Normal doors: 0
+Queued Packets: 0
+itc-uvy-rtr01#show ip access-lists NAT-SRV
+Standard IP access list NAT-SRV
+    10 permit 10.20.0.0, wildcard bits 0.0.0.255
+itc-uvy-rtr01#show running-config interface Gi7
+Building configuration...
+Current configuration : 115 bytes
+!
+interface GigabitEthernet7
+ description transit to itc-uvy-core01
+ switchport access vlan 30
+ no ip address
+end
+itc-uvy-rtr01#show interfaces Gi7 switchport
+Name: Gi7
+Switchport: Enabled
+Administrative Mode: static access
+Operational Mode: static access
+Administrative Trunking Encapsulation: dot1q
+Operational Trunking Encapsulation: native
+Negotiation of Trunking: Disabled
+Access Mode VLAN: 30 (transit)
+Trunking Native Mode VLAN: 1 (default)
+Trunking VLANs Enabled: ALL
+Trunking VLANs Active: 30
+Protected: false
+Priority for untagged frames: 0
+Override vlan tag priority: FALSE
+Voice VLAN: none
+Appliance trust: none
+itc-uvy-rtr01#show ip interface brief | include Vlan30
+Vlan30                     10.30.0.2       YES NVRAM  up                    up
+itc-uvy-rtr01#ping 10.30.0.1
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.30.0.1, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/2/4 ms
+itc-uvy-rtr01#show ip route static
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       a - application route
+       + - replicated route, % - next hop override
+Gateway of last resort is not set
+      10.0.0.0/8 is variably subnetted, 3 subnets, 3 masks
+S        10.20.0.0/24 [1/0] via 10.30.0.1
+itc-uvy-rtr01#show running-config | include ip http|transport input
+no ip http server
+no ip http secure-server
+ transport input none
