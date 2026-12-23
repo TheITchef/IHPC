@@ -1,6 +1,6 @@
 # CR-0005 Open the test ports — plans and records the temporary connections needed to re-run the Phase 1 validation.
 
-**Status:** Draft · **Version:** 0.2 · **Last updated:** 2026-12-23 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.0 · **Last updated:** 2026-12-23 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
