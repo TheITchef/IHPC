@@ -1,6 +1,6 @@
 # CR-0005 Open the test ports — plans and records the temporary connections needed to re-run the Phase 1 validation.
 
-**Status:** Approved · **Version:** 1.0 · **Last updated:** 2026-12-23 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.1 · **Last updated:** 2026-12-23 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -256,6 +256,16 @@ end
 
 **Do not save the configuration on any device.**
 
+#### Plan addition — added 2026-12-23, approved before the work
+
+itc-uvy-ms01 reset its BIOS settings to defaults at power-on, and its clock showed 2001-01-01. Ubuntu did not start in two tries (A2). The work was held, and one step was added. The approval is a comment on PR #42, posted by 20:04.
+
+| # | Do | Expect | If not |
+|---|---|---|---|
+| A2a | In the itc-uvy-ms01 BIOS (RBSU, Date and Time), set the date and the current UTC time. Change nothing else. Save. Repeat A2 once, with 12 minutes as the limit. | The Ubuntu desktop. | STOP |
+
+Risk: low. No network port was open. Backout: none needed, a correct clock is the wanted state.
+
 ### 6.6 Backout plan
 
 **Trigger:** a STOP line in 6.5, a command with an unexpected result, or any doubt about what is connected to what.
@@ -285,11 +295,57 @@ If the command in checks 2 and 4 is not accepted, read `show running-config inte
 
 ### 6.8 Outcome
 
-To be written after the work.
+Added 2026-12-23.
+
+**Result: completed.** Both test ports were opened, used and shut again. Nothing was saved. The internet part (A7 to A9, A11 to A14, B10, B12) was not done, because of time.
+
+| Item | Time |
+|---|---|
+| Plan approved (PR #42) | 01:34 |
+| PDU-01 on | Between 18:55 and 18:58 (not noted) |
+| Console session | About 19:10 to 21:24 |
+| Hold: itc-uvy-ms01 did not start | 19:58 to 20:04 |
+| Plan addition A2a approved | By 20:04 |
+| Gi1/0/3 open | 20:16 to 21:19 |
+| Gi0/8 open | 20:31 to 21:15 |
+| PDU-01 off | 21:25 |
+
+**Verification results**
+
+| # | Device | Result |
+|---|---|---|
+| 1 | oob01 | PASS. `disabled`. |
+| 2 | oob01 | PASS, with a note. The only difference is how the built-in certificate is shown: in full, or as a file name. |
+| 3 | core01 | PASS. `disabled`. |
+| 4 | core01 | DEVIATION. Certificate lines as in check 2, and one real difference: `length 0` under `line con 0` (departure 6). |
+| 5 | rtr01 | PASS. No cable. |
+| 6 | T470s | PASS. No cable. State Off. |
+
+**Departures from the steps**
+
+1. P2: PAW-01 was started once without a cable. The step says not to start it. No effect.
+2. The itc-uvy-ms01 BIOS reset at power-on was not planned. The owner chose to continue (19:06): the server's own disk was not used and no port was open.
+3. A2: the retry used a rear USB port. A third start followed under step A2a, and it worked.
+4. Tests that need no host were run before A2 was finished. This saved time and affects no result.
+5. B1: `wsl --shutdown` was added, to free memory for PAW-01. WSL is the Linux environment used for a course.
+6. `terminal length 0` changed the running configuration of itc-uvy-core01. The run sheet says it does not. It was not removed by hand. It was not saved, so the power-off should have cleared it. To be checked at the next session.
+7. C6: the WAN cable was never plugged in. It has no label yet.
+
+**Rule kept:** the T470s was on no other network while it was connected to Gi0/8. Wi-Fi was off at 20:43. The switch logged the port coming up at about 20:44. The cable was out before Wi-Fi was turned on again.
+
+**Evidence:** Phase 1 Validation Run 2026-12-23, `docs/runs/evidence/2026-12-23/` and Privileged Access Log entry 9.
 
 ### 6.9 Post-implementation review
 
-To be written after the work.
+Added 2026-12-23.
+
+- **Did it achieve its reason?** Yes, for the management segment: the block is shown by traffic (V12, V13). Partly for the whole plan: V16, V17, V21 and V22 were not run. They need a new change record.
+- **What went well:** the hold. The cause was found by reading the clock, the plan was changed and approved, and only then was the setting changed.
+- **What changes next time:**
+  - The test host is started and checked before the session, clock included.
+  - `terminal length 0` is treated as a change to the running configuration.
+  - The checks for "no differences" name the certificate lines as expected.
+- **SC-01:** opening Gi0/8 has now worked once as a normal change. It can become an active standard change at the next revision of the Operational Change Procedure.
 
 ## 7. Acceptance criteria
 

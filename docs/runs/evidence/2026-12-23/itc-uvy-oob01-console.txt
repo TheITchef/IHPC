@@ -1,0 +1,144 @@
+! itc-uvy-oob01 — console session for CR-0005, 2026-12-23, 19:46 to 21:15
+! Path: console, USB-to-RJ45 cable (cable 2), directly into the T470s, COM3 9600 8N1. Privileged Access Log entry 9.
+! Sanitised per Lab Asset Survey Run 2026-12-04, 6.2, and 2026-12-18, 6.2. MAC addresses removed.
+! Empty lines and empty prompt lines cut. Text copied from the PuTTY window; long lines cut at the window edge
+! were completed from pastes or photos of the same session, or are marked.
+! The device clock is not set. It counts from 1 March at start-up.
+
+! ===== Tests V1, V2, V3, V4, V30 (19:48) =====
+itc-uvy-oob01>en
+itc-uvy-oob01#terminal length 0
+itc-uvy-oob01#show running-config | include hostname
+hostname itc-uvy-oob01
+itc-uvy-oob01#show vlan brief
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gi0/4, Gi0/5, Gi0/6, Gi0/7
+                                                Gi0/10
+10   mgmt                             active    Gi0/1, Gi0/2, Gi0/3, Gi0/8
+1002 fddi-default                     act/unsup
+1003 token-ring-default               act/unsup
+1004 fddinet-default                  act/unsup
+1005 trnet-default                    act/unsup
+itc-uvy-oob01#show interfaces trunk
+Port        Mode             Encapsulation  Status        Native vlan
+Gi0/9       on               802.1q         trunking      1
+Port        Vlans allowed on trunk
+Gi0/9       10
+Port        Vlans allowed and active in management domain
+Gi0/9       10
+Port        Vlans in spanning tree forwarding state and not pruned
+Gi0/9       10
+itc-uvy-oob01#show running-config | include ip http|transport input
+no ip http server
+no ip http secure-server
+ transport input none
+ transport input none
+itc-uvy-oob01#show running-config | begin interface GigabitEthernet0/1
+interface GigabitEthernet0/1
+ description RESERVED controllers iDRAC-iLO activate when servers introduced
+ switchport access vlan 10
+ switchport mode access
+ shutdown
+!
+interface GigabitEthernet0/2
+ description RESERVED controllers iDRAC-iLO activate when servers introduced
+ switchport access vlan 10
+ switchport mode access
+ shutdown
+!
+interface GigabitEthernet0/3
+ description RESERVED controllers iDRAC-iLO activate when servers introduced
+ switchport access vlan 10
+ switchport mode access
+ shutdown
+!
+interface GigabitEthernet0/4
+ description UNUSED held shut
+ shutdown
+!
+interface GigabitEthernet0/5
+ description UNUSED held shut
+ shutdown
+!
+interface GigabitEthernet0/6
+ description UNUSED held shut
+ shutdown
+!
+interface GigabitEthernet0/7
+ description UNUSED held shut
+ shutdown
+!
+interface GigabitEthernet0/8
+ description RESERVED PAW-01 activate on break-glass connect
+ switchport access vlan 10
+ switchport mode access
+ shutdown
+!
+interface GigabitEthernet0/9
+ description uplink to itc-uvy-core01
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 10
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface GigabitEthernet0/10
+ description UNUSED held shut
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+no ip http server
+no ip http secure-server
+!
+ip sla enable reaction-alerts
+!
+!
+!
+line con 0
+line vty 0 4
+ login
+ transport input none
+line vty 5 15
+ login
+ transport input none
+!
+end
+
+! ===== A15: port opened (20:31) =====
+itc-uvy-oob01>en
+itc-uvy-oob01#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+itc-uvy-oob01(config)#interface GigabitEthernet0/8
+itc-uvy-oob01(config-if)# no shutdown
+itc-uvy-oob01(config-if)#end
+itc-uvy-oob01#show interfaces Gi0/8 status
+*Mar  1 01:33:34.500: %SYS-5-CONFIG_I: Configured from console by console
+Port      Name               Status       Vlan       Duplex  Speed Type
+Gi0/8     RESERVED PAW-01 ac notconnect   10           auto   auto 10/100/1000BaseTX
+*Mar  1 01:33:36.482: %LINK-3-UPDOWN: Interface GigabitEthernet0/8, changed state to down
+*Mar  1 01:46:38.955: %LINK-3-UPDOWN: Interface GigabitEthernet0/8, changed state to up
+*Mar  1 01:46:39.957: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/8, changed [cut at the window edge]
+
+! ===== C3: port shut, checks 1 and 2 (21:15) =====
+itc-uvy-oob01#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+itc-uvy-oob01(config)#interface GigabitEthernet0/8
+itc-uvy-oob01(config-if)# shutdown
+itc-uvy-oob01(config-if)#end
+itc-uvy-oob01#show interfaces Gi0/8 status
+Port      Name               Status       Vlan       Duplex  Speed Type
+Gi0/8     RESERVED PAW-01 ac disabled     10           auto   auto 10/100/1000BaseTX
+*Mar  1 02:16:03.111: %SYS-5-CONFIG_I: Configured from console by console
+*Mar  1 02:16:05.098: %LINK-5-CHANGED: Interface GigabitEthernet0/8, changed state to administratively down
+itc-uvy-oob01#$ifferences nvram:startup-config system:running-config
+!Contextual Config Diffs:
+crypto pki certificate chain TP-self-signed-452501376
+ +certificate self-signed 01
+  <CERTIFICATE BODY CUT: public certificate data, not a secret>
+  +quit
+crypto pki certificate chain TP-self-signed-452501376
+ -certificate self-signed 01 nvram:IOS-Self-Sig#3636.cer
