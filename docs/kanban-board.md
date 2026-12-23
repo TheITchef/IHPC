@@ -10,6 +10,7 @@ kanban-plugin: board
     - Why: 2026-11-26, oob01 has no console login and no enable password. The design defers users (device-configuration.md line 80). Also: PoE off on unused ports, Null0 for unused 10.x on core01.
     - Done when: every network device asks for a login on the console, logs out idle sessions, and the design says so.
     - Also (2026-12-23): device clocks are not synchronised. core01 is about 20 minutes fast, oob01 has no set time.
+    - Also (2026-12-23): itc-uvy-rtr01 has no firewall policy for traffic to the router itself (the self zone). It is protected only because no service listens. Decide on an outside-to-self policy.
     - Also (2026-12-03): core01 call-home active, stray switchport mode access on Gi1/0/40, leftover PnP files in flash. oob01 leftover dhcp-snoop file. rtr01 runs a 2015 IOS image.
 - [ ] [[Phase 1 Document Corrections]]
     - Why: the documents do not match the lab. Known: the port map labels the T470s as PAW-02. To verify: core01 is 48P, esxi01 has 8 NICs, the iLO name itc-uvy-ms-01, dc01 iDRAC placement.
@@ -17,6 +18,7 @@ kanban-plugin: board
     - Verified 2026-12-03: core01 is WS-C3850-48P (show version). The port map still says 48T.
     - Also (2026-12-23): validation plan 1.3, 6.9.2 says the PAW-01 VM is not built yet. It is built (PR #41).
     - Also (2026-12-23, validation run): the itc-uvy-ms01 LOM1 cable to core01 Gi1/0/3 is confirmed by link state (register 6.9 says "per tag"). itc-uvy-ms01 has 220 GiB usable memory, not 256 GB. `terminal length 0` changes the running configuration of core01. SC-01 worked once and can become an active standard change.
+    - Also (2026-12-23): validation plan 6.5 says the missing outside-to-inside policy protects the edge. That covers traffic through the router, not to its own address (V17). Asset register 6.11 still says the WAN cable is in the spare bags: it is on the bench, labelled "WAN".
     - Stale facts known 2026-12-04, not to be trusted until fixed: Operational Change Procedure 6.7 names the PN52 as break-glass workstation. The Privileged Access Log baseline (2026-10-08) is out of date. Project instructions section 11 (esxi01 "ESXi 8.0", dc01 RAID1). Each is corrected against the asset register.
 - [ ] [[Privileged Access Log 1.1 — break-glass from another workstation]]
     - Why: the PN52 is gone. The Wi-Fi-off rule assumed two workstations (H4), and no break-glass workstation exists (H2).
@@ -88,9 +90,9 @@ kanban-plugin: board
     - PAW-01 VM built 2026-12-23 (PR #41, squash commit a2f65ad): 10.10.0.10/24 set, off, no cable. Not proven yet: address active, IPv6 off. First command at the re-run: ip -br addr.
     - CR-0005 done 2026-12-23 (PR #42, squash commit 340beeb): both test ports opened for one session and shut again. Run record approved (1.0).
     - Validation re-run 2026-12-23 (evening): 26 of 30 active tests passed, none failed. Servers are blocked from management, shown by traffic (V12, V13). Not run, for lack of time: V16, V17, V21, V22 (internet link).
-    - Handover 2026-12-23 (22:10): owner review done, records merged. No open branch. The rack is off, both test ports are shut, nothing was saved.
-    - Next: CR-0006 for the internet tests (V16, V17, V21, V22, and V23 again), in its own thread. Then the rack session.
-    - At that session: see the run record 2026-12-23, 6.7, and CR-0005, 6.9 (ms01 clock, `length 0` on core01 and rtr01, `show logging` before power-off).
+    - CR-0006 plan approved 2026-12-23 (PR #43, open until the session is done).
+    - Handover 2026-12-23 (22:35): the rack is off, both test ports are shut, the WAN cable is unplugged. Work is on branch feature/cr-0006-internet-tests (docs/changes/CR-0006-internet-tests.md).
+    - Next: the rack session, in its own thread. Print the run sheet first (CR-0006, 6.5). Open question: does the ms01 clock survive with the power off? Step A2 checks it.
     - WAN cable: plain white Cat6, on the owner's bench, labelled "WAN".
 
 ## Review
