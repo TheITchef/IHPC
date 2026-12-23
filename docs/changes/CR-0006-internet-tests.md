@@ -1,6 +1,6 @@
 # CR-0006 Internet tests — plans and records the temporary connections needed for the last Phase 1 validation tests.
 
-**Status:** Draft · **Version:** 0.1 · **Last updated:** 2026-12-23 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.0 · **Last updated:** 2026-12-23 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
