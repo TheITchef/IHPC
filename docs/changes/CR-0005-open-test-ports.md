@@ -1,6 +1,6 @@
 # CR-0005 Open the test ports — plans and records the temporary connections needed to re-run the Phase 1 validation.
 
-**Status:** Draft · **Version:** 0.1 · **Last updated:** 2026-12-23 · **Owner:** Ioannis Mintzivyris
+**Status:** Draft · **Version:** 0.2 · **Last updated:** 2026-12-23 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -48,7 +48,7 @@ This change opens two switch ports and connects two cables for one session. At t
 | Priority | P3. Impact high: the protection of the management segment (Tier 0) is not proven. Urgency low: no host is connected and the rack is off between sessions. |
 | Devices affected | itc-uvy-core01, itc-uvy-oob01, itc-uvy-rtr01 (cable only) |
 | Date raised | 2026-12-23 |
-| Planned date | To be set |
+| Planned date | 2026-12-23, evening, after plan approval |
 | Privileged Access Log entry | 9 (added after the session) |
 
 ### 6.2 Reason
@@ -64,7 +64,7 @@ This change opens two switch ports and connects two cables for one session. At t
 | The T470s joins the management segment and the internet together | Low | Tier 0 is exposed to the internet. Wi-Fi and Bluetooth are off before the cable goes in (B1, B2). |
 | The home internet connection is cut | Low | Only port 3 of the WAN switch is used. Ports 1 and 2 carry the home connection and are not touched. |
 | The router is reachable from the internet while the WAN cable is in | Certain | The firewall is part of the saved configuration, and no management service runs. The cable is in for the session only. |
-| The WAN switch port, or the provider, gives the router no address | Medium | The switch's settings are unknown. The internet tests are then not run. The other tests continue. |
+| The router gets no address from the provider | Low | The WAN switch is at factory default and its ports work (owner statement, 2026-12-23, not checked). If there is no address, the internet tests are not run. The other tests continue. |
 | ms01 does not start from the USB stick | Medium | Not tested yet. Gi1/0/3 stays shut and the session stops. |
 | Ubuntu is installed over the ms01 disk by mistake | Low | "Install Ubuntu" is selected when the window opens. Choose "Try Ubuntu" (A2). |
 | The ms01 cable is not the one on its tag | Low | The port does not come up, and the session stops at A5. |
@@ -97,12 +97,14 @@ This section is the run sheet. Print it: the T470s is offline during Part B.
 
 | # | Do | Expect | If not |
 |---|---|---|---|
-| P1 | Find a network cable for the WAN link. Lay it from the WAN switch to itc-uvy-rtr01. Plug in neither end. | It reaches both ends. | No cable: skip A7 to A9 and A11 to A14. Mark V16, V17, V21 and V22 "not run". |
+| P1 | Find a working network cable of about 3 m for the WAN link. Lay it from the WAN switch to itc-uvy-rtr01. Plug in neither end. | It reaches both ends. | No cable: skip A7 to A9 and A11 to A14. Mark V16, V17, V21 and V22 "not run". |
 | P2 | On the T470s, open the PAW-01 window once in Hyper-V. Do not start the machine. | PAW-01 is listed, state Off. | STOP |
-| P3 | Move the T470s to the phone hotspot. Note the start time. | It is off the home network. | STOP |
+| P3 | Check that a port-scan app is on the phone. If not, install one. | The app opens. | Mark step A14 "not run". |
 | P4 | Look at the cords behind the rack. Touch nothing. | No cord is taut. | STOP |
-| P5 | Put the Ubuntu stick in a USB port of itc-uvy-ms01. | — | — |
-| P6 | Switch on PDU-01 (upper PDU, left side of the rack). Switch off every server that starts, except itc-uvy-ms01. | The three network devices have power. | STOP |
+| P5 | Place the T470s where the ms01 screen can be seen. Lay the itc-uvy-oob01 port 8 cable and the black console cable to it. Plug in neither at the T470s. | Both reach without pulling. The console cable reaches itc-uvy-core01, itc-uvy-oob01 and itc-uvy-rtr01. | STOP |
+| P6 | Move the T470s to the phone hotspot. Note the start time. | It is off the home network. | STOP |
+| P7 | Put the Ubuntu stick in a USB port of itc-uvy-ms01. | — | — |
+| P8 | Switch on PDU-01 (upper PDU, left side of the rack). Switch off every server that starts, except itc-uvy-ms01. | The three network devices have power. | STOP |
 
 #### Part A — T470s on the phone hotspot
 
@@ -161,7 +163,7 @@ Core switch tests, in the same console session:
 | A11 | **V16.** On ms01: `ping -c 4 8.8.8.8`. Then open an HTTPS site by name in Firefox. | Replies, and the page opens. | Note it and go on. |
 | A12 | **V21.** On ms01, start `ping 8.8.8.8` and leave it running. On rtr01: `show ip nat translations` | Entries for 10.20.0.50. Stop the ping with Ctrl+C. | Note it and go on. |
 | A13 | **V17.** On the phone, Wi-Fi off: first open any website, to prove the phone is online. Then open `http://` and `https://` with the Gi8 address. | The website opens. The router's address does not. | The router answers: unplug the WAN cable at once. Note it. |
-| A14 | If the port-scan app from 2026-09-18 is on the phone, scan ports 1 to 2000 of the same address. | No open port. | An open port: unplug the WAN cable at once. Note it. |
+| A14 | With the port-scan app on the phone, Wi-Fi off, scan ports 1 to 2000 of the same address. | No open port. | An open port: unplug the WAN cable at once. Note it. |
 
 Edge router tests. Run them also without WAN. Gi8 is then down:
 
@@ -191,6 +193,7 @@ Edge router tests. Run them also without WAN. Gi8 is then down:
 |---|---|---|---|
 | A15 | Check in the V3 output that Gi0/8 and Gi0/3 are shut. Then open Gi0/8 with the commands below. The T470s end of the cable is still loose. | `show interfaces Gi0/8 status`: `notconnect`, VLAN 10. | STOP |
 | A16 | Paste all Part A output into the chat, and check that it is saved. | Nothing is missing. | Read the missing part again. |
+| A17 | Ask Claude for the Part B briefing: context, commands, expected results, and what to do on failure. Read it and ask questions. Open this file on the T470s, to copy commands from it offline. | The briefing is on the phone, and this file is open on the T470s. | Do not start Part B. |
 
 A15, on oob01:
 
