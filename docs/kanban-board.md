@@ -45,7 +45,7 @@ kanban-plugin: board
 - [ ] [[Triage survey findings]]
     - Why: the asset survey (2026-12-04 to 12-18) recorded Findings 1-19 in its run records. Most are not yet on this board. Some belong to existing cards (CR-0004, network device hardening, VTP, Phase 1 Document Corrections).
     - Also: Finding 18 - note which servers start by themselves at the next power-on. Whether oob01 had a console session on 2026-12-03. PuTTY profile still has session logging on.
-    - Also (2026-12-22, CR-0004): Findings 13 and 15 are fixed on the devices. Finding 18: only ms01 started by itself at this power-on.
+    - Also (2026-12-22, CR-0004): Findings 13 and 15 are fixed on the devices. Finding 18: only ms01 started by itself at this power-on, and again on 2026-12-23.
     - Also (2026-12-23): Finding 9 - the WAN switch is at factory default (owner statement), so its default password is still set.
     - Done when: every finding is on a card or closed with a reason.
     - Also (2026-12-18, PR #38 R7): build the findings register docs/findings.md, IDs FND-nnn. Then add "Open findings: N" to the README Now block.
@@ -86,13 +86,12 @@ kanban-plugin: board
     - Handover 2026-12-22 (late): on ms01 choose "Try Ubuntu" - the window opens with "Install Ubuntu" selected.
     - Validation plan 1.3 approved 2026-12-22 (PR #40, squash commit b2898b4): ms01 and PAW-01 named as test hosts, PN52 removed.
     - PAW-01 VM built 2026-12-23 (PR #41, squash commit a2f65ad): 10.10.0.10/24 set, off, no cable. Not proven yet: address active, IPv6 off. First command at the re-run: ip -br addr.
-    - CR-0005 approved 2026-12-23 (PR #42, commit 04a584e): plan and run sheet to open Gi1/0/3 and Gi0/8 for one session. PR stays open until the Outcome is written. Do not merge before.
-    - Handover 2026-12-23 (01:35): next, at the rack, evening 2026-12-23: follow CR-0005, 6.5, from the printed 1.0. First find a 3 m network cable for the WAN link and check the port-scan app. Work is on branch feature/cr-0005-open-test-ports.
+    - CR-0005 done 2026-12-23 (PR #42, squash commit 340beeb): both test ports opened for one session and shut again. Run record approved (1.0).
     - Validation re-run 2026-12-23 (evening): 26 of 30 active tests passed, none failed. Servers are blocked from management, shown by traffic (V12, V13). Not run, for lack of time: V16, V17, V21, V22 (internet link).
-    - Handover 2026-12-23 (21:40): the rack is off, both test ports are shut, nothing was saved. Records are on branch feature/cr-0005-open-test-ports (commit 70343ad). PR #42 is open.
-    - Next: 1) owner review of the run record (Draft 0.1) and the CR-0005 Outcome, then merge PR #42. 2) CR-0006 for the internet tests. 3) Session for V16, V17, V21, V22, and V23 again.
-    - At the start of that session: read the itc-uvy-ms01 clock before Ubuntu is started. Check that `length 0` is gone from core01.
-    - Open: the WAN cable (plain white Cat6, on the owner's bench) has no label.
+    - Handover 2026-12-23 (22:10): owner review done, records merged. No open branch. The rack is off, both test ports are shut, nothing was saved.
+    - Next: CR-0006 for the internet tests (V16, V17, V21, V22, and V23 again), in its own thread. Then the rack session.
+    - At that session: see the run record 2026-12-23, 6.7, and CR-0005, 6.9 (ms01 clock, `length 0` on core01 and rtr01, `show logging` before power-off).
+    - WAN cable: plain white Cat6, on the owner's bench, labelled "WAN".
 
 ## Review
 
