@@ -5,8 +5,8 @@
 ## Status
 
 **Now** (updated 2026-12-23)\
-Phase 1 · Next: change record for the test ports, then re-run validation\
-Blocked by: ms01 not yet started from a Linux USB stick, rtr01 WAN cable not identified, no break-glass workstation
+Phase 1 · Servers are blocked from management, shown by test (26 of 30 tests passed) · Next: the 4 internet tests\
+Open: a change record for those tests, itc-uvy-ms01 hardware health, no break-glass workstation
 
 | Phase | Progress | Status |
 |---|---|---|

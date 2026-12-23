@@ -9,12 +9,14 @@ kanban-plugin: board
 - [ ] [[Network device hardening - console auth, exec-timeout, PoE, Null0]]
     - Why: 2026-11-26, oob01 has no console login and no enable password. The design defers users (device-configuration.md line 80). Also: PoE off on unused ports, Null0 for unused 10.x on core01.
     - Done when: every network device asks for a login on the console, logs out idle sessions, and the design says so.
+    - Also (2026-12-23): device clocks are not synchronised. core01 is about 20 minutes fast, oob01 has no set time.
     - Also (2026-12-03): core01 call-home active, stray switchport mode access on Gi1/0/40, leftover PnP files in flash. oob01 leftover dhcp-snoop file. rtr01 runs a 2015 IOS image.
 - [ ] [[Phase 1 Document Corrections]]
     - Why: the documents do not match the lab. Known: the port map labels the T470s as PAW-02. To verify: core01 is 48P, esxi01 has 8 NICs, the iLO name itc-uvy-ms-01, dc01 iDRAC placement.
     - Done when: the Phase 1 design documents match the devices after validation.
     - Verified 2026-12-03: core01 is WS-C3850-48P (show version). The port map still says 48T.
     - Also (2026-12-23): validation plan 1.3, 6.9.2 says the PAW-01 VM is not built yet. It is built (PR #41).
+    - Also (2026-12-23, validation run): the itc-uvy-ms01 LOM1 cable to core01 Gi1/0/3 is confirmed by link state (register 6.9 says "per tag"). itc-uvy-ms01 has 220 GiB usable memory, not 256 GB. `terminal length 0` changes the running configuration of core01. SC-01 worked once and can become an active standard change.
     - Stale facts known 2026-12-04, not to be trusted until fixed: Operational Change Procedure 6.7 names the PN52 as break-glass workstation. The Privileged Access Log baseline (2026-10-08) is out of date. Project instructions section 11 (esxi01 "ESXi 8.0", dc01 RAID1). Each is corrected against the asset register.
 - [ ] [[Privileged Access Log 1.1 — break-glass from another workstation]]
     - Why: the PN52 is gone. The Wi-Fi-off rule assumed two workstations (H4), and no break-glass workstation exists (H2).
@@ -47,6 +49,9 @@ kanban-plugin: board
     - Also (2026-12-23): Finding 9 - the WAN switch is at factory default (owner statement), so its default password is still set.
     - Done when: every finding is on a card or closed with a reason.
     - Also (2026-12-18, PR #38 R7): build the findings register docs/findings.md, IDs FND-nnn. Then add "Open findings: N" to the README Now block.
+- [ ] [[ms01 hardware health]]
+    - Why: 2026-12-23, itc-uvy-ms01 reset its BIOS settings to defaults at power-on and its clock went back to 2001. The wrong clock stopped Ubuntu from starting. Processor 1, DIMM 12 has failed. The Windows partition on its disk was not shut down cleanly. Source: Phase 1 Validation Run 2026-12-23, Findings 1 to 4.
+    - Done when: the cause of the reset is known (battery checked), the settings survive a power-off, the failed module is removed or replaced, and the register is updated. Before itc-uvy-ms01 hosts anything.
 - [ ] [[T470s baseline hardening]]
     - Why: Finding 19 (2026-12-18). Daily account is a local administrator. Computer name not to the itc-uvy- pattern. BitLocker stays with its own card (D8).
     - Hyper-V enabled 2026-12-22.
@@ -83,6 +88,11 @@ kanban-plugin: board
     - PAW-01 VM built 2026-12-23 (PR #41, squash commit a2f65ad): 10.10.0.10/24 set, off, no cable. Not proven yet: address active, IPv6 off. First command at the re-run: ip -br addr.
     - CR-0005 approved 2026-12-23 (PR #42, commit 04a584e): plan and run sheet to open Gi1/0/3 and Gi0/8 for one session. PR stays open until the Outcome is written. Do not merge before.
     - Handover 2026-12-23 (01:35): next, at the rack, evening 2026-12-23: follow CR-0005, 6.5, from the printed 1.0. First find a 3 m network cable for the WAN link and check the port-scan app. Work is on branch feature/cr-0005-open-test-ports.
+    - Validation re-run 2026-12-23 (evening): 26 of 30 active tests passed, none failed. Servers are blocked from management, shown by traffic (V12, V13). Not run, for lack of time: V16, V17, V21, V22 (internet link).
+    - Handover 2026-12-23 (21:40): the rack is off, both test ports are shut, nothing was saved. Records are on branch feature/cr-0005-open-test-ports (commit 70343ad). PR #42 is open.
+    - Next: 1) owner review of the run record (Draft 0.1) and the CR-0005 Outcome, then merge PR #42. 2) CR-0006 for the internet tests. 3) Session for V16, V17, V21, V22, and V23 again.
+    - At the start of that session: read the itc-uvy-ms01 clock before Ubuntu is started. Check that `length 0` is gone from core01.
+    - Open: the WAN cable (plain white Cat6, on the owner's bench) has no label.
 
 ## Review
 
