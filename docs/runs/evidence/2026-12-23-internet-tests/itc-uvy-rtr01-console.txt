@@ -1,0 +1,177 @@
+! itc-uvy-rtr01 — console session for CR-0006, 2026-12-23 to 2026-12-24, about 23:25 to 00:34
+! Path: console, USB-to-RJ45 cable (cable 2), directly into the T470s, COM3 9600 8N1. Privileged Access Log entry 10.
+! Sanitised per Lab Asset Survey Run 2026-12-04, 6.2, and 2026-12-18, 6.2. Certificate bodies cut.
+! Empty lines and empty prompt lines cut. Times in the headings are Swedish time (UTC+1).
+! Every <REMOVED> in this file is the public address of Gi8.
+! Device clock: UTC and about 19 minutes slow. Not synchronised.
+
+! ===== B1: before the WAN cable (23:26) =====
+itc-uvy-rtr01>en
+itc-uvy-rtr01#show running-config | include length
+itc-uvy-rtr01#show running-config | include hostname|ntp|^ip route
+hostname itc-uvy-rtr01
+ip route 10.20.0.0 255.255.255.0 10.30.0.1
+itc-uvy-rtr01#show control-plane host open-ports
+Active internet connections (servers and established)
+Prot               Local Address             Foreign Address                  Service    State
+ tcp                        *:23                         *:0                   Telnet   LISTEN
+
+! ===== B3 and B4: after the WAN cable (23:36) =====
+itc-uvy-rtr01#show ip interface brief
+Interface                  IP-Address      OK? Method Status                Protocol
+Async3                     unassigned      YES unset  down                  down
+BRI0                       unassigned      YES NVRAM  administratively down down
+BRI0:1                     unassigned      YES unset  administratively down down
+BRI0:2                     unassigned      YES unset  administratively down down
+FastEthernet0              unassigned      YES NVRAM  administratively down down
+GigabitEthernet0           unassigned      YES unset  administratively down down
+GigabitEthernet1           unassigned      YES unset  administratively down down
+GigabitEthernet2           unassigned      YES unset  administratively down down
+GigabitEthernet3           unassigned      YES unset  administratively down down
+GigabitEthernet4           unassigned      YES unset  administratively down down
+GigabitEthernet5           unassigned      YES unset  administratively down down
+GigabitEthernet6           unassigned      YES unset  administratively down down
+GigabitEthernet7           unassigned      YES unset  up                    up
+GigabitEthernet8           <REMOVED>       YES DHCP   up                    up
+NVI0                       unassigned      YES unset  administratively down down
+Vlan1                      unassigned      YES unset  down                  down
+Vlan30                     10.30.0.2       YES NVRAM  up                    up
+(the command was run a second time and the output was cut; a mistyped command is left out)
+itc-uvy-rtr01#show running-config | include hostname|ntp|^ip route
+hostname itc-uvy-rtr01
+ip route 10.20.0.0 255.255.255.0 10.30.0.1
+
+! ===== B5 (23:37) =====
+itc-uvy-rtr01#ping 8.8.8.8
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 8.8.8.8, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/2/4 ms
+
+! ===== B7: test V21 (about 23:44) =====
+itc-uvy-rtr01#show ip nat translations
+Pro Inside global      Inside local       Outside local      Outside global
+icmp <REMOVED>:24056 10.20.0.50:24056  8.8.8.8:24056      8.8.8.8:24056
+tcp <REMOVED>:33782 10.20.0.50:33782   151.101.129.91:443 151.101.129.91:443
+udp <REMOVED>:34185 10.20.0.50:34185   8.8.8.8:53         8.8.8.8:53
+udp <REMOVED>:34692 10.20.0.50:34692   142.251.157.119:443 142.251.157.119:443
+tcp <REMOVED>:34912 10.20.0.50:34912   34.104.35.123:443  34.104.35.123:443
+udp <REMOVED>:35591 10.20.0.50:35591   91.189.91.113:123  91.189.91.113:123
+tcp <REMOVED>:35872 10.20.0.50:35872   151.101.193.91:443 151.101.193.91:443
+tcp <REMOVED>:35880 10.20.0.50:35880   151.101.193.91:443 151.101.193.91:443
+tcp <REMOVED>:35890 10.20.0.50:35890   151.101.193.91:443 151.101.193.91:443
+tcp <REMOVED>:35954 10.20.0.50:35954   151.101.65.91:443  151.101.65.91:443
+udp <REMOVED>:36775 10.20.0.50:36775   185.125.190.123:123 185.125.190.123:123
+udp <REMOVED>:36843 10.20.0.50:36843   91.189.91.112:123  91.189.91.112:123
+udp <REMOVED>:37910 10.20.0.50:37910   34.160.90.233:443  34.160.90.233:443
+udp <REMOVED>:37956 10.20.0.50:37956   34.54.185.247:443  34.54.185.247:443
+tcp <REMOVED>:38086 10.20.0.50:38086   151.101.129.91:443 151.101.129.91:443
+tcp <REMOVED>:38088 10.20.0.50:38088   151.101.129.91:443 151.101.129.91:443
+tcp <REMOVED>:40578 10.20.0.50:40578   34.54.185.247:443  34.54.185.247:443
+tcp <REMOVED>:40588 10.20.0.50:40588   34.54.185.247:443  34.54.185.247:443
+tcp <REMOVED>:40592 10.20.0.50:40592   34.54.185.247:443  34.54.185.247:443
+
+! ===== C6: test V22 (about 00:07, typed up from a photo) =====
+itc-uvy-rtr01#show ip nat translations
+Pro Inside global      Inside local       Outside local      Outside global
+icmp <REMOVED>:24057 10.20.0.50:24057  8.8.8.8:24057      8.8.8.8:24057
+udp <REMOVED>:33535 10.20.0.50:33535   185.125.190.123:123 185.125.190.123:123
+udp <REMOVED>:33792 10.20.0.50:33792   185.125.190.123:123 185.125.190.123:123
+udp <REMOVED>:36170 10.20.0.50:36170   185.125.190.123:123 185.125.190.123:123
+udp <REMOVED>:39325 10.20.0.50:39325   185.125.190.122:123 185.125.190.122:123
+udp <REMOVED>:41918 10.20.0.50:41918   185.125.190.122:123 185.125.190.122:123
+udp <REMOVED>:42238 10.20.0.50:42238   91.189.91.113:123 91.189.91.113:123
+udp <REMOVED>:43288 10.20.0.50:43288   91.189.91.113:123 91.189.91.113:123
+udp <REMOVED>:43655 10.20.0.50:43655   91.189.91.112:123 91.189.91.112:123
+udp <REMOVED>:45488 10.20.0.50:45488   91.189.91.112:123 91.189.91.112:123
+udp <REMOVED>:45669 10.20.0.50:45669   185.125.190.123:123 185.125.190.123:123
+udp <REMOVED>:50524 10.20.0.50:50524   91.189.91.111:123 91.189.91.111:123
+udp <REMOVED>:53835 10.20.0.50:53835   91.189.91.112:123 91.189.91.112:123
+udp <REMOVED>:55402 10.20.0.50:55402   91.189.91.113:123 91.189.91.113:123
+udp <REMOVED>:56667 10.20.0.50:56667   91.189.91.112:123 91.189.91.112:123
+Pro Inside global      Inside local       Outside local      Outside global
+udp <REMOVED>:59297 10.20.0.50:59297   185.125.190.122:123 185.125.190.122:123
+udp <REMOVED>:60376 10.20.0.50:60376   185.125.190.123:123 185.125.190.123:123
+udp <REMOVED>:60969 10.20.0.50:60969   91.189.91.111:123 91.189.91.111:123
+
+! ===== D6: check 3, and log before power-off (00:33) =====
+itc-uvy-rtr01#$ifferences nvram:startup-config system:running-config
+!Contextual Config Diffs:
+line con 0
+ +length 0
+itc-uvy-rtr01#show logging
+Syslog logging: enabled (0 messages dropped, 3 messages rate-limited, 0 flushes, 0 overruns, xml disabled, filtering disabled)
+No Active Message Discriminator.
+No Inactive Message Discriminator.
+    Console logging: level debugging, 50 messages logged, xml disabled,
+                     filtering disabled
+    Monitor logging: level debugging, 0 messages logged, xml disabled,
+                     filtering disabled
+    Buffer logging:  level debugging, 50 messages logged, xml disabled,
+                    filtering disabled
+    Exception Logging: size (8192 bytes)
+    Count and timestamp logging messages: disabled
+    Persistent logging: disabled
+No active filter modules.
+    Trap logging: level informational, 55 message lines logged
+        Logging Source-Interface:       VRF Name:
+Log Buffer (8192 bytes):
+*Jan  2 00:00:00.991: %IOS_LICENSE_IMAGE_APPLICATION-6-LICENSE_LEVEL: Module name = c800 Next reboot level = advipservices and License = advipservices
+*Dec 23 21:40:32.723: %VPN_HW-6-INFO_LOC: Crypto engine: onboard 0  State changed to: Initialized
+*Dec 23 21:40:32.723: %VPN_HW-6-INFO_LOC: Crypto engine: onboard 0  State changed to: Enabled
+*Dec 23 21:40:42.527: %CTS-6-ENV_DATA_START_STATE: Environment Data Download in start state
+*Dec 23 21:40:47.503: %LINEPROTO-5-UPDOWN: Line protocol on Interface VoIP-Null0, changed state to up
+*Dec 23 21:40:47.503: %LINEPROTO-5-UPDOWN: Line protocol on Interface BRI0, changed state to down
+*Dec 23 21:40:47.503: %LINEPROTO-5-UPDOWN: Line protocol on Interface BRI0:1, changed state to down
+*Dec 23 21:40:47.503: %LINEPROTO-5-UPDOWN: Line protocol on Interface BRI0:2, changed state to down
+*Dec 23 21:40:47.503: %LINK-3-UPDOWN: Interface GigabitEthernet8, changed state to up
+*Dec 23 21:40:47.503: %LINK-3-UPDOWN: Interface FastEthernet0, changed state to up
+*Dec 23 21:40:48.079: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan1, changed state to down
+*Dec 23 21:40:48.503: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet8, changed state to down
+*Dec 23 21:40:48.503: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0, changed state to up
+*Dec 23 21:40:50.311: %LINK-3-UPDOWN: Interface GigabitEthernet8, changed state to down
+*Dec 23 21:40:50.507: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0, changed state to down
+*Dec 23 21:40:51.507: %LINK-3-UPDOWN: Interface FastEthernet0, changed state to down
+*Dec 23 21:40:57.903: %LINK-5-CHANGED: Interface BRI0, changed state to administratively down
+*Dec 23 21:40:58.823: %LINEPROTO-5-UPDOWN: Line protocol on Interface NVI0, changed state to up
+*Dec 23 21:40:58.831: %SYS-5-CONFIG_I: Configured from memory by console
+*Dec 23 21:40:59.811: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan30, changed state to down
+*Dec 23 21:40:59.811: %LINK-5-CHANGED: Interface FastEthernet0, changed state to administratively down
+*Dec 23 21:40:59.811: %LINK-5-CHANGED: Interface GigabitEthernet0, changed state to administratively down
+*Dec 23 21:40:59.811: %LINK-5-CHANGED: Interface GigabitEthernet1, changed state to administratively down
+*Dec 23 21:40:59.811: %LINK-5-CHANGED: Interface GigabitEthernet2, changed state to administratively down
+*Dec 23 21:40:59.811: %LINK-5-CHANGED: Interface GigabitEthernet3, changed state to administratively down
+*Dec 23 21:40:59.811: %LINK-5-CHANGED: Interface GigabitEthernet4, changed state to administratively down
+*Dec 23 21:40:59.811: %LINK-5-CHANGED: Interface GigabitEthernet5, changed state to administratively down
+*Dec 23 21:40:59.811: %LINK-5-CHANGED: Interface GigabitEthernet6, changed state to administratively down
+*Dec 23 21:41:00.859: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0, changed state to down
+*Dec 23 21:41:00.859: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1, changed state to down
+*Dec 23 21:41:00.859: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet2, changed state to down
+*Dec 23 21:41:00.859: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet3, changed state to down
+*Dec 23 21:41:00.859: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet4, changed state to down
+*Dec 23 21:41:00.859: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet5, changed state to down
+*Dec 23 21:41:00.859: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet6, changed state to down
+*Dec 23 21:41:00.859: %LINK-5-CHANGED: Interface NVI0, changed state to administratively down
+*Dec 23 21:41:02.015: %LINEPROTO-5-UPDOWN: Line protocol on Interface NVI0, changed state to down
+*Dec 23 21:41:02.231: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet7, changed state to down
+*Dec 23 21:41:03.439: %SYS-5-RESTART: System restarted --
+Cisco IOS Software, C800 Software (C800-UNIVERSALK9-M), Version 15.4(3)M3, RELEASE SOFTWARE (fc2)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2015 by Cisco Systems, Inc.
+Compiled Fri 05-Jun-15 16:04 by prod_rel_team
+*Dec 23 21:41:04.635: %CRYPTO-6-ISAKMP_ON_OFF: ISAKMP is OFF
+*Dec 23 21:41:04.635: %CRYPTO-6-GDOI_ON_OFF: GDOI is OFF
+*Dec 23 21:41:07.315: %SYS-3-CPUHOG: Task is running for (2000)msecs, more than (2000)msecs (0/0),process = STILE PERIODIC TASK.
+-Traceback= 0x8B217C8z 0x8B219B4z 0x8B23380z 0x8B0ABB4z 0x8B09300z 0x8AFA938z 0x8AFACE0z 0x8AE58E8z 0x8AE4C14z 0x8AE4C9Cz 0x8AFAEA8z 0x5DD0600z 0x5DB7520z
+*Dec 23 21:44:07.123: %LINK-3-UPDOWN: Interface GigabitEthernet7, changed state to up
+*Dec 23 21:44:08.123: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet7, changed state to up
+*Dec 23 21:44:36.143: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan30, changed state to up
+*Dec 23 22:14:04.435: %LINK-3-UPDOWN: Interface GigabitEthernet8, changed state to up
+*Dec 23 22:14:05.435: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet8, changed state to up
+*Dec 23 22:14:13.355: %DHCP-6-ADDRESS_ASSIGN: Interface GigabitEthernet8 assigned DHCP address <REMOVED>, mask 255.255.248.0, hostname itc-uvy-rtr01
+*Dec 23 22:56:29.435: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet8, changed state to down
+*Dec 23 22:56:30.435: %LINK-3-UPDOWN: Interface GigabitEthernet8, changed state to down
+
+! ===== D6: is "length 0" in the running configuration? (00:34) =====
+itc-uvy-rtr01#show running-config | include length
+(no output)

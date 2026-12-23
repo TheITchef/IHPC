@@ -1,6 +1,6 @@
 # CR-0006 Internet tests — plans and records the temporary connections needed for the last Phase 1 validation tests.
 
-**Status:** Approved · **Version:** 1.0 · **Last updated:** 2026-12-23 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.1 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -242,11 +242,61 @@ The comparison command has not been tried on itc-uvy-rtr01. If it is not accepte
 
 ### 6.8 Outcome
 
-Written after the work.
+Added 2026-12-24.
+
+**Result: completed.** The router was connected to the internet for 42 minutes, both test ports were opened, and everything was returned to how it was. Nothing was saved. All five tests ran and passed.
+
+| Item | Time |
+|---|---|
+| Plan addition to B8 approved (PR #43) | By 22:46 |
+| PDU-01 on | About 22:57 |
+| Console session | About 23:09 to 00:40 |
+| Gi1/0/3 open | About 23:12 to 00:21 |
+| Gi0/8 open | 23:23 to about 00:36 |
+| WAN cable connected | 23:33 to 00:15 |
+| T470s connected to Gi0/8 | About 00:00 to 00:17 |
+| PDU-01 off | 00:44 |
+
+The work ran from 2026-12-23 into 2026-12-24.
+
+**Verification results**
+
+| # | Device | Result |
+|---|---|---|
+| 1 | core01 | PASS. `disabled`. |
+| 2 | core01 | PASS, with a note. Besides the certificate lines, the comparison lists `length 0`. The running configuration does not contain it. The command adds the line itself (Phase 1 Internet Tests Run 2026-12-23, Finding 3). |
+| 3 | rtr01 | PASS, with the same note. The command is accepted on this device. |
+| 4 | oob01 | PASS. `disabled`. |
+| 5 | oob01 | PASS. Certificate lines only. |
+| 6 | rtr01 and WAN switch | PASS. No cable in either (owner statement). |
+| 7 | T470s | PASS. No cable. State Off (owner statement). |
+
+**Departures from the steps**
+
+1. B8: extra ports were scanned (2001–2003, 4001–4003, 6001–6003). Approved on PR #43 before the start.
+2. A1: the power-on time was not noted. It is taken from the itc-uvy-oob01 clock.
+3. B3, B7, C1, C7, D6: the public address was pasted into the chat, or was visible in photos sent there, more than once. The rule says to replace it first. It is not in the repository.
+4. D5: the comparison was run without the two file names, so it lists the differences the other way round. The saved and the running configuration were also shown in full. All of it only reads.
+5. D7: the first commands were typed in user mode and rejected. They were repeated in the right mode. No effect.
+
+**Rule kept:** the T470s was on no other network while it was connected to Gi0/8. A photo at 23:59 shows Wi-Fi and Bluetooth off. The itc-uvy-oob01 log shows the port up at about 00:00 and down at about 00:17. Wi-Fi was turned on after that (owner statement).
+
+**Evidence:** Phase 1 Internet Tests Run 2026-12-23, `docs/runs/evidence/2026-12-23-internet-tests/` and Privileged Access Log entry 10.
 
 ### 6.9 Post-implementation review
 
-Written after the work.
+Added 2026-12-24.
+
+- **Did it achieve its reason?** Yes. The last tests have run and passed. No active test in the validation plan is left.
+- **What went well:**
+  - Reading the itc-uvy-ms01 clock first. The server was usable about 11 minutes after power-on, against about 75 minutes last time.
+  - The control ping. Two hosts sent the same ping at the same time, so the result shows a block and not a dead link.
+  - Reading the running configuration after the comparison. It showed that an earlier finding was wrong.
+- **What changes next time:**
+  - The run sheet gives one small step at a time, with one confirmation each.
+  - Output that can hold the public address is cleaned in a text file before it is pasted. The PuTTY window is cleared when the console cable moves to another device.
+  - A `length 0` line in the comparison is checked against the running configuration before it is called a difference.
+- **SC-01:** opening Gi0/8 has now worked twice as a normal change.
 
 ## 7. Acceptance criteria
 
