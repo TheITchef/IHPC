@@ -17,8 +17,9 @@ kanban-plugin: board
     - Done when: the Phase 1 design documents match the devices after validation.
     - Verified 2026-12-03: core01 is WS-C3850-48P (show version). The port map still says 48T.
     - Also (2026-12-23): validation plan 1.3, 6.9.2 says the PAW-01 VM is not built yet. It is built (PR #41).
-    - Also (2026-12-23, validation run): the itc-uvy-ms01 LOM1 cable to core01 Gi1/0/3 is confirmed by link state (register 6.9 says "per tag"). itc-uvy-ms01 has 220 GiB usable memory, not 256 GB. `terminal length 0` changes the running configuration of core01. SC-01 worked once and can become an active standard change.
+    - Also (2026-12-23, validation run): the itc-uvy-ms01 LOM1 cable to core01 Gi1/0/3 is confirmed by link state (register 6.9 says "per tag"). itc-uvy-ms01 has 220 GiB usable memory, not 256 GB. SC-01 worked once and can become an active standard change.
     - Also (2026-12-23): validation plan 6.5 says the missing outside-to-inside policy protects the edge. That covers traffic through the router, not to its own address (V17). Asset register 6.11 still says the WAN cable is in the spare bags: it is on the bench, labelled "WAN".
+    - Also (2026-12-24): Finding 5 of the validation run 2026-12-23 is wrong. The comparison command adds the `length 0` line, not `terminal length 0`.
     - Stale facts known 2026-12-04, not to be trusted until fixed: Operational Change Procedure 6.7 names the PN52 as break-glass workstation. The Privileged Access Log baseline (2026-10-08) is out of date. Project instructions section 11 (esxi01 "ESXi 8.0", dc01 RAID1). Each is corrected against the asset register.
 - [ ] [[Privileged Access Log 1.1 — break-glass from another workstation]]
     - Why: the PN52 is gone. The Wi-Fi-off rule assumed two workstations (H4), and no break-glass workstation exists (H2).
@@ -49,10 +50,12 @@ kanban-plugin: board
     - Also: Finding 18 - note which servers start by themselves at the next power-on. Whether oob01 had a console session on 2026-12-03. PuTTY profile still has session logging on.
     - Also (2026-12-22, CR-0004): Findings 13 and 15 are fixed on the devices. Finding 18: only ms01 started by itself at this power-on, and again on 2026-12-23.
     - Also (2026-12-23): Finding 9 - the WAN switch is at factory default (owner statement), so its default password is still set.
+    - Also (2026-12-24): the core01 list MGMT-IN counts each ping twice. Cause unknown, the block is not affected.
     - Done when: every finding is on a card or closed with a reason.
     - Also (2026-12-18, PR #38 R7): build the findings register docs/findings.md, IDs FND-nnn. Then add "Open findings: N" to the README Now block.
 - [ ] [[ms01 hardware health]]
     - Why: 2026-12-23, itc-uvy-ms01 reset its BIOS settings to defaults at power-on and its clock went back to 2001. The wrong clock stopped Ubuntu from starting. Processor 1, DIMM 12 has failed. The Windows partition on its disk was not shut down cleanly. Source: Phase 1 Validation Run 2026-12-23, Findings 1 to 4.
+    - Also (2026-12-24): the clock was lost again after about 1.5 hours without power. Until this is fixed, set it before every start of Ubuntu. Ubuntu also ran one hour fast, cause unknown.
     - Done when: the cause of the reset is known (battery checked), the settings survive a power-off, the failed module is removed or replaced, and the register is updated. Before itc-uvy-ms01 hosts anything.
 - [ ] [[T470s baseline hardening]]
     - Why: Finding 19 (2026-12-18). Daily account is a local administrator. Computer name not to the itc-uvy- pattern. BitLocker stays with its own card (D8).
@@ -91,8 +94,9 @@ kanban-plugin: board
     - CR-0005 done 2026-12-23 (PR #42, squash commit 340beeb): both test ports opened for one session and shut again. Run record approved (1.0).
     - Validation re-run 2026-12-23 (evening): 26 of 30 active tests passed, none failed. Servers are blocked from management, shown by traffic (V12, V13). Not run, for lack of time: V16, V17, V21, V22 (internet link).
     - CR-0006 plan approved 2026-12-23 (PR #43, open until the session is done).
-    - Handover 2026-12-23 (22:35): the rack is off, both test ports are shut, the WAN cable is unplugged. Work is on branch feature/cr-0006-internet-tests (docs/changes/CR-0006-internet-tests.md).
-    - Next: the rack session, in its own thread. Print the run sheet first (CR-0006, 6.5). Open question: does the ms01 clock survive with the power off? Step A2 checks it.
+    - Internet tests done 2026-12-23, late evening (CR-0006): V16, V17, V21, V22 and V23 passed. All 30 active tests have now passed.
+    - Handover 2026-12-24: the rack is off, both test ports are shut, the WAN cable is unplugged. Work is pushed on branch feature/cr-0006-internet-tests (commit 6ae3ec5), PR #43 open.
+    - Next: the owner reviews the run record (draft 0.1) and the CR-0006 Outcome. Then approve, squash-merge PR #43, close this card and update the README.
     - WAN cable: plain white Cat6, on the owner's bench, labelled "WAN".
 
 ## Review
