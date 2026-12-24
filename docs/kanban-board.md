@@ -67,10 +67,6 @@ kanban-plugin: board
 
 ## Ready
 
-- [ ] [[Sanitise certificate names in older files]]
-    - Why: the number in the self-signed certificate names holds part of a device's MAC address (Documentation Standard, Rule 7). 15 lines in 5 files: 2 in configs/network/, 3 in docs/runs/evidence/. The Git history is not rewritten (accepted 2026-12-24, PR #43).
-    - Done when: no file on main holds the number, and the sanitising rule names it.
-    - Handover 2026-12-24: next card. Nothing started, no open branch. The new evidence of CR-0006 is already clean.
 
 
 
@@ -83,6 +79,11 @@ kanban-plugin: board
 
 ## WIP
 
+- [ ] [[Sanitise certificate names in older files]]
+    - Why: the number in the self-signed certificate names holds part of a device's MAC address (Documentation Standard, Rule 7). 15 lines in 5 files: 2 in configs/network/, 3 in docs/runs/evidence/. The Git history is not rewritten (accepted 2026-12-24, PR #43).
+    - Done when: no file on main holds the number, and the sanitising rule names it.
+    - Handover 2026-12-24: next card. Nothing started, no open branch. The new evidence of CR-0006 is already clean.
+    - WIP 2026-12-24: desk session. Goal: the number removed from the 5 files, and the rule added.
 
 ## Review
 
