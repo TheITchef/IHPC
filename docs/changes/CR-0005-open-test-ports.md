@@ -1,6 +1,6 @@
 # CR-0005 Open the test ports — plans and records the temporary connections needed to re-run the Phase 1 validation.
 
-**Status:** Approved · **Version:** 1.1 · **Last updated:** 2026-12-23 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.2 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -328,7 +328,7 @@ Added 2026-12-23.
 3. A2: the retry used a rear USB port. A third start followed under step A2a, and it worked.
 4. Tests that need no host were run before A2 was finished. This saved time and affects no result.
 5. B1: `wsl --shutdown` was added, to free memory for PAW-01. WSL is the Linux environment used for a course.
-6. `terminal length 0` changed the running configuration of itc-uvy-core01. The run sheet says it does not. It was not removed by hand. It was not saved, so the power-off should have cleared it. The command was also used on itc-uvy-rtr01, and the plan had no check for that device. Both are to be checked at the next session.
+6. `terminal length 0` changed the running configuration of itc-uvy-core01. The run sheet says it does not. It was not removed by hand. It was not saved, so the power-off should have cleared it. The command was also used on itc-uvy-rtr01, and the plan had no check for that device. Both are to be checked at the next session. *Added 2026-12-24: this is wrong. The line came from the comparison command. See Phase 1 Internet Tests Run 2026-12-23, Finding 3.*
 7. C6: the WAN cable was never plugged in. It was labelled after the session, with "WAN" and not "rtr01 WAN" (owner statement).
 8. A2: the step says STOP after the second failed start, and STOP means go to Close. The Operational Change Procedure (6.5) says that a hold ends the session. The work was held instead, A2a was approved, and the session continued the same evening. No port was open during the hold.
 
@@ -344,7 +344,7 @@ Added 2026-12-23.
 - **What went well:** the hold. The cause was found by reading the clock, the plan was changed and approved, and only then was the setting changed.
 - **What changes next time:**
   - The test host is started and checked before the session, clock included.
-  - `terminal length 0` is treated as a change to the running configuration.
+  - `terminal length 0` is treated as a change to the running configuration. *Added 2026-12-24: no longer needed. See departure 6.*
   - The checks for "no differences" name the certificate lines as expected, and cover every device used.
   - `show logging` is read on every device before power-off.
   - If a STOP line is reached, Close is done. A changed plan is run in a new session.
