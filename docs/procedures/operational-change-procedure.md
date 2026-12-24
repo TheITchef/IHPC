@@ -1,12 +1,14 @@
 # Operational Change Procedure — defines how changes to the lab's hardware and configuration are planned, approved, made and recorded.
 
-**Status:** Approved · **Version:** 1.1 · **Last updated:** 2026-10-13 · **Owner:** Ioannis Mintzivyris
+**Status:** Draft · **Version:** 1.2 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
 This procedure governs every change to the lab itself: its devices, cabling, power and configuration. A change is planned before it is made, approved at the level its risk requires, made with a way back where one exists — and with the point of no return named where it does not — and checked afterwards. Every change leaves a change record.
 
 The procedure follows ITIL 4 change enablement (the industry's standard practice for IT change), scaled to a single operator. Where a company relies on a second person to approve a change, this procedure relies on a written plan reviewed before any work starts.
+
+**Version 1.2** makes SC-01 an active standard change (6.6), and states what happens in an emergency now that there is no second workstation (6.7).
 
 ## 3. Scope
 
@@ -20,14 +22,14 @@ The procedure follows ITIL 4 change enablement (the industry's standard practice
 - Changes to project documents (see Change-Management SOP).
 - Privileged sessions that change nothing (see Privileged Access Log).
 - Read-only surveys and inspections. These are recorded as records, not changes.
-- Changes to PAW-01 or the PN52 themselves. They are workstations, not lab infrastructure.
+- Changes to PAW-01 or the T470s it runs on. They are a workstation, not lab infrastructure.
 
 ## 4. Dependencies
 
-- **Documentation Standard** (Approved 1.0) — change records are records (6.1), and Rules 6 and 7 apply to them.
+- **Documentation Standard** (Approved 1.1) — change records are records (6.1), and Rules 6 and 7 apply to them.
 - **Change-Management SOP** (Approved 1.0) — the review process a normal change record passes through before work starts.
 - **Privileged Access Log** (Approved 1.0) — every change made over a privileged session is linked to its log entry.
-- **Physical Port Map** (Approved 1.2) — the reference that cable and port work is verified against.
+- **Physical Port Map** (Approved 1.3) — the reference that cable and port work is verified against.
 
 ## 5. Deliverables
 
@@ -134,11 +136,11 @@ A kind of change joins this catalogue only after it has been made successfully a
 |---|---|
 | Purpose | Connect PAW-01 (the privileged workstation) to the management segment when a task needs it. |
 | Device | itc-uvy-oob01, port Gi0/8. |
-| Steps | Enable the port at the start of the session. Shut it at the end. Do not save the running configuration, so a restart returns the port to shut. |
+| Steps | Before the cable goes in: Wi-Fi and Bluetooth are off on the T470s, and it is on no other network. Enable the port at the start of the session. At the end, unplug the cable at the T470s and shut the port. Do not save the running configuration, so a restart returns the port to shut. |
 | Verification | At start: the port is up and connected. At end: the port is administratively down. |
 | Backout | Shut the port. |
 | Risk | Low. The port connects one known workstation to its own segment, for one logged session. |
-| Status | Candidate. Becomes active after its first successful use as a normal change. |
+| Status | Active since version 1.2. Used successfully as a normal change under CR-0005 and CR-0006, both on 2026-12-23. |
 
 ### 6.7 Emergency changes and break-glass
 
@@ -148,7 +150,7 @@ An emergency change is allowed only at priority P1 (6.3).
 - Make the smallest change that stops the harm. Anything more waits for a normal change.
 - Write the full change record within 24 hours, including the Post-implementation review. The review states why the change could not wait.
 
-**Break-glass workstation.** If PAW-01 cannot be used, the ASUS PN52 may be used for an emergency change. It is a general-purpose machine, not a hardened workstation; this is an accepted risk. While it is connected to the lab, its Wi-Fi is off and nothing else is connected to it. The session is logged in the Privileged Access Log as a break-glass session, naming the PN52.
+**No break-glass workstation.** The lab has one workstation, the T470s that PAW-01 runs on. If it cannot be used in an emergency, the harm is stopped by hand: a cable is unplugged, or the device is powered off (see Containment, 6.3). Nothing in the lab has to stay online, so this is always possible. A change to a device's configuration waits until a working computer is available. This is an accepted risk. Finding a real break-glass workstation is tracked by the board card "Privileged Access Log 1.1 — break-glass from another workstation".
 
 ### 6.8 Changes found after they were made
 
@@ -171,7 +173,7 @@ Change records are kept in `docs/changes/`. Each is named `CR-NNNN-short-title.m
 - The change record template lists every subsection and what it holds, including its dates.
 - The normal change process states that no work starts before the plan is approved.
 - Every catalogue entry states its purpose, device, steps, verification, backout, risk and status.
-- Emergency rules state containment, the time limit for the record, and the conditions for the break-glass workstation.
+- Emergency rules state containment, the time limit for the record, and what happens when the workstation cannot be used.
 - Changes found afterwards are recorded without backdating.
 - The location and numbering of change records are stated.
 - The responses to a stopped change are stated, and an unplanned fix on the spot is excluded.
