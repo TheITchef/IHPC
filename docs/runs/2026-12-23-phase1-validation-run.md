@@ -1,6 +1,6 @@
 # Phase 1 Validation Run 2026-12-23 — records the third bench session, which tested the corrected Phase 1 configuration with real traffic.
 
-**Status:** Approved · **Version:** 1.0 · **Last updated:** 2026-12-23 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.1 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -147,6 +147,8 @@ The core01 clock is about 20 minutes fast. Its log times are UTC plus 20 minutes
 **Finding 4 — the itc-uvy-ms01 disk holds a Windows partition that was not shut down cleanly.** Ubuntu tried to open it at start-up and fell back to read-only. The plan says the disk is not used. That is not fully true for a live system.
 
 **Finding 5 — `terminal length 0` left a line in the running configuration of itc-uvy-core01.** `length 0` appeared under `line con 0`. CR-0005 and the Lab Asset Survey Run 2026-12-18 say the command changes no configuration. It was not saved. The command was also used on the other two devices. itc-uvy-oob01 shows no such line. itc-uvy-rtr01 was not compared.
+
+*Added 2026-12-24: this finding is wrong. The `length 0` line came from the comparison command, not from `terminal length 0`. In the next session the comparison showed the line again, and the running configuration, read straight afterwards, did not contain it. See Phase 1 Internet Tests Run 2026-12-23, Finding 3.*
 
 **Finding 6 — the itc-uvy-core01 clock is not synchronised.** It is about 20 minutes fast. itc-uvy-oob01 has no set time. Log lines from different devices cannot be compared directly. Time was deferred in the design.
 

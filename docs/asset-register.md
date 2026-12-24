@@ -1,12 +1,12 @@
 # Lab Asset Register — lists every item in the lab, where it is, how it is connected, and the evidence for each fact.
 
-**Status:** Draft · **Version:** 0.7 · **Last updated:** 2026-12-23 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.0 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
 This register is the single list of what the lab holds. Each row is one item or one connection. Each fact carries an evidence code and the date it was verified, or says "unknown".
 
-Version 0.1 covered the power distribution, read on 2026-12-04. Version 0.2 added the rack, the rack elevation, the wall sockets, the lower PDU's bars, the peripherals, the KVM switch, the patch panel and the data cables that pass through it, read on 2026-12-11. Version 0.3 adds the U30 shelf contents, the spare disks, the WAN switch and the backup disk (owner answers and label photos, 2026-12-11 evening). It also adds the server network ports, the cables outside the patch panel, the console equipment and the lower PDU's outputs, read on 2026-12-18. Version 0.4 adds the three network devices, read by console later the same day (6.15). Version 0.5 adds the servers, read by screen and KVM that evening (6.16). Version 0.6 adds the T470s (6.12) and the spare cable bags (6.14). The items left as unknown, by owner decision, are listed in 6.17. Version 0.7 adds the PAW-01 virtual machine and the Ubuntu USB stick, updates the T470s, and stops tracking the rack's position in the room (6.2), and corrects the console cable colours (6.13).
+Version 0.1 covered the power distribution, read on 2026-12-04. Version 0.2 added the rack, the rack elevation, the wall sockets, the lower PDU's bars, the peripherals, the KVM switch, the patch panel and the data cables that pass through it, read on 2026-12-11. Version 0.3 adds the U30 shelf contents, the spare disks, the WAN switch and the backup disk (owner answers and label photos, 2026-12-11 evening). It also adds the server network ports, the cables outside the patch panel, the console equipment and the lower PDU's outputs, read on 2026-12-18. Version 0.4 adds the three network devices, read by console later the same day (6.15). Version 0.5 adds the servers, read by screen and KVM that evening (6.16). Version 0.6 adds the T470s (6.12) and the spare cable bags (6.14). The items left as unknown, by owner decision, are listed in 6.17. Version 0.7 adds the PAW-01 virtual machine and the Ubuntu USB stick, updates the T470s, and stops tracking the rack's position in the room (6.2), and corrects the console cable colours (6.13). Version 0.8 adds what the Phase 1 tests of 2026-12-23 showed: the itc-uvy-ms01 LOM1 path (6.9, 6.10), the rtr01 WAN cable (6.11), the PAW-01 virtual machine and the WAN switch (6.12), and the itc-uvy-ms01 hardware (6.16). Version 1.0 is the first approved version.
 
 ## 3. Scope
 
@@ -173,7 +173,7 @@ Read each row as one path: the rear cable, the patch panel port, then the front 
 |---|---|---|---|---|---|
 | 1 | ESXI-01 LOM1 | itc-uvy-esxi01 LOM1 (per tag) | itc-uvy-core01 port 1 | N | 2026-12-11 |
 | 2 | ESXI-01 LOM2 | itc-uvy-esxi01 LOM2 (per tag) | itc-uvy-core01 port 2 | N | 2026-12-11 |
-| 3 | MS-01 LOM1 | itc-uvy-ms01 LOM1 (per tag) | itc-uvy-core01 port 3 | N | 2026-12-11 |
+| 3 | MS-01 LOM1 | itc-uvy-ms01 LOM1 (confirmed by link state) | itc-uvy-core01 Gi1/0/3 (confirmed by link state) | N, C | 2026-12-23 |
 | 4 | MS-01 LOM2 | itc-uvy-ms01 LOM2 (per tag) | itc-uvy-core01 port 4 | N | 2026-12-11 |
 | 5 | ESXI02-LOM2 | itc-uvy-esxi02 LOM2 (traced) | Nothing | N, R | 2026-12-11 |
 | 10 | DC-01 LOM1 | itc-uvy-dc01 LOM1 (per tag) | itc-uvy-core01 port 10 | N | 2026-12-11 |
@@ -201,7 +201,7 @@ Read at the back of each server, look only. The far end is the patch panel port 
 | itc-uvy-esxi02 | LOM2 | Yes | PP05 (traced) | R | 2026-12-18 |
 | itc-uvy-esxi02 | LOM3, LOM4 | No | — | R | 2026-12-18 |
 | itc-uvy-esxi02 | iDRAC | No | — | R | 2026-12-18 |
-| itc-uvy-ms01 | LOM1 | Yes | PP03 (per tag) | R | 2026-12-18 |
+| itc-uvy-ms01 | LOM1 | Yes | PP03 (confirmed by link state) | R, C | 2026-12-23 |
 | itc-uvy-ms01 | LOM2 | Yes | PP04 (per tag) | R | 2026-12-18 |
 | itc-uvy-ms01 | LOM3, LOM4 | No | — | R | 2026-12-18 |
 | itc-uvy-ms01 | iLO | Yes | PP15 (per tag) | R | 2026-12-18 |
@@ -211,7 +211,7 @@ Read at the back of each server, look only. The far end is the patch panel port 
 - itc-uvy-ms01 has no add-in network card; embedded ports only (R, 2026-12-18).
 - itc-uvy-dc01: iDRAC Express. No dedicated iDRAC port and no remote console (S, 2026-12-11).
 - Count check: the servers hold 9 network cables, and the patch panel rear holds 9 server tags. No server cable bypasses the patch panel, by count (R, 2026-12-18).
-- No server cable carries a tag at the server end (R, 2026-12-18). The "per tag" ends are not confirmed. They were not traced by hand (hooks and velcro). The switch ports facing the servers are shut down by configuration (6.15). Confirm by link state when the ports are enabled under CR-0004.
+- No server cable carries a tag at the server end (R, 2026-12-18). The "per tag" ends were not traced by hand (hooks and velcro), and the switch ports facing the servers are shut down by configuration (6.15). itc-uvy-ms01 LOM1 was confirmed on 2026-12-23, when its switch port was opened (Phase 1 Validation Run 2026-12-23, 6.4). Each of the others is confirmed when its switch port is first opened.
 - Power-on behaviour: see 6.16.
 
 ### 6.11 Data cables outside the patch panel
@@ -220,9 +220,9 @@ Read at the back of each server, look only. The far end is the patch panel port 
 |---|---|---|---|---|---|
 | oob01 port 8 cable | itc-uvy-oob01 port 8, plugged in | Loose in the rack. The PAW-01 connection point | Not read | R | 2026-12-18 |
 | core01 port 40 cable | itc-uvy-core01 port 40, plugged in | Loose. A Lenovo RJ45-to-USB-C network adapter is attached. Probably a test cable from earlier lab iterations (S) | None | R, S | 2026-12-18 |
-| rtr01 WAN cable | Not connected. itc-uvy-rtr01 port 8 has no cable | Not connected | Not read | S | 2026-12-18 |
+| rtr01 WAN cable (white, Cat6) | Not connected. itc-uvy-rtr01 port 8 has no cable | Not connected | "WAN" | S | 2026-12-24 |
 
-The rtr01 WAN cable was unplugged at both ends on a date not recorded, possibly 2026-12-03 (S, uncertain, 2026-12-11). It is now somewhere in the spare cable bags and has not been identified (S, 2026-12-18).
+The rtr01 WAN cable lies on the owner's bench (S, 2026-12-24). It is connected only when a task needs it. It was last connected on 2026-12-23 from 23:33 to 00:15, for the internet tests (CR-0006).
 
 ### 6.12 Items outside the rack
 
@@ -232,10 +232,10 @@ The rtr01 WAN cable was unplugged at both ends on a date not recorded, possibly 
 | Backup disk (ST750) | Seagate FreeAgent GoFlex, 750 GB, USB external hard disk | 9ZF2NA-500 | ending 1P4G | Owner's computer desk | None | L, S | 2026-12-11 |
 | USB hub | Deltaco, 4 ports, USB 2.0. Model: not read | Unknown | Unknown | Owner's computer desk. Connected only for console sessions | None | S | 2026-12-18 |
 | T470s | Lenovo ThinkPad T470s. Intel Core i5-6300U, 2 cores. 12 GB memory (4 + 8). BIOS N1WET76W (1.55). Windows 11 Pro 26H2, build 26300.10253. Computer name T470S | 20JTS0NT09 (machine type and model) | ending BZH4 | Owner's computer desk | Wi-Fi (Intel AC 8260): home network, or the phone hotspot for console sessions. Ethernet port (Intel I219-LM): no cable. Reserved for the PAW-01 VM; Windows has no address on it. Console cable 2 on COM3 for console sessions (6.13) | C, S | 2026-12-23 |
-| PAW-01 | Virtual machine (VM) on the T470s, Hyper-V. Generation 2, 2 processors, 4 GB memory, 40 GB virtual disk. Ubuntu Desktop 26.04.1 LTS. Computer name paw-01. Test stand-in for the validation re-run, not a hardened workstation | — | — | On the T470s. Off unless a task needs it | Virtual switch vSwitch-VLAN10, tied to the T470s Ethernet port. Address set to 10.10.0.10/24, gateway 10.10.0.1, no DNS. Not yet tested with a cable | C | 2026-12-23 |
+| PAW-01 | Virtual machine (VM) on the T470s, Hyper-V. Generation 2, 2 processors, 4 GB memory, 40 GB virtual disk. Ubuntu Desktop 26.04.1 LTS. Computer name paw-01. Test stand-in for the validation re-run, not a hardened workstation | — | — | On the T470s. Off unless a task needs it | Virtual switch vSwitch-VLAN10, tied to the T470s Ethernet port. Address set to 10.10.0.10/24, gateway 10.10.0.1, no DNS. Tested with a cable on itc-uvy-oob01 Gi0/8 on 2026-12-23 and 2026-12-24 (CR-0005, CR-0006) | C | 2026-12-24 |
 | Ubuntu USB stick | SanDisk, 28.7 GB. Holds Ubuntu Desktop 26.04.1 LTS live, for itc-uvy-ms01 | Not read | Not read | Owner's computer desk | None | S | 2026-12-23 |
 
-The WAN switch has a web management interface. Its settings and password are unknown (Lab Asset Survey Run 2026-12-11, Finding 9).
+The WAN switch has a web management interface (Lab Asset Survey Run 2026-12-11, Finding 9). It is at factory default and was never configured by the owner, so its default password is still set (S, 2026-12-24, not checked on the switch).
 
 The T470s's security state as read on 2026-12-18 (BitLocker, Hyper-V, administrators, Defender, firewall) is in Lab Asset Survey Run 2026-12-18, Finding 19. Command output: `docs/runs/evidence/2026-12-18/t470s-powershell.txt`. One change since: Hyper-V was enabled on 2026-12-22.
 
@@ -265,7 +265,7 @@ The build of PAW-01 is in `docs/runs/evidence/2026-12-22/t470s-paw-01-build.txt`
 | VGA cable | One spare VGA cable | — | — | U30 shelf | S | 2026-12-11 |
 | RACK STUDS box | "RACK STUDS Series II DUO" box | — | — | U30 shelf | L, S | 2026-12-11 |
 | Power cable | Schuko cord taken out of the screen on 2026-12-18 (Lab Asset Survey Run 2026-12-18, Planned change 1). Probably the test cable that powered the screen until about 20:45 on 2026-12-04 | — | — | In a spare cable bag | R, S | 2026-12-18 |
-| Spare cable bags | Bags of spare network cables, power cables and similar. Consumables: contents are not itemised (owner decision, 2026-12-18). Hold the rtr01 WAN cable (6.11) and the Schuko cord (Power cable row) | — | — | A closet in the owner's home, outside the lab | S | 2026-12-18 |
+| Spare cable bags | Bags of spare network cables, power cables and similar. Consumables: contents are not itemised (owner decision, 2026-12-18). Hold the Schuko cord (Power cable row) | — | — | A closet in the owner's home, outside the lab | S | 2026-12-18 |
 
 ### 6.15 Network devices
 
@@ -289,7 +289,7 @@ All other switch ports are shut down by configuration.
 
 ### 6.16 Servers
 
-Hardware (CPU, memory, disk controllers, disks, BIOS and BMC firmware, operating system) is in the Rack Inventory Verification Run, 6.2, read on 2026-10-02. The owner states it is unchanged (S, 2026-12-11). Network ports: 6.10. Power cords: 6.5.
+Hardware (CPU, memory, disk controllers, disks, BIOS and BMC firmware, operating system) is in the Rack Inventory Verification Run, 6.2, read on 2026-10-02. The owner states it is unchanged (S, 2026-12-11), except itc-uvy-ms01, see the note below the table. Network ports: 6.10. Power cords: 6.5.
 
 Read on 2026-12-18 by screen and KVM, look only. Nothing was saved. Lab Asset Survey Run 2026-12-18, Session 2.
 
@@ -301,6 +301,7 @@ Read on 2026-12-18 by screen and KVM, look only. Nothing was saved. Lab Asset Su
 | itc-uvy-ms01 | Restore Last Power State (Automatic Power-On) | Two. Both lights green with PDU-01 on | Not read. 2026-10-02: dedicated port, no IPv4 address | R | 2026-12-18 |
 
 - **Last** means the server returns to the state it was in when power was cut: on if it was running, off if it was off.
+- **itc-uvy-ms01 has hardware faults. To be checked and fixed before anything is installed on this server** (board card "ms01 hardware health"). Processor 1, DIMM 12 has failed: Ubuntu sees 220 GiB of memory, not the 256 GB read on 2026-10-02. The BIOS settings and the clock are lost when the power is off. Sources: Phase 1 Validation Run 2026-12-23, Findings 1 and 3, and Phase 1 Internet Tests Run 2026-12-23, Finding 1.
 - itc-uvy-ms01 disk, read in Smart Storage Administrator: model string "ATA Samsung SSD 870", 1 TB SATA SSD, Port 1I : Box 1 : Bay 2. Status OK. Firmware SVT03B6Q. Serial ending 014K. The screen does not say EVO or QVO; the firmware prefix SVT points to the 870 EVO (R, 2026-12-18).
 - When PDU-01 was switched on at 18:43 on 2026-12-18, most servers started by themselves. Which ones: not noted (S, uncertain). They had been switched off with a long press before PDU-01 was last switched off (17:42 and 17:44).
 
@@ -327,6 +328,7 @@ These were not surveyed, by owner decision on 2026-12-18: low value, and no effe
 - **Lab Asset Survey Run 2026-12-18** (`docs/runs/2026-12-18-lab-asset-survey.md`) — the look-only check of the rack and the network device reads.
 - **Running configs** (`configs/network/`) and **console evidence** (`docs/runs/evidence/2026-12-18/`) — sanitised.
 - **PAW-01 build evidence** (`docs/runs/evidence/2026-12-22/t470s-paw-01-build.txt`) — the VM, its settings and what is not proven yet.
+- **Phase 1 Validation Run 2026-12-23** (`docs/runs/2026-12-23-phase1-validation-run.md`) and **Phase 1 Internet Tests Run 2026-12-23** (`docs/runs/2026-12-23-phase1-internet-tests-run.md`) — the itc-uvy-ms01 cable path and hardware faults, and the PAW-01 tests.
 - **Physical Port Map** (`docs/design/physical-port-map.md`) — the design the data paths in 6.9 are checked against.
 - **Privileged Access Log** (`docs/runs/privileged-access-log.md`) — console cable names, 6.13.
 - **Rack Inventory Verification Run** — the server survey of 2026-10-02.

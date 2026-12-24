@@ -1,6 +1,6 @@
 # Routing and ACL Design — defines where routing happens and which flows are permitted across the lab.
 
-**Status:** Approved · **Version:** 1.1 · **Last updated:** 2026-09-29 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.2 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -13,6 +13,8 @@ Filtering follows one principle: **default-deny**. Nothing is permitted unless i
 The document does not list device commands (see Device Configuration and Bring-Up) — it defines the intent those commands will implement.
 
 **Version 1.1 corrects the flow matrix.** Version 1.0 described flows inside the management segment as flows into it, and named a workstation identity that no longer exists. Both led to errors in the device configuration. The corrections are explained in 6.3.
+
+**Version 1.2 corrects facts, not decisions.** It describes PAW-01 (6.2) and the WAN switch (6.4) as they are, and removes the internet provider's address range (6.4). No route, flow or rule has changed.
 
 ## 3. Scope
 
@@ -34,9 +36,9 @@ Covers Phase 1 only.
 
 ## 4. Dependencies
 
-- **VLAN and IP Address Plan** (Approved 1.0) — the segments, subnets, gateways, and addressing convention this document filters and routes.
-- **Segmentation Design** (Approved 1.0) — why each segment exists and the trust relationships between them.
-- **Physical Port Map** (Approved 1.2) — which device sits on which interface, including the core–edge transit wiring and the WAN uplink.
+- **VLAN and IP Address Plan** (Approved 1.1) — the segments, subnets, gateways, and addressing convention this document filters and routes.
+- **Segmentation Design** (Approved 1.1) — why each segment exists and the trust relationships between them.
+- **Physical Port Map** (Approved 1.3) — which device sits on which interface, including the core–edge transit wiring and the WAN uplink.
 
 ## 5. Deliverables
 
@@ -69,7 +71,7 @@ Access to management comes from one place only: **PAW-01**, the lab's sole privi
 
 This is why the segment is default-deny rather than simply firewalled: the goal is not to filter management traffic but to ensure management has almost no reachable surface at all. A compromise elsewhere in the estate finds nothing to talk to.
 
-**One honest note for Phase 1:** PAW-01 is not yet hardened — in this phase it is an ordinary workstation acting as the trusted origin. This is stated openly rather than hidden. Hardening PAW-01 to full privileged-workstation standard is planned work in its own right; until it is done, the posture is correct by design, with end-to-end enforcement completed when PAW-01 is built out.
+**One honest note for Phase 1:** PAW-01 is not yet hardened. It is a virtual machine on the Lenovo T470s, a laptop that is also used for daily work. It is disconnected by default and connected only for a session recorded in the Privileged Access Log. This is stated openly rather than hidden. Hardening PAW-01 to full privileged-workstation standard is planned work in its own right; until it is done, the posture is correct by design, with end-to-end enforcement completed when PAW-01 is built out.
 
 ### 6.3 The flow matrix
 
@@ -100,7 +102,7 @@ A deferred flow is a decision recorded, not a flow in force. None of the rows in
 
 ### 6.4 Edge posture
 
-The edge faces the internet directly. rtr01's WAN interface (Gi8) receives a **public address by DHCP from the ISP** (from the 85.228.40.0/21 range), and there is **no NAT device in front of it** — the lab and the home network are peers on an unmanaged distribution switch, neither behind the other. The WAN interface is therefore reachable from the whole internet.
+The edge faces the internet directly. rtr01's WAN interface (Gi8) receives a **public address by DHCP from the ISP**, and there is **no NAT device in front of it** — the lab and the home network are peers on the WAN switch (a managed switch with its factory settings, see Physical Port Map), neither behind the other. Whenever its cable is connected, the WAN interface is therefore reachable from the whole internet.
 
 This makes the inbound deny **load-bearing, not theoretical**. On a typical home connection the ISP's own NAT hides everything behind it; here nothing hides the edge. Whatever the edge permits inbound is exposed to the open internet.
 
@@ -138,5 +140,6 @@ When Phase 2 introduces internal services — dc01 providing DNS, for example �
 - **VLAN and IP Address Plan** — the segments, subnets, gateways, and addressing convention this document routes and filters.
 - **Segmentation Design** — why each segment exists and the trust relationships between them.
 - **Physical Port Map** — device-to-interface mapping, including the core–edge transit wiring and the WAN uplink.
+- **Privileged Access Log** — where each PAW-01 connection is recorded.
 - **Device Configuration and Bring-Up** — the switch and router commands that implement the routing and filtering defined here.
 - **Master Document** — where this document sits in the repository.

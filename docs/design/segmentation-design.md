@@ -1,6 +1,6 @@
 # Segmentation Design — defines the separated areas of the lab network and the reason for each boundary.
 
-**Status:** Approved · **Version:** 1.0 · **Last updated:** 2026-07-31 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.1 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -9,6 +9,8 @@ This document divides the lab network into separated areas and gives the reason 
 It does not assign VLAN IDs or subnets — that is Card 3. It does not decide which areas may talk to each other — that is Card 4.
 
 Everything after this card is built per segment. Getting a boundary wrong here means re-cutting the network later.
+
+**Version 1.1 corrects three facts against the rack.** It names PAW-01 correctly, describes the upstream switch as managed, and adds the itc-uvy-dc01 controller. The segments and their boundaries are unchanged.
 
 ## 3. Scope
 
@@ -20,7 +22,7 @@ Covers Phase 1 only. Segments needed later for virtual machine traffic, storage 
 
 ## 4. Dependencies
 
-- Physical Port Map (Approved 1.2) — what is cabled to what, and the interfaces still free.
+- Physical Port Map (Approved 1.3) — what is cabled to what, and the interfaces still free.
 
 ## 5. Deliverables
 
@@ -81,17 +83,19 @@ The management segment holds two kinds of thing.
 
 **Device logins** — the command line of the two switches and the router.
 
-Larger sites usually split these into two segments, because controllers carry more risk. They stay together here. There are three controllers, one rack, one administrator. A second segment would add work without changing what an attacker could reach, because both would sit on the same switch and the same uplink.
+Larger sites usually split these into two segments, because controllers carry more risk. They stay together here. There are three controllers on this segment, one rack, one administrator. A second segment would add work without changing what an attacker could reach, because both would sit on the same switch and the same uplink.
 
 Controllers are limited by rules inside the segment instead. Splitting them out stays open for Phase 4.
+
+**The exception: itc-uvy-dc01.** It has a fourth controller, an iDRAC Express. It has no network port of its own, so it shares LOM1, the server's first network port, which belongs to the Servers segment. It has no remote console, and the server is managed locally by KVM (one keyboard and screen shared by the servers). A controller must not answer on the Servers segment, so its network access is turned off before the switch port of itc-uvy-dc01 is opened (board card "Reset All Servers to Baseline").
 
 ### 6.4 What sits outside the segmentation
 
 **The home network and the internet.** Both sit beyond the edge router. The lab treats them as untrusted. Nothing outside may open a connection into the lab.
 
-**The upstream distribution switch.** It is unmanaged. Anything plugged into it shares a broadcast domain with the router's WAN port. The lab has no control there, so nothing may be assumed about it.
+**The upstream distribution switch.** It is a managed switch (it has a settings page) that still has its factory settings. Anything plugged into it shares a broadcast domain with the router's WAN port. It also carries the home network and is not a lab device, so the lab does not rely on it for protection.
 
-**PAW-01 (the PN52).** A general-purpose machine. It has no connection to the management segment. If it is ever reconnected, it is a deliberate act under defined conditions.
+**The T470s.** A general-purpose machine. Its Windows system uses the home network and has no address in any lab segment. PAW-01, the virtual machine that runs on it, belongs to the management segment. PAW-01 is disconnected by default and connected only for a session recorded in the Privileged Access Log.
 
 **Console access.** Building and recovering devices is done by cable, straight to the device. This path ignores the segmentation entirely and is protected by physical access, not by rules.
 
@@ -118,4 +122,6 @@ esxi01 has six free interfaces, which is what makes the first three possible wit
 ## 8. References
 
 - Physical Port Map — what is cabled to what
+- Lab Asset Register — the controllers, the T470s and the upstream switch
+- Privileged Access Log — where each PAW-01 connection is recorded
 - Master Document — where this document sits in the repository

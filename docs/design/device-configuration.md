@@ -1,6 +1,6 @@
 # Device Configuration and Bring-Up — turns the Phase 1 designs into the actual commands that configure each device.
 
-**Status:** Approved · **Version:** 1.2 · **Last updated:** 2026-09-29 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.3 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -22,6 +22,8 @@ The document covers Phase 1 only. All network devices are administered by serial
 
 **Version 1.2 corrects the management ACL and closes default management services.** The bench validation on 2026-09-18 found that the management ACL faced the wrong direction: it filtered traffic leaving management and left the segment open to routed traffic from other segments. The same session found that the core switch had no default route to the edge. A follow-up check of all three devices on 2026-09-28 found management services running by factory default that Phase 1 does not use, and an unrecorded detail of the core switch's model. The corrections are folded into the sections below, each with the reason it changed.
 
+**Version 1.3 records what is on the devices and changes nothing on them.** Version 1.2 was applied on 2026-12-22 (CR-0004). A comparison with the running configurations found one line on the edge router that this document did not mention: CDP is turned off (6.2). The management address ranges move to the VLAN and IP Address Plan.
+
 ## 3. Scope
 
 Covers the Phase 1 configuration of the three network devices — itc-uvy-core01, itc-uvy-rtr01, and itc-uvy-oob01 — as annotated command excerpts, plus the bring-up order and rollback that span them.
@@ -40,10 +42,10 @@ Covers Phase 1 only.
 
 Every design this card implements comes from an approved Phase 1 document. Card 5 adds no new design decisions — it applies the ones already settled.
 
-- **Physical Port Map** (Approved 1.2) — which device interface lands on which port. Governs every access-port, trunk, and uplink assignment in the device sections.
-- **Segmentation Design** (Approved 1.0) — the three segments and the trust boundaries between them. The reason the config separates traffic the way it does.
-- **VLAN and IP Address Plan** (Approved 1.0) — the VLAN IDs, subnets, and gateway addresses the config applies. The SVIs, the transit addressing, and the DHCP range all come from here.
-- **Routing and ACL Design** (Approved 1.0) — where routing lives, the transit link, the static return routes, and the management flow matrix. The core's inter-VLAN routing, the edge's NAT and firewall posture, and the management ACLs all implement this document.
+- **Physical Port Map** (Approved 1.3) — which device interface lands on which port. Governs every access-port, trunk, and uplink assignment in the device sections.
+- **Segmentation Design** (Approved 1.1) — the three segments and the trust boundaries between them. The reason the config separates traffic the way it does.
+- **VLAN and IP Address Plan** (Approved 1.1) — the VLAN IDs, subnets, and gateway addresses the config applies. The SVIs, the transit addressing, and the DHCP range all come from here.
+- **Routing and ACL Design** (Approved 1.2) — where routing lives, the transit link, the static return routes, and the management flow matrix. The core's inter-VLAN routing, the edge's NAT and firewall posture, and the management ACLs all implement this document.
 
 ## 5. Deliverables
 
@@ -198,17 +200,9 @@ interface range GigabitEthernet1/0/5-9
 
 Descriptions are kept to plain ASCII. Punctuation such as em-dashes can be mangled by a serial console and serves no purpose in a device description.
 
-**Management addressing block**
+**Management addresses**
 
-The VLAN plan fixes the management static range as .2–.99. For assignment, that range is sub-divided into lanes so each class of device reads by sight:
-
-| Range | Class |
-|---|---|
-| .10–.19 | Admin workstations (PAW-01 at 10.10.0.10) |
-| .20–.49 | Hardware controllers (iDRAC, iLO) |
-| .50–.99 | Network device management addresses (deferred, in-band management) |
-
-This sub-division extends the VLAN and IP Address Plan and is recorded here because assignment first happens at bring-up. It is to be folded back into the VLAN plan when that document is next revised (Backlog).
+The address ranges for admin workstations, hardware controllers and network devices are in the VLAN and IP Address Plan, 6.4.
 
 **PAW-01 is the lab's only privileged access workstation.** Earlier revisions of this document referred to PAW-02; that identity no longer exists. The single privileged access workstation is PAW-01, which reaches the lab either by connecting to a management-segment port or by serial console, under the break-glass terms recorded in the Validation and Handover document.
 
@@ -259,6 +253,7 @@ The edge router is the lab's boundary with the internet. It does only what a WAN
 hostname itc-uvy-rtr01
 no service config
 no ip domain lookup
+no cdp run
 no ip http server
 no ip http secure-server
 !
@@ -269,6 +264,8 @@ line vty 0 4
 As with the core switch, users and in-band access are deferred in Phase 1.
 
 `no service config` disables a legacy behaviour in which the router attempts to load a configuration from the network at boot; it appears by default on a router with no saved configuration. `no ip domain lookup` stops the router attempting to resolve hostnames, which otherwise produces repeated translation attempts for any name supplied by the ISP, and makes a mistyped command hang while the router tries to resolve it.
+
+`no cdp run` turns off CDP (Cisco Discovery Protocol), with which a device announces its name, model and software to its neighbours. An internet-facing router should not announce itself to the provider's network. The line was on the device when it was read on 2026-12-18, but earlier versions of this document did not record it.
 
 The web management server is off, and the vty lines refuse every remote protocol. Both were present on the device when it was checked on 2026-09-28, but version 1.1 did not record them. They are recorded now so the documented and actual state agree. On this device they are load-bearing: the WAN address is directly internet-reachable, and traffic to the router itself is permitted by default (see the `self` zone under the firewall below).
 
@@ -470,7 +467,7 @@ interface GigabitEthernet0/8
  shutdown
 ```
 
-The controller ports (Gi0/1–3, the iDRAC and iLO interfaces) follow the same pattern — access mode, VLAN 10 — and are held shut until their servers are introduced. PAW-01's port is shown as the template; it too stays shut until PAW-01 is connected under break-glass. No port is brought up while its device is off. The remaining access ports and the unused second uplink are shut and labelled as unused.
+The controller ports (Gi0/1–3, the iDRAC and iLO interfaces) follow the same pattern — access mode, VLAN 10 — and are held shut until their servers are introduced. Gi0/2 is meant for the itc-uvy-esxi02 iDRAC, but today a normal server port is cabled to it (see Physical Port Map, 6.4). It stays shut until that cable is corrected. PAW-01's port is shown as the template; it too stays shut until PAW-01 is connected under break-glass. No port is brought up while its device is off. The remaining access ports and the unused second uplink are shut and labelled as unused.
 
 **Trunk uplink to the core switch**
 
@@ -563,6 +560,8 @@ Where more than one device must be rolled back, back out in the reverse of the b
 - **VLAN and IP Address Plan** — the VLAN IDs, subnets, and gateway addresses the configuration applies.
 - **Routing and ACL Design** — the routing responsibilities, edge posture, and management flow matrix the configuration implements.
 - **Validation and Handover** — the validation plan for this configuration, and the break-glass terms governing PAW-01.
+- **Running configurations** (`configs/network/`) — what is on each device, read on 2026-12-22 after CR-0004.
+- **CR-0004 Apply Device Configuration 1.2** — the change that applied this configuration.
 - **Network Fabric Bring-Up Run (2026-09-11)** — the bench record that produced the corrections in version 1.1.
 - **Phase 1 Validation Run (2026-09-18)** — the bench record that produced the ACL and default-route corrections in version 1.2.
 - **Naming Convention** — the convention behind the device hostnames applied here *(not yet written)*.
