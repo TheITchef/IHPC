@@ -1,6 +1,6 @@
 # Routing and ACL Design — defines where routing happens and which flows are permitted across the lab.
 
-**Status:** Draft · **Version:** 1.2 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.2 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 

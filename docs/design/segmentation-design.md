@@ -1,6 +1,6 @@
 # Segmentation Design — defines the separated areas of the lab network and the reason for each boundary.
 
-**Status:** Draft · **Version:** 1.1 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.1 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 

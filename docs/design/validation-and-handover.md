@@ -1,6 +1,6 @@
 # Validation and Handover — defines how the Phase 1 fabric is proven correct, and the state it hands to Phase 2.
 
-**Status:** Draft · **Version:** 1.4 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.4 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 

@@ -1,6 +1,6 @@
 # Physical Port Map — defines every cabled connection in the lab and where it lands.
 
-**Status:** Draft · **Version:** 1.3 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.3 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -90,7 +90,7 @@ The out-of-band switch is where the management segment connects. The segment its
 | Gi0/9 | PP17 → itc-uvy-core01 Gi1/0/48 (uplink to core) |
 | Gi0/10 | *unused* |
 
-**Gi0/2 differs from the design.** The Segmentation Design places the server controllers on this switch. The itc-uvy-esxi02 iDRAC has no cable, and a normal server port (LOM1) is connected in its place. The port is held shut, so nothing is exposed. The cable is moved to the iDRAC before Gi0/2 is ever opened (board card "Correct itc-uvy-esxi02 cabling and remove the port 40 cable").
+**Gi0/2 differs from the design.** The Segmentation Design places the server controllers on this switch. The itc-uvy-esxi02 iDRAC has no cable, and a normal server port (LOM1) is connected in its place. The port is held shut, so nothing is exposed. This is corrected before Gi0/2 is ever opened (board card "Correct itc-uvy-esxi02 cabling and remove the port 40 cable"). The LOM1 cable stays in patch panel port 14, and its front cord moves to a port on itc-uvy-core01. The iDRAC gets its own cable, through a free patch panel port, to Gi0/2.
 
 **Gi0/8 is reserved for PAW-01,** the lab's only privileged access workstation. It is a virtual machine on the Lenovo T470s, and it is not hardened yet. The cable is connected to the T470s only for a session recorded in the Privileged Access Log. The network devices themselves are administered by console cable.
 
