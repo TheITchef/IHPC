@@ -4,14 +4,14 @@
 
 ## Status
 
-**Now** (updated 2026-12-23)\
-Phase 1 · Servers are blocked from management, shown by test (26 of 30 tests passed) · Next: the 4 internet tests\
-Open: a change record for those tests, itc-uvy-ms01 hardware health, no break-glass workstation
+**Now** (updated 2026-12-24)\
+Phase 1 · Validation passed: all 30 active tests · Next: sanitise older files, then correct the Phase 1 documents\
+Open: itc-uvy-ms01 hardware health, no break-glass workstation
 
 | Phase | Progress | Status |
 |---|---|---|
 | 0 Governance | `████████ 100%` | Closed 2026-11-06 |
-| 1 Network | `█████░░░  60%` | Active |
+| 1 Network | `██████░░  80%` | Active |
 | 2 Identity | `░░░░░░░░   0%` | Not started |
 | 3 Compute | `░░░░░░░░   0%` | Not started |
 | 4 Security & Monitoring | `░░░░░░░░   0%` | Not started |
@@ -20,12 +20,12 @@ Open: a change record for those tests, itc-uvy-ms01 hardware health, no break-gl
 | 7 Containers | `░░░░░░░░   0%` | Not started |
 
 <details open>
-<summary><b>Phase 1 Network</b> — 3/5</summary>
+<summary><b>Phase 1 Network</b> — 4/5</summary>
 
 - ✅ [Fabric built and configured](docs/runs/2026-09-11-network-fabric-bringup.md)
 - ✅ [Assets and running configs in the repo](configs/network/)
 - ✅ [Device Configuration 1.2 applied](docs/changes/CR-0004-apply-device-configuration-1-2.md) (CR-0004, ACL fix)
-- ⬜ Validation passed
+- ✅ [Validation passed](docs/runs/2026-12-23-phase1-validation-run.md) (30 of 30 active tests, with the [internet tests](docs/runs/2026-12-23-phase1-internet-tests-run.md))
 - ⬜ Phase 1 docs match reality
 
 </details>
