@@ -1,6 +1,6 @@
 # Phase 1 Internet Tests Run 2026-12-23 — records the fourth bench session, which ran the last Phase 1 validation tests with the internet link connected.
 
-**Status:** Draft · **Version:** 0.1 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.0 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -67,6 +67,8 @@ All output is in `docs/runs/evidence/2026-12-23-internet-tests/`, sanitised:
 
 - `itc-uvy-core01-console.txt`, `itc-uvy-rtr01-console.txt`, `itc-uvy-oob01-console.txt`
 - `ms01-paw01-t470s-screens.txt`, typed up from photos and owner statements
+
+The router output for V22 and the first core01 output for V23 were also typed up from photos.
 
 Device clocks are not synchronised. itc-uvy-core01 is about 20 minutes fast. itc-uvy-rtr01 is about 19 minutes slow.
 

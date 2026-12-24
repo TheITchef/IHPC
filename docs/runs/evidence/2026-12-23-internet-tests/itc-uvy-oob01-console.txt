@@ -66,7 +66,7 @@ Gi0/8     RESERVED PAW-01 ac disabled     10           auto   auto 10/100/1000Ba
 itc-uvy-oob01#$ifferences nvram:startup-config system:running-config
 !
 !Contextual Config Diffs:
-crypto pki certificate chain TP-self-signed-452501376
+crypto pki certificate chain TP-self-signed-<REMOVED>
  +certificate self-signed 01
   <CERTIFICATE BODY CUT: public certificate data, not a secret>
 itc-uvy-oob01#how running-config | include length
