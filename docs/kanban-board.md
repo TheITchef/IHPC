@@ -64,12 +64,6 @@ kanban-plugin: board
 
 ## Ready
 
-- [ ] [[Backlog cleanup]]
-    - Why: too many cards, some left from earlier iterations. First job after Phase 1, before any Phase 2 work.
-    - Test per card: does Phase 2 fail or become unsafe without it? Yes: keep, in priority order. No: merge or delete.
-    - Also: CR-0003 still says "Not verified" for its cable checks. The survey of 2026-12-11 answers most of them. Project instructions, sections 11 and 12, are out of date.
-    - Done when: every card left is needed and has a priority, and the open-items list in Validation and Handover, 6.8, uses the same card names.
-    - Handover 2026-12-24: Phase 1 is closed. Nothing started, no open branch. Planning thread, desk only. First step: go through the Backlog card by card.
 
 
 ## Priority
@@ -77,6 +71,13 @@ kanban-plugin: board
 
 
 ## WIP
+
+- [ ] [[Backlog cleanup]]
+    - Why: too many cards, some left from earlier iterations. First job after Phase 1, before any Phase 2 work.
+    - Test per card: does Phase 2 fail or become unsafe without it? Yes: keep, in priority order. No: merge or delete.
+    - Also: CR-0003 still says "Not verified" for its cable checks. The survey of 2026-12-11 answers most of them. Project instructions, sections 11 and 12, are out of date.
+    - Done when: every card left is needed and has a priority, and the open-items list in Validation and Handover, 6.8, uses the same card names.
+    - Handover 2026-12-24: Phase 1 is closed. Nothing started, no open branch. Planning thread, desk only. First step: go through the Backlog card by card.
 
 
 ## Review
