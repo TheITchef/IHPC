@@ -1,6 +1,6 @@
 # Documentation Standard — defines how every document in this project is written.
 
-**Status:** Draft · **Version:** 1.1 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.1 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
