@@ -5,7 +5,7 @@
 ## Status
 
 **Now** (updated 2026-12-24)\
-Phase 1 · Validation passed: all 30 active tests · Next: sanitise older files, then correct the Phase 1 documents\
+Phase 1 · Validation passed: all 30 active tests · Next: correct the Phase 1 documents\
 Open: itc-uvy-ms01 hardware health, no break-glass workstation
 
 | Phase | Progress | Status |

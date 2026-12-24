@@ -12,17 +12,6 @@ kanban-plugin: board
     - Also (2026-12-23): device clocks are not synchronised. core01 is about 20 minutes fast, oob01 has no set time.
     - Also (2026-12-23): itc-uvy-rtr01 has no firewall policy for traffic to the router itself (the self zone). It is protected only because no service listens. Decide on an outside-to-self policy.
     - Also (2026-12-03): core01 call-home active, stray switchport mode access on Gi1/0/40, leftover PnP files in flash. oob01 leftover dhcp-snoop file. rtr01 runs a 2015 IOS image.
-- [ ] [[Phase 1 Document Corrections]]
-    - Why: the documents do not match the lab. Known: the port map labels the T470s as PAW-02. To verify: core01 is 48P, esxi01 has 8 NICs, the iLO name itc-uvy-ms-01, dc01 iDRAC placement.
-    - Done when: the Phase 1 design documents match the devices after validation.
-    - Verified 2026-12-03: core01 is WS-C3850-48P (show version). The port map still says 48T.
-    - Also (2026-12-23): validation plan 1.3, 6.9.2 says the PAW-01 VM is not built yet. It is built (PR #41).
-    - Also (2026-12-23, validation run): the itc-uvy-ms01 LOM1 cable to core01 Gi1/0/3 is confirmed by link state (register 6.9 says "per tag"). itc-uvy-ms01 has 220 GiB usable memory, not 256 GB. SC-01 worked once and can become an active standard change.
-    - Also (2026-12-23): validation plan 6.5 says the missing outside-to-inside policy protects the edge. That covers traffic through the router, not to its own address (V17). Asset register 6.11 still says the WAN cable is in the spare bags: it is on the bench, labelled "WAN".
-    - Also (2026-12-24): Finding 5 of the validation run 2026-12-23 is wrong. The comparison command adds the `length 0` line, not `terminal length 0`.
-    - Also (2026-12-24): validation plan 1.3, 6.8 still says the management posture is not validated. It now is.
-    - Handover 2026-12-24: this is the last item before Phase 1 closes. Nothing started, no open branch. First step: list every known correction against its document.
-    - Stale facts known 2026-12-04, not to be trusted until fixed: Operational Change Procedure 6.7 names the PN52 as break-glass workstation. The Privileged Access Log baseline (2026-10-08) is out of date. Project instructions section 11 (esxi01 "ESXi 8.0", dc01 RAID1). Each is corrected against the asset register.
 - [ ] [[Privileged Access Log 1.1 — break-glass from another workstation]]
     - Why: the PN52 is gone. The Wi-Fi-off rule assumed two workstations (H4), and no break-glass workstation exists (H2).
     - Proposal: Wi-Fi may stay on for console-only sessions and stays off for Gi0/8. The PAW end of the cable is the single control.
@@ -67,6 +56,19 @@ kanban-plugin: board
 
 ## Ready
 
+- [ ] [[Phase 1 Document Corrections]]
+    - Why: the documents do not match the lab. Known: the port map labels the T470s as PAW-02. To verify: core01 is 48P, esxi01 has 8 NICs, the iLO name itc-uvy-ms-01, dc01 iDRAC placement.
+    - Done when: the Phase 1 design documents match the devices after validation.
+    - Verified 2026-12-03: core01 is WS-C3850-48P (show version). The port map still says 48T.
+    - Also (2026-12-23): validation plan 1.3, 6.9.2 says the PAW-01 VM is not built yet. It is built (PR #41).
+    - Also (2026-12-23, validation run): the itc-uvy-ms01 LOM1 cable to core01 Gi1/0/3 is confirmed by link state (register 6.9 says "per tag"). itc-uvy-ms01 has 220 GiB usable memory, not 256 GB. SC-01 worked once and can become an active standard change.
+    - Also (2026-12-23): validation plan 6.5 says the missing outside-to-inside policy protects the edge. That covers traffic through the router, not to its own address (V17). Asset register 6.11 still says the WAN cable is in the spare bags: it is on the bench, labelled "WAN".
+    - Also (2026-12-24): Finding 5 of the validation run 2026-12-23 is wrong. The comparison command adds the `length 0` line, not `terminal length 0`.
+    - Also (2026-12-24): validation plan 1.3, 6.8 still says the management posture is not validated. It now is.
+    - Stale facts known 2026-12-04, not to be trusted until fixed: Operational Change Procedure 6.7 names the PN52 as break-glass workstation. The Privileged Access Log baseline (2026-10-08) is out of date. Project instructions section 11 (esxi01 "ESXi 8.0", dc01 RAID1). Each is corrected against the asset register.
+    - Also (2026-12-24, PR #44): Operational Change Procedure 1.1, part 4 still names Documentation Standard "Approved 1.0". It is now 1.1.
+    - Also (2026-12-24, PR #44): Routing and ACL Design, 6.4 names the internet provider's address range. It is not the lab's own address, so Rule 7 allows it. Decide if the design needs it.
+    - Handover 2026-12-24: next card, and the last item before Phase 1 closes. Nothing started, no open branch. First step: list every known correction against its document.
 
 
 
@@ -79,17 +81,13 @@ kanban-plugin: board
 
 ## WIP
 
-- [ ] [[Sanitise certificate names in older files]]
-    - Why: the number in the self-signed certificate names holds part of a device's MAC address (Documentation Standard, Rule 7). 15 lines in 5 files: 2 in configs/network/, 3 in docs/runs/evidence/. The Git history is not rewritten (accepted 2026-12-24, PR #43).
-    - Done when: no file on main holds the number, and the sanitising rule names it.
-    - Handover 2026-12-24: next card. Nothing started, no open branch. The new evidence of CR-0006 is already clean.
-    - WIP 2026-12-24: desk session. Goal: the number removed from the 5 files, and the rule added.
 
 ## Review
 
 
 
 ## Done
+- [ ] [[Sanitise certificate names in older files]] — Done 2026-12-24: PR #44, squash commit 4c1d6d7. The number is removed from 5 files, 15 lines. Documentation Standard 1.1, Rule 7 lists every value to remove. The Git history is not rewritten (accepted risk, PR #43).
 - [ ] [[Apply Device Configuration 1.2 and re-run validation]] — Done 2026-12-24: configuration applied under CR-0004 (PR #39). All 30 active tests passed: Phase 1 Validation Run and Phase 1 Internet Tests Run, both 2026-12-23 (PR #42, PR #43, squash commit f2e0aa0).
 - [ ] [[Replacement VLAN 20 test host (blocks validation)]] — Done 2026-12-22: itc-uvy-ms01 chosen, live Linux from USB, nothing installed. 10.20.0.50 on core01 Gi1/0/3. Fallback: itc-uvy-esxi01 on Gi1/0/1.
 - [ ] [[README status page]] — Done 2026-12-18: PR #38, squash commit f2935b6. README is the status page; decisions R1–R8 in the PR.
