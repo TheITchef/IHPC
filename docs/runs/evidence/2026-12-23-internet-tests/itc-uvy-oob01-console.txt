@@ -1,0 +1,124 @@
+! itc-uvy-oob01 — console session for CR-0006, 2026-12-23 to 2026-12-24, 23:22 to 23:23 and about 00:35 to 00:38
+! Path: console, USB-to-RJ45 cable (cable 2), directly into the T470s, COM3 9600 8N1. Privileged Access Log entry 10.
+! Sanitised per Lab Asset Survey Run 2026-12-04, 6.2, and 2026-12-18, 6.2. Certificate bodies cut.
+! Empty lines and empty prompt lines cut. Times in the headings are Swedish time (UTC+1).
+! The device clock is not set. It counts from 1 March at start-up, which was at about 22:57.
+
+! ===== A7: before state (23:22) =====
+itc-uvy-oob01>en
+itc-uvy-oob01#show running-config | include length
+itc-uvy-oob01#show running-config interface Gi0/8
+Building configuration...
+Current configuration : 158 bytes
+!
+interface GigabitEthernet0/8
+ description RESERVED PAW-01 activate on break-glass connect
+ switchport access vlan 10
+ switchport mode access
+ shutdown
+end
+itc-uvy-oob01#show running-config interface Gi0/3
+Building configuration...
+Current configuration : 174 bytes
+!
+interface GigabitEthernet0/3
+ description RESERVED controllers iDRAC-iLO activate when servers introduced
+ switchport access vlan 10
+ switchport mode access
+ shutdown
+end
+
+! ===== A7: port opened (23:23) =====
+itc-uvy-oob01#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+itc-uvy-oob01(config)#interface GigabitEthernet0/8
+itc-uvy-oob01(config-if)# no shutdown
+itc-uvy-oob01(config-if)#end
+itc-uvy-oob01#show interfaces Gi0/8 status
+*Mar  1 00:25:39.351: %SYS-5-CONFIG_I: Configured from console by console
+Port      Name               Status       Vlan       Duplex  Speed Type
+Gi0/8     RESERVED PAW-01 ac notconnect   10           auto   auto 10/100/1000BaseTX
+*Mar  1 00:25:41.328: %LINK-3-UPDOWN: Interface GigabitEthernet0/8, changed state to down
+
+! ===== D7: port shut (about 00:36), checks 4 and 5, and log before power-off =====
+! The first commands were typed in user mode (">") and rejected.
+itc-uvy-oob01>configure terminal
+                 ^
+% Invalid input detected at '^' marker.
+itc-uvy-oob01>interface GigabitEthernet0/8
+              ^
+% Invalid input detected at '^' marker.
+itc-uvy-oob01> shutdown
+Translating "shutdown"...domain server (255.255.255.255)
+% Unknown command or computer name, or unable to find computer address
+itc-uvy-oob01>end
+itc-uvy-oob01>en
+itc-uvy-oob01#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+itc-uvy-oob01(config)#interface GigabitEthernet0/8
+itc-uvy-oob01(config-if)# shutdown
+itc-uvy-oob01(config-if)#end
+*Mar  1 01:38:42.142: %SYS-5-CONFIG_I: Configured from console by console
+*Mar  1 01:38:42.933: %LINK-5-CHANGED: Interface GigabitEthernet0/8, changed state to administratively down
+itc-uvy-oob01#show interfaces Gi0/8 status
+Port      Name               Status       Vlan       Duplex  Speed Type
+Gi0/8     RESERVED PAW-01 ac disabled     10           auto   auto 10/100/1000BaseTX
+itc-uvy-oob01#$ifferences nvram:startup-config system:running-config
+!
+!Contextual Config Diffs:
+crypto pki certificate chain TP-self-signed-<REMOVED>
+ +certificate self-signed 01
+  <CERTIFICATE BODY CUT: public certificate data, not a secret>
+itc-uvy-oob01#how running-config | include length
+               ^
+% Invalid input detected at '^' marker.
+itc-uvy-oob01#show running-config | include length
+itc-uvy-oob01#show logging
+Syslog logging: enabled (0 messages dropped, 0 messages rate-limited, 0 flushes, 0 overruns, xml disabled, filtering disabled)
+No Active Message Discriminator.
+No Inactive Message Discriminator.
+    Console logging: level debugging, 29 messages logged, xml disabled,
+                     filtering disabled
+    Monitor logging: level debugging, 0 messages logged, xml disabled,
+                     filtering disabled
+    Buffer logging:  level debugging, 29 messages logged, xml disabled,
+                     filtering disabled
+    Exception Logging: size (4096 bytes)
+    Count and timestamp logging messages: disabled
+    File logging: disabled
+    Persistent logging: disabled
+No active filter modules.
+    Trap logging: level informational, 31 message lines logged
+Log Buffer (4096 bytes):
+*Mar  1 00:00:13.904: Read env variable - LICENSE_BOOT_LEVEL =
+*Mar  1 00:00:15.728: %IOS_LICENSE_IMAGE_APPLICATION-6-LICENSE_LEVEL: Module name = c3560c Next reboot level = ipbase and License = ipbasehulc_pdpse_subsys_init: PD/PSE not supported
+*Mar  1 00:00:34.388: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan1, changed state to down
+*Mar  1 00:00:34.907: %SPANTREE-5-EXTENDED_SYSID: Extended SysId enabled for type vlan
+*Mar  1 00:00:38.592: %SYS-5-CONFIG_I: Configured from memory by console
+*Mar  1 00:00:39.096: %SYS-5-RESTART: System restarted --
+Cisco IOS Software, C3560C Software (C3560c405ex-UNIVERSALK9-M), Version 12.2(55)EX2, RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2011 by Cisco Systems, Inc.
+Compiled Wed 18-May-11 15:35 by prod_rel_team
+*Mar  1 00:00:39.117: %SSH-5-ENABLED: SSH 1.99 has been enabled
+*Mar  1 00:00:40.160: %LINK-5-CHANGED: Interface GigabitEthernet0/1, changed state to administratively down
+*Mar  1 00:00:40.212: %LINK-5-CHANGED: Interface GigabitEthernet0/2, changed state to administratively down
+*Mar  1 00:00:40.244: %LINK-5-CHANGED: Interface GigabitEthernet0/3, changed state to administratively down
+*Mar  1 00:00:40.265: %LINK-5-CHANGED: Interface GigabitEthernet0/4, changed state to administratively down
+*Mar  1 00:00:40.302: %LINK-5-CHANGED: Interface GigabitEthernet0/5, changed state to administratively down
+*Mar  1 00:00:40.317: %LINK-5-CHANGED: Interface GigabitEthernet0/6, changed state to administratively down
+*Mar  1 00:00:40.349: %LINK-5-CHANGED: Interface GigabitEthernet0/7, changed state to administratively down
+*Mar  1 00:00:40.385: %LINK-5-CHANGED: Interface GigabitEthernet0/8, changed state to administratively down
+*Mar  1 00:00:40.454: %LINK-5-CHANGED: Interface GigabitEthernet0/10, changed state to administratively down
+*Mar  1 00:00:40.485: %LINK-5-CHANGED: Interface Vlan1, changed state to administratively down
+*Mar  1 00:00:41.376: %USB_CONSOLE-6-MEDIA_RJ45: Console media-type is RJ45.
+*Mar  1 00:03:51.515: %LINK-3-UPDOWN: Interface GigabitEthernet0/9, changed state to up
+*Mar  1 00:03:52.516: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/9, changed state to up
+*Mar  1 00:25:39.351: %SYS-5-CONFIG_I: Configured from console by console
+*Mar  1 00:25:41.328: %LINK-3-UPDOWN: Interface GigabitEthernet0/8, changed state to down
+*Mar  1 01:02:09.480: %LINK-3-UPDOWN: Interface GigabitEthernet0/8, changed state to up
+*Mar  1 01:02:10.482: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/8, changed state to up
+*Mar  1 01:19:08.838: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/8, changed state to down
+*Mar  1 01:19:09.839: %LINK-3-UPDOWN: Interface GigabitEthernet0/8, changed state to down
+*Mar  1 01:38:42.142: %SYS-5-CONFIG_I: Configured from console by console
+*Mar  1 01:38:42.933: %LINK-5-CHANGED: Interface GigabitEthernet0/8, changed state to administratively down

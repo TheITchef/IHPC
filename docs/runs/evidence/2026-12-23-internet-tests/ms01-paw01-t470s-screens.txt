@@ -1,0 +1,112 @@
+itc-uvy-ms01, PAW-01, T470s and phones - screen output and owner statements, 2026-12-23 to 2026-12-24. Internet tests under CR-0006.
+Typed up from photos taken during the session, except where a line says "owner statement". The photos are not in the repository.
+Sanitised: MAC addresses and the public address removed.
+Times are Swedish time (UTC+1).
+
+==============================================================================
+1. itc-uvy-ms01: BIOS clock, steps A2 and A3 (owner statement, 23:02 to 23:06)
+==============================================================================
+
+Before: date 01/01/2001. The "default configured" message appeared.
+After:  date 23/12/2026. First reported time 23:05, then 22:09 at 23:06.
+
+==============================================================================
+2. itc-uvy-ms01: step A6 (23:16 and 23:19)
+==============================================================================
+
+Desktop clock: Dec 23 23:19 at 23:16. This is one hour fast (see 3).
+ubuntu@ubuntu:~$ sudo nmcli connection add type ethernet ifname eno1 con-name v20 ipv4.method manual ipv4.addresses 10.20.0.50/24 ipv4.gateway 10.20.0.1 ipv4.dns 8.8.8.8 ipv6.method disabled
+Connection 'v20' successfully added.
+ubuntu@ubuntu:~$ sudo nmcli connection up v20
+Connection successfully activated
+ubuntu@ubuntu:~$ ip -br addr
+lo      UNKNOWN  127.0.0.1/8 ::1/128
+eno1    UP       10.20.0.50/24
+eno2    DOWN
+eno3    DOWN
+eno4    DOWN
+ubuntu@ubuntu:~$ ping -c 4 10.20.0.1
+4 packets transmitted, 4 received, 0% packet loss, time 3005ms
+
+==============================================================================
+3. itc-uvy-ms01: test V16 (23:40 and 23:41)
+==============================================================================
+
+ubuntu@ubuntu:~$ ping -c 4 8.8.8.8
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=116 time=2.49 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=116 time=2.26 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=116 time=2.35 ms
+64 bytes from 8.8.8.8: icmp_seq=4 ttl=116 time=2.33 ms
+4 packets transmitted, 4 received, 0% packet loss, time 3004ms
+ubuntu@ubuntu:~$ timedatectl
+               Local time: Wed 2026-12-23 22:39:39 UTC
+           Universal time: Wed 2026-12-23 22:39:39 UTC
+                 RTC time: Wed 2026-12-23 22:39:39
+                Time zone: Etc/UTC (UTC, +0000)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+
+Firefox, 23:41: www.kernel.org, page "The Linux Kernel Archives" shown.
+
+==============================================================================
+4. Phones: steps P3, B2 and D1, and test V17 (owner statements)
+==============================================================================
+
+22:49  Poco X8s, mobile data, PortDroid: 1.1.1.1 ports 80 and 443 open.
+23:33  Xiaomi 11T Pro, home Wi-Fi: smhi.se opens with the WAN cable in.
+23:48  Poco X8s, Wi-Fi off, against the router's public address:
+       http and https: unreachable. Ports tested: closed.
+23:49  Confirmed: a normal website opened just before the test. Ports 1-2000, 2001-2003,
+       4001-4003 and 6001-6003 scanned, no open port. The address was checked digit by digit.
+00:15  Xiaomi 11T Pro, home Wi-Fi: aftonbladet.se opens with the WAN cable out.
+
+==============================================================================
+5. T470s: step C1 (23:58 and 23:59)
+==============================================================================
+
+PS> wsl --shutdown
+PS> Get-NetAdapter
+Name                          InterfaceDescription                    Status
+Wi-Fi                         Intel(R) Dual Band Wireless-AC 8260     Disconnected
+vEthernet (Default Switc...   Hyper-V Virtual Ethernet Adapter        Up
+vEthernet (WSL (Hyper-V ...   Hyper-V Virtual Ethernet Adapter #2     Up
+Ethernet                      Intel(R) Ethernet Connection I219-LM    Disconnected
+
+Quick settings panel, 23:59: Wi-Fi off, Bluetooth off.
+
+==============================================================================
+6. PAW-01: step C3 (00:04) and test V23 (stopped at about 00:09)
+==============================================================================
+
+labadmin@paw-01:~$ ip -br addr
+lo      UNKNOWN  127.0.0.1/8 ::1/128
+eth0    UP       10.10.0.10/24
+labadmin@paw-01:~$ ip route
+default via 10.10.0.1 dev eth0 proto static metric 20100
+10.10.0.0/24 dev eth0 proto kernel scope link src 10.10.0.10 metric 100
+labadmin@paw-01:~$ ping 8.8.8.8
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+^C
+210 packets transmitted, 0 received, 100% packet loss, time 214038ms
+
+==============================================================================
+7. itc-uvy-ms01: control ping for V22 and V23 (00:05 to about 00:09)
+==============================================================================
+
+ubuntu@ubuntu:~$ ping 8.8.8.8
+(replies 1 to 217 are outside the photo; 218 to 257 are shown, no gaps)
+64 bytes from 8.8.8.8: icmp_seq=257 ttl=116 time=2.34 ms
+^C
+257 packets transmitted, 257 received, 0% packet loss, time 256378ms
+
+==============================================================================
+8. Close (owner statements)
+==============================================================================
+
+00:16  Get-VM PAW-01: Off.
+00:17  itc-uvy-oob01 port 8 cable out of the T470s. Wi-Fi still off.
+00:19  itc-uvy-ms01 off, stick out.
+00:28  T470s on the phone hotspot.
+00:40  Console cable out at both ends. No lab cable reaches the T470s.
+00:44  PDU-01 off. T470s back on the home Wi-Fi.
