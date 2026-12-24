@@ -56,6 +56,13 @@ kanban-plugin: board
 
 ## Ready
 
+
+## Priority
+
+
+
+## WIP
+
 - [ ] [[Phase 1 Document Corrections]]
     - Why: the documents do not match the lab. Known: the port map labels the T470s as PAW-02. To verify: core01 is 48P, esxi01 has 8 NICs, the iLO name itc-uvy-ms-01, dc01 iDRAC placement.
     - Done when: the Phase 1 design documents match the devices after validation.
@@ -69,19 +76,6 @@ kanban-plugin: board
     - Also (2026-12-24, PR #44): Operational Change Procedure 1.1, part 4 still names Documentation Standard "Approved 1.0". It is now 1.1.
     - Also (2026-12-24, PR #44): Routing and ACL Design, 6.4 names the internet provider's address range. It is not the lab's own address, so Rule 7 allows it. Decide if the design needs it.
     - Handover 2026-12-24: next card, and the last item before Phase 1 closes. Nothing started, no open branch. First step: list every known correction against its document.
-
-
-
-
-
-
-## Priority
-
-
-
-## WIP
-
-
 ## Review
 
 
