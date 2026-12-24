@@ -1,12 +1,14 @@
 # VLAN and IP Address Plan — assigns a VLAN ID, subnet, and addressing rules to each segment.
 
-**Status:** Approved · **Version:** 1.0 · **Last updated:** 2026-08-06 · **Owner:** Ioannis Mintzivyris
+**Status:** Draft · **Version:** 1.1 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
 This document gives each network segment a number and a block of addresses. It assigns a VLAN ID (a label that separates traffic on shared switch hardware), a subnet (the range of addresses that segment uses), a gateway (the address hosts send traffic to when leaving the segment), and rules for which addresses are fixed by hand and which are handed out automatically.
 
 The segments themselves, and the reason each one exists, are defined in the Segmentation Design. This document does not repeat that reasoning — it puts numbers to it.
+
+**Version 1.1 adds the management address ranges (6.4),** moved here from Device Configuration and Bring-Up, and names PAW-01 correctly. No VLAN, subnet or gateway has changed.
 
 ## 3. Scope
 
@@ -18,8 +20,8 @@ Covers Phase 1 only. Segments deferred to later phases are given room in the num
 
 ## 4. Dependencies
 
-- Segmentation Design (Approved 1.0) — the three segments this document numbers.
-- Physical Port Map (Approved 1.2) — which device sits on which interface.
+- Segmentation Design (Approved 1.1) — the three segments this document numbers.
+- Physical Port Map (Approved 1.3) — which device sits on which interface.
 
 ## 5. Deliverables
 
@@ -45,7 +47,7 @@ VLAN 1 is never used. It is the switch default, where every port lands until tol
 
 | VLAN | Name | Purpose | Subnet | Gateway |
 |---|---|---|---|---|
-| 10 | mgmt | Management — device logins, hardware controllers, PAW-02 | 10.10.0.0/24 | 10.10.0.1 |
+| 10 | mgmt | Management — device logins, hardware controllers, PAW-01 | 10.10.0.0/24 | 10.10.0.1 |
 | 20 | srv | Servers — the machines running lab services | 10.20.0.0/24 | 10.20.0.1 |
 | 30 | transit | Point-to-point link, core01 ↔ rtr01 | 10.30.0.0/30 | 10.30.0.1 |
 
@@ -74,6 +76,16 @@ The same layout applies to every /24 host segment, so any address reads the same
 
 **Management (VLAN 10)** — all fixed, no automatic range. A hardware controller must answer at a known address when its server is down; a leased address that could change defeats the purpose. The segment keeps the same .1 / .2–.99 / .240+ shape for consistency, but no DHCP range is active on it.
 
+The fixed range is divided by type of device, so an address shows what it belongs to:
+
+| Range | Use |
+|---|---|
+| 10.10.0.10 – .19 | Admin workstations. PAW-01 is 10.10.0.10 |
+| 10.10.0.20 – .49 | Hardware controllers (iDRAC, iLO) |
+| 10.10.0.50 – .99 | Network devices, when they get management addresses (deferred) |
+
+Addresses .2 to .9 are not assigned to a use.
+
 **Transit (VLAN 30)** — two addresses, both fixed. No automatic addressing on a point-to-point link.
 
 ## 7. Acceptance criteria
@@ -82,12 +94,13 @@ The same layout applies to every /24 host segment, so any address reads the same
 - Every host segment has a gateway address.
 - The fixed, automatic, and reserved ranges are defined and do not overlap.
 - The Servers segment has a defined DHCP range.
+- The fixed range of the Management segment is divided by type of device.
 - No filtering rule or device command appears in this document.
 
 ## 8. References
 
 - Segmentation Design — the segments this document numbers
 - Physical Port Map — device-to-interface mapping
-- Routing and ACL Design — which segments may talk, and the filtering rules *(not yet written)*
-- Device Configuration and Bring-Up — the commands that apply these numbers *(not yet written)*
+- Routing and ACL Design — which segments may talk, and the filtering rules
+- Device Configuration and Bring-Up — the commands that apply these numbers
 - Master Document — where this document sits in the repository
