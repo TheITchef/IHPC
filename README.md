@@ -5,28 +5,30 @@
 ## Status
 
 **Now** (updated 2026-12-24)\
-Phase 1 · Validation passed: all 30 active tests · Next: correct the Phase 1 documents\
+Phase 1 closed: all 30 active tests passed, documents match the lab · Next: clean up the Backlog, then Phase 2\
 Open: itc-uvy-ms01 hardware health, no break-glass workstation
 
 | Phase | Progress | Status |
 |---|---|---|
 | 0 Governance | `████████ 100%` | Closed 2026-11-06 |
-| 1 Network | `██████░░  80%` | Active |
-| 2 Identity | `░░░░░░░░   0%` | Not started |
+| 1 Network | `████████ 100%` | Closed 2026-12-24 |
+| 2 Identity | `░░░░░░░░   0%` | Next |
 | 3 Compute | `░░░░░░░░   0%` | Not started |
 | 4 Security & Monitoring | `░░░░░░░░   0%` | Not started |
 | 5 Disaster Recovery | `░░░░░░░░   0%` | Not started |
 | 6 Automation | `░░░░░░░░   0%` | Not started |
 | 7 Containers | `░░░░░░░░   0%` | Not started |
 
-<details open>
-<summary><b>Phase 1 Network</b> — 4/5</summary>
+<details>
+<summary><b>Phase 1 Network</b> — closed, 5/5</summary>
+
+Delivered: a network where the right machines talk to each other and the wrong ones get ignored. (VLANs, routing, ACLs, firewall, validated with real traffic.)
 
 - ✅ [Fabric built and configured](docs/runs/2026-09-11-network-fabric-bringup.md)
 - ✅ [Assets and running configs in the repo](configs/network/)
 - ✅ [Device Configuration 1.2 applied](docs/changes/CR-0004-apply-device-configuration-1-2.md) (CR-0004, ACL fix)
 - ✅ [Validation passed](docs/runs/2026-12-23-phase1-validation-run.md) (30 of 30 active tests, with the [internet tests](docs/runs/2026-12-23-phase1-internet-tests-run.md))
-- ⬜ Phase 1 docs match reality
+- ✅ [Phase 1 docs match reality](docs/design/validation-and-handover.md) (PR #45, with the open items handed to Phase 2)
 
 </details>
 
@@ -38,8 +40,8 @@ Known drift: the Master Document. Fixed by the board card "Repo structure and na
 
 </details>
 
-<details>
-<summary><b>Phase 2 Identity</b></summary>
+<details open>
+<summary><b>Phase 2 Identity</b> — next</summary>
 
 Goal: dc01 is a working domain controller with DNS and DHCP, and hybrid identity syncs.
 

@@ -15,10 +15,17 @@ kanban-plugin: board
 - [ ] [[Privileged Access Log 1.1 — break-glass from another workstation]]
     - Why: the PN52 is gone. The Wi-Fi-off rule assumed two workstations (H4), and no break-glass workstation exists (H2).
     - Proposal: Wi-Fi may stay on for console-only sessions and stays off for Gi0/8. The PAW end of the cable is the single control.
+    - Also (2026-12-24): the baseline (2026-10-08) and the document versions in the log are out of date. Test the phone as a backup console: USB adapter, console cable, terminal app.
     - Done when: the log's rules work with one workstation, published as version 1.1.
 - [ ] [[Reset All Servers to Baseline (normal change)]]
     - Why: servers and BMCs start Phase 2 from a known baseline (agreed 2026-10-08). Network devices keep their Phase 1 config.
+    - First: "ms01 hardware health". Nothing is installed on ms01 before it is fixed.
+    - dc01: turn off the iDRAC network access before core01 Gi1/0/10 is opened (Segmentation Design, 6.3).
     - Done when: every server and BMC is at baseline, with a change record.
+- [ ] [[Correct itc-uvy-esxi02 cabling and remove the port 40 cable]]
+    - Why: esxi02 LOM1 is cabled to the management switch (oob01 Gi0/2), and the iDRAC has no cable. A loose cable is plugged into core01 Gi1/0/40.
+    - Plan: LOM1 keeps patch panel port 14, its front cord moves to a core01 port. The iDRAC gets its own cable, through a free panel port, to oob01 Gi0/2. The port 40 cable is removed. Needs a change record.
+    - Done when: the cables match the design, and the register and port map are updated. Before oob01 Gi0/2 is ever opened.
 - [ ] [[dc01 disk redundancy]]
     - Why: dc01 becomes the domain controller in Phase 2 and has no disk redundancy yet. Plan: 2x 300 GB SAS once a second 3.5" to 2.5" adapter is available.
     - Done when: dc01 runs on mirrored disks (RAID1) before AD is installed.
@@ -47,6 +54,7 @@ kanban-plugin: board
 - [ ] [[ms01 hardware health]]
     - Why: 2026-12-23, itc-uvy-ms01 reset its BIOS settings to defaults at power-on and its clock went back to 2001. The wrong clock stopped Ubuntu from starting. Processor 1, DIMM 12 has failed. The Windows partition on its disk was not shut down cleanly. Source: Phase 1 Validation Run 2026-12-23, Findings 1 to 4.
     - Also (2026-12-24): the clock was lost again after about 1.5 hours without power. Until this is fixed, set it before every start of Ubuntu. Ubuntu also ran one hour fast, cause unknown.
+    - Also (2026-12-24): read the iLO name and put it in the register. An old card called it itc-uvy-ms-01.
     - Done when: the cause of the reset is known (battery checked), the settings survive a power-off, the failed module is removed or replaced, and the register is updated. Before itc-uvy-ms01 hosts anything.
 - [ ] [[T470s baseline hardening]]
     - Why: Finding 19 (2026-12-18). Daily account is a local administrator. Computer name not to the itc-uvy- pattern. BitLocker stays with its own card (D8).
@@ -56,6 +64,13 @@ kanban-plugin: board
 
 ## Ready
 
+- [ ] [[Backlog cleanup]]
+    - Why: too many cards, some left from earlier iterations. First job after Phase 1, before any Phase 2 work.
+    - Test per card: does Phase 2 fail or become unsafe without it? Yes: keep, in priority order. No: merge or delete.
+    - Also: CR-0003 still says "Not verified" for its cable checks. The survey of 2026-12-11 answers most of them. Project instructions, sections 11 and 12, are out of date.
+    - Done when: every card left is needed and has a priority, and the open-items list in Validation and Handover, 6.8, uses the same card names.
+    - Handover 2026-12-24: Phase 1 is closed. Nothing started, no open branch. Planning thread, desk only. First step: go through the Backlog card by card.
+
 
 ## Priority
 
@@ -63,24 +78,13 @@ kanban-plugin: board
 
 ## WIP
 
-- [ ] [[Phase 1 Document Corrections]]
-    - Why: the documents do not match the lab. Known: the port map labels the T470s as PAW-02. To verify: core01 is 48P, esxi01 has 8 NICs, the iLO name itc-uvy-ms-01, dc01 iDRAC placement.
-    - Done when: the Phase 1 design documents match the devices after validation.
-    - Verified 2026-12-03: core01 is WS-C3850-48P (show version). The port map still says 48T.
-    - Also (2026-12-23): validation plan 1.3, 6.9.2 says the PAW-01 VM is not built yet. It is built (PR #41).
-    - Also (2026-12-23, validation run): the itc-uvy-ms01 LOM1 cable to core01 Gi1/0/3 is confirmed by link state (register 6.9 says "per tag"). itc-uvy-ms01 has 220 GiB usable memory, not 256 GB. SC-01 worked once and can become an active standard change.
-    - Also (2026-12-23): validation plan 6.5 says the missing outside-to-inside policy protects the edge. That covers traffic through the router, not to its own address (V17). Asset register 6.11 still says the WAN cable is in the spare bags: it is on the bench, labelled "WAN".
-    - Also (2026-12-24): Finding 5 of the validation run 2026-12-23 is wrong. The comparison command adds the `length 0` line, not `terminal length 0`.
-    - Also (2026-12-24): validation plan 1.3, 6.8 still says the management posture is not validated. It now is.
-    - Stale facts known 2026-12-04, not to be trusted until fixed: Operational Change Procedure 6.7 names the PN52 as break-glass workstation. The Privileged Access Log baseline (2026-10-08) is out of date. Project instructions section 11 (esxi01 "ESXi 8.0", dc01 RAID1). Each is corrected against the asset register.
-    - Also (2026-12-24, PR #44): Operational Change Procedure 1.1, part 4 still names Documentation Standard "Approved 1.0". It is now 1.1.
-    - Also (2026-12-24, PR #44): Routing and ACL Design, 6.4 names the internet provider's address range. It is not the lab's own address, so Rule 7 allows it. Decide if the design needs it.
-    - Handover 2026-12-24: next card, and the last item before Phase 1 closes. Nothing started, no open branch. First step: list every known correction against its document.
+
 ## Review
 
 
 
 ## Done
+- [ ] [[Phase 1 Document Corrections]] — Done 2026-12-24: PR #45, squash commit 9d03d40. Eight documents corrected and approved, Asset Register 1.0, dated notes in two records. Last item of Phase 1.
 - [ ] [[Sanitise certificate names in older files]] — Done 2026-12-24: PR #44, squash commit 4c1d6d7. The number is removed from 5 files, 15 lines. Documentation Standard 1.1, Rule 7 lists every value to remove. The Git history is not rewritten (accepted risk, PR #43).
 - [ ] [[Apply Device Configuration 1.2 and re-run validation]] — Done 2026-12-24: configuration applied under CR-0004 (PR #39). All 30 active tests passed: Phase 1 Validation Run and Phase 1 Internet Tests Run, both 2026-12-23 (PR #42, PR #43, squash commit f2e0aa0).
 - [ ] [[Replacement VLAN 20 test host (blocks validation)]] — Done 2026-12-22: itc-uvy-ms01 chosen, live Linux from USB, nothing installed. 10.20.0.50 on core01 Gi1/0/3. Fallback: itc-uvy-esxi01 on Gi1/0/1.
