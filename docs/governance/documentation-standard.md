@@ -1,6 +1,6 @@
 # Documentation Standard — defines how every document in this project is written.
 
-**Status:** Approved · **Version:** 1.0 · **Last updated:** 2026-10-12 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.1 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -66,8 +66,15 @@ These rules apply to every document of every type.
 **Rule 6 — Name where every required record is kept.** A rule that requires something to be recorded names the document that holds the record.
 *Example: "Every privileged session is recorded in the Privileged Access Log" — not "access is logged."*
 
-**Rule 7 — Public by default.** The repository is public. No document contains a password, key, full serial number, MAC address (the fixed hardware address of a network port) or public IP address (an address reachable from the internet). Where an identifier is needed, only its last four characters are shown.
-*Example: "Service tag ending MYQ2" — not the full tag.*
+**Rule 7 — Public by default.** The repository is public. These values never appear in any file, including configs and console output:
+
+- Passwords, password hashes, keys and SNMP communities (shared passwords used by monitoring tools).
+- The lab's own public IP addresses (addresses reachable from the internet), IPv4 and IPv6. Addresses of outside services, such as a public DNS server, may be shown.
+- MAC addresses (the fixed hardware address of a network port).
+- Any value built from one of these, such as the number in a self-signed certificate name, the certificate body, or an IPv6 address that contains a MAC address.
+
+Each is replaced with `<REMOVED>`, and the rest of the line stays. Serial numbers and service tags show their last four characters only. Private IP addresses (such as 10.x) may be shown, because the design needs them and they cannot be reached from the internet.
+*Example: "Service tag ending MYQ2", not the full tag.*
 
 ### 6.3 The metadata block
 
