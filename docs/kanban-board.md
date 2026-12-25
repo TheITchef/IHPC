@@ -8,7 +8,8 @@ kanban-plugin: board
 
 - [ ] [[ms01 hardware health]]
     - Why: ms01 loses its BIOS settings and clock without power, and Processor 1, DIMM 12 has failed. Source: Phase 1 Validation Run 2026-12-23, Findings 1 to 4.
-    - Plan: first repair session after the dc01 reset (CR-0007). Read the clock and memory layout (CR-0007, Part C). Wrong date again: straight to the repair, no more tests. Remove the failed module. Change record: CR-0008.
+    - Plan: new battery, remove the failed module. Change record: CR-0008.
+    - Read 2026-12-25 (CR-0007, Part C): wrong date again, and error 266 (stored settings corrupt). Slots 10 and 11 of Processor 1 are empty, so no other module moves. 224 GB is left.
     - Also: itc-uvy-esxi01 showed a low battery warning on its front panel, night of 2026-12-24 (owner statement). Replace it in the same session.
     - Until fixed: set the ms01 clock before every start of Ubuntu.
     - Done when: ms01 keeps its clock and settings after a power-off, no memory error at start, no battery warning on esxi01, register updated. Before anything is installed on ms01.
@@ -74,8 +75,9 @@ kanban-plugin: board
 
 - [ ] [[Reset All Servers to Baseline (normal change)]]
     - Why: servers and BMCs start from a known baseline (agreed 2026-10-08). Network devices keep their Phase 1 config.
-    - Order: dc01 first, it blocks Phase 2 (CR-0007). Then esxi02 and esxi01 (CR-0010) and ms01 (CR-0011). esxi01 and ms01 only after their repair (CR-0008).
-    - dc01: reset BIOS and iDRAC, set a new iDRAC password, then turn iDRAC network access off. Before core01 Gi1/0/10 is opened (Segmentation Design, 6.3).
+    - Left: esxi02 and esxi01 (CR-0010) and ms01 (CR-0011). esxi01 and ms01 only after their repair (CR-0008).
+    - dc01: done 2026-12-25, CR-0007 (PR #46, squash commit d1634c0). Read Enable NIC once more before core01 Gi1/0/10 is opened.
+    - For the Phase 2 build of dc01: Boot Mode to UEFI before Windows is installed. Decide on Secure Boot and the TPM.
     - esxi01, esxi02 and ms01: no factory reset of the iDRAC or iLO, it can delete the licence. Password and network are set by hand.
     - Also: read the ms01 iLO name and put it in the register. An old card called it itc-uvy-ms-01.
     - Done when: every server and BMC is at baseline, with its result in a change record.
