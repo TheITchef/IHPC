@@ -6,6 +6,16 @@ kanban-plugin: board
 
 ## Backlog
 
+- [ ] [[ms01 hardware health]]
+    - Why: ms01 loses its BIOS settings and clock without power, and Processor 1, DIMM 12 has failed. Source: Phase 1 Validation Run 2026-12-23, Findings 1 to 4.
+    - Plan: first repair session after the dc01 reset (CR-0007). Read the clock and memory layout (CR-0007, Part C). Wrong date again: straight to the repair, no more tests. Remove the failed module. Change record: CR-0008.
+    - Also: itc-uvy-esxi01 showed a low battery warning on its front panel, night of 2026-12-24 (owner statement). Replace it in the same session.
+    - Until fixed: set the ms01 clock before every start of Ubuntu.
+    - Done when: ms01 keeps its clock and settings after a power-off, no memory error at start, no battery warning on esxi01, register updated. Before anything is installed on ms01.
+- [ ] [[AD redundancy - DC02 and backup, no RAID1]]
+    - Why: dc01 has one 600 GB disk, and there is no adapter for a second. Decision 2026-12-03, confirmed 2026-12-25: no RAID1, risk accepted. A second domain controller runs as a VM on ms01.
+    - Condition: until DC02 runs, dc01 is backed up to the ST750 (encrypted), and one restore is tested.
+    - Done when: DC02 replicates with dc01, and the restore test has a run record.
 - [ ] [[Network device hardening - console auth, exec-timeout, PoE, Null0]]
     - Why: 2026-11-26, oob01 has no console login and no enable password. The design defers users (device-configuration.md line 80). Also: PoE off on unused ports, Null0 for unused 10.x on core01.
     - Done when: every network device asks for a login on the console, logs out idle sessions, and the design says so.
@@ -17,18 +27,6 @@ kanban-plugin: board
     - Proposal: Wi-Fi may stay on for console-only sessions and stays off for Gi0/8. The PAW end of the cable is the single control.
     - Also (2026-12-24): the baseline (2026-10-08) and the document versions in the log are out of date. Test the phone as a backup console: USB adapter, console cable, terminal app.
     - Done when: the log's rules work with one workstation, published as version 1.1.
-- [ ] [[Reset All Servers to Baseline (normal change)]]
-    - Why: servers and BMCs start Phase 2 from a known baseline (agreed 2026-10-08). Network devices keep their Phase 1 config.
-    - First: "ms01 hardware health". Nothing is installed on ms01 before it is fixed.
-    - dc01: turn off the iDRAC network access before core01 Gi1/0/10 is opened (Segmentation Design, 6.3).
-    - Done when: every server and BMC is at baseline, with a change record.
-- [ ] [[Correct itc-uvy-esxi02 cabling and remove the port 40 cable]]
-    - Why: esxi02 LOM1 is cabled to the management switch (oob01 Gi0/2), and the iDRAC has no cable. A loose cable is plugged into core01 Gi1/0/40.
-    - Plan: LOM1 keeps patch panel port 14, its front cord moves to a core01 port. The iDRAC gets its own cable, through a free panel port, to oob01 Gi0/2. The port 40 cable is removed. Needs a change record.
-    - Done when: the cables match the design, and the register and port map are updated. Before oob01 Gi0/2 is ever opened.
-- [ ] [[dc01 disk redundancy]]
-    - Why: dc01 becomes the domain controller in Phase 2 and has no disk redundancy yet. Plan: 2x 300 GB SAS once a second 3.5" to 2.5" adapter is available.
-    - Done when: dc01 runs on mirrored disks (RAID1) before AD is installed.
 - [ ] [[Repo structure and navigation]]
     - Why: the Master Document has drifts D1-D12 (2026-11-26). Also covers README/CHANGELOG, Charter folders, an ADR home, and removing the Obsidian/ folder.
     - Done when: the Master Document matches git ls-files, and Obsidian/ is gone from the repo.
@@ -51,11 +49,6 @@ kanban-plugin: board
     - Also (2026-12-24): the core01 list MGMT-IN counts each ping twice. Cause unknown, the block is not affected.
     - Done when: every finding is on a card or closed with a reason.
     - Also (2026-12-18, PR #38 R7): build the findings register docs/findings.md, IDs FND-nnn. Then add "Open findings: N" to the README Now block.
-- [ ] [[ms01 hardware health]]
-    - Why: 2026-12-23, itc-uvy-ms01 reset its BIOS settings to defaults at power-on and its clock went back to 2001. The wrong clock stopped Ubuntu from starting. Processor 1, DIMM 12 has failed. The Windows partition on its disk was not shut down cleanly. Source: Phase 1 Validation Run 2026-12-23, Findings 1 to 4.
-    - Also (2026-12-24): the clock was lost again after about 1.5 hours without power. Until this is fixed, set it before every start of Ubuntu. Ubuntu also ran one hour fast, cause unknown.
-    - Also (2026-12-24): read the iLO name and put it in the register. An old card called it itc-uvy-ms-01.
-    - Done when: the cause of the reset is known (battery checked), the settings survive a power-off, the failed module is removed or replaced, and the register is updated. Before itc-uvy-ms01 hosts anything.
 - [ ] [[T470s baseline hardening]]
     - Why: Finding 19 (2026-12-18). Daily account is a local administrator. Computer name not to the itc-uvy- pattern. BitLocker stays with its own card (D8).
     - Hyper-V enabled 2026-12-22.
@@ -63,6 +56,13 @@ kanban-plugin: board
 
 
 ## Ready
+
+- [ ] [[Backlog cleanup]]
+    - Why: too many cards, some left from earlier iterations. First job after Phase 1, before any Phase 2 work.
+    - Test per card: does Phase 2 fail or become unsafe without it? Yes: keep, in priority order. No: merge or delete.
+    - Also: CR-0003 still says "Not verified" for its cable checks. The survey of 2026-12-11 answers most of them. Project instructions, sections 11 and 12, are out of date.
+    - Done when: every card left is needed and has a priority, and the open-items list in Validation and Handover, 6.8, uses the same card names.
+    - Handover 2026-12-25: paused for the rack day. Decided: baseline, esxi02 cabling, ms01 repair, AD redundancy. The other 8 Backlog cards are undecided. Still open: CR-0003 checks, project instructions 8, 11 and 12, the learning note, Validation 6.8.
 
 
 
@@ -72,12 +72,17 @@ kanban-plugin: board
 
 ## WIP
 
-- [ ] [[Backlog cleanup]]
-    - Why: too many cards, some left from earlier iterations. First job after Phase 1, before any Phase 2 work.
-    - Test per card: does Phase 2 fail or become unsafe without it? Yes: keep, in priority order. No: merge or delete.
-    - Also: CR-0003 still says "Not verified" for its cable checks. The survey of 2026-12-11 answers most of them. Project instructions, sections 11 and 12, are out of date.
-    - Done when: every card left is needed and has a priority, and the open-items list in Validation and Handover, 6.8, uses the same card names.
-    - Handover 2026-12-24: Phase 1 is closed. Nothing started, no open branch. Planning thread, desk only. First step: go through the Backlog card by card.
+- [ ] [[Reset All Servers to Baseline (normal change)]]
+    - Why: servers and BMCs start from a known baseline (agreed 2026-10-08). Network devices keep their Phase 1 config.
+    - Order: dc01 first, it blocks Phase 2 (CR-0007). Then esxi02 and esxi01 (CR-0010) and ms01 (CR-0011). esxi01 and ms01 only after their repair (CR-0008).
+    - dc01: reset BIOS and iDRAC, set a new iDRAC password, then turn iDRAC network access off. Before core01 Gi1/0/10 is opened (Segmentation Design, 6.3).
+    - esxi01, esxi02 and ms01: no factory reset of the iDRAC or iLO, it can delete the licence. Password and network are set by hand.
+    - Also: read the ms01 iLO name and put it in the register. An old card called it itc-uvy-ms-01.
+    - Done when: every server and BMC is at baseline, with its result in a change record.
+- [ ] [[Correct itc-uvy-esxi02 cabling and remove the port 40 cable]]
+    - Why: esxi02 LOM1 is cabled to the management switch (oob01 Gi0/2), and the iDRAC has no cable. A loose cable is plugged into core01 Gi1/0/40.
+    - Plan: LOM1 keeps patch panel port 14, its front cord moves to core01 Gi1/0/33. The iDRAC gets its own cable, through panel port 16, to oob01 Gi0/2. The port 40 cable is removed. Change record: CR-0009.
+    - Done when: the cables match the design, and the register and port map are updated. Before oob01 Gi0/2 is ever opened.
 
 
 ## Review
