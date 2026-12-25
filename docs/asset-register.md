@@ -1,12 +1,12 @@
 # Lab Asset Register — lists every item in the lab, where it is, how it is connected, and the evidence for each fact.
 
-**Status:** Approved · **Version:** 1.0 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.1 · **Last updated:** 2026-12-25 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
 This register is the single list of what the lab holds. Each row is one item or one connection. Each fact carries an evidence code and the date it was verified, or says "unknown".
 
-Version 0.1 covered the power distribution, read on 2026-12-04. Version 0.2 added the rack, the rack elevation, the wall sockets, the lower PDU's bars, the peripherals, the KVM switch, the patch panel and the data cables that pass through it, read on 2026-12-11. Version 0.3 adds the U30 shelf contents, the spare disks, the WAN switch and the backup disk (owner answers and label photos, 2026-12-11 evening). It also adds the server network ports, the cables outside the patch panel, the console equipment and the lower PDU's outputs, read on 2026-12-18. Version 0.4 adds the three network devices, read by console later the same day (6.15). Version 0.5 adds the servers, read by screen and KVM that evening (6.16). Version 0.6 adds the T470s (6.12) and the spare cable bags (6.14). The items left as unknown, by owner decision, are listed in 6.17. Version 0.7 adds the PAW-01 virtual machine and the Ubuntu USB stick, updates the T470s, and stops tracking the rack's position in the room (6.2), and corrects the console cable colours (6.13). Version 0.8 adds what the Phase 1 tests of 2026-12-23 showed: the itc-uvy-ms01 LOM1 path (6.9, 6.10), the rtr01 WAN cable (6.11), the PAW-01 virtual machine and the WAN switch (6.12), and the itc-uvy-ms01 hardware (6.16). Version 1.0 is the first approved version.
+Version 0.1 covered the power distribution, read on 2026-12-04. Version 0.2 added the rack, the rack elevation, the wall sockets, the lower PDU's bars, the peripherals, the KVM switch, the patch panel and the data cables that pass through it, read on 2026-12-11. Version 0.3 adds the U30 shelf contents, the spare disks, the WAN switch and the backup disk (owner answers and label photos, 2026-12-11 evening). It also adds the server network ports, the cables outside the patch panel, the console equipment and the lower PDU's outputs, read on 2026-12-18. Version 0.4 adds the three network devices, read by console later the same day (6.15). Version 0.5 adds the servers, read by screen and KVM that evening (6.16). Version 0.6 adds the T470s (6.12) and the spare cable bags (6.14). The items left as unknown, by owner decision, are listed in 6.17. Version 0.7 adds the PAW-01 virtual machine and the Ubuntu USB stick, updates the T470s, and stops tracking the rack's position in the room (6.2), and corrects the console cable colours (6.13). Version 0.8 adds what the Phase 1 tests of 2026-12-23 showed: the itc-uvy-ms01 LOM1 path (6.9, 6.10), the rtr01 WAN cable (6.11), the PAW-01 virtual machine and the WAN switch (6.12), and the itc-uvy-ms01 hardware (6.16). Version 1.0 is the first approved version. Version 1.1 records the reset of itc-uvy-dc01 and the memory layout of itc-uvy-ms01 (6.16).
 
 ## 3. Scope
 
@@ -291,17 +291,19 @@ All other switch ports are shut down by configuration.
 
 Hardware (CPU, memory, disk controllers, disks, BIOS and BMC firmware, operating system) is in the Rack Inventory Verification Run, 6.2, read on 2026-10-02. The owner states it is unchanged (S, 2026-12-11), except itc-uvy-ms01, see the note below the table. Network ports: 6.10. Power cords: 6.5.
 
-Read on 2026-12-18 by screen and KVM, look only. Nothing was saved. Lab Asset Survey Run 2026-12-18, Session 2.
+Read on 2026-12-18 by screen and KVM, look only. Nothing was saved. Lab Asset Survey Run 2026-12-18, Session 2. The itc-uvy-dc01 row was read again on 2026-12-25, after its reset (CR-0007).
 
 | Server | Power-recovery setting | Power supplies | BMC network | Evidence | Verified |
 |---|---|---|---|---|---|
-| itc-uvy-dc01 | Last (AC Power Recovery) | One supply, slot 2 empty (2026-10-02) | iDRAC8 Express, shares LOM1. NIC enabled. IPv4 static 10.10.99.2/24, gateway 10.10.99.1, DHCP off. Name `idrac-dc01`. DNS registration off. Leftover from before IHPC | R | 2026-12-18 |
+| itc-uvy-dc01 | Last (AC Power Recovery), read before the BIOS reset of 2026-12-25 and not read again | One supply, slot 2 empty (2026-10-02) | iDRAC8 Express, shares LOM1. **NIC disabled.** Factory defaults since 2026-12-25 (CR-0007): IPv4 static 192.168.0.120/24, gateway 192.168.0.1, DHCP off, no VLAN. Name `idrac-` and the service tag, ending MYQ2. DNS registration off. New password for `root` | R | 2026-12-25 |
 | itc-uvy-esxi01 | Last (AC Power Recovery) | Two. Both lights green with PDU-01 on | Not read. 2026-10-02: no address, default name | R | 2026-12-18 |
 | itc-uvy-esxi02 | Last (AC Power Recovery) | Two. Both lights green with PDU-01 on | iDRAC7, dedicated port, no cable (6.10). NIC enabled. DHCP on. Unused static fields hold 10.0.10.4/24, gateway 10.0.10.1. Name `itc-uvy-idrac-prx-01`. Auto config domain name on. DNS registration off. Leftover from before IHPC | R | 2026-12-18 |
 | itc-uvy-ms01 | Restore Last Power State (Automatic Power-On) | Two. Both lights green with PDU-01 on | Not read. 2026-10-02: dedicated port, no IPv4 address | R | 2026-12-18 |
 
 - **Last** means the server returns to the state it was in when power was cut: on if it was running, off if it was off.
 - **itc-uvy-ms01 has hardware faults. To be checked and fixed before anything is installed on this server** (board card "ms01 hardware health"). Processor 1, DIMM 12 has failed: Ubuntu sees 220 GiB of memory, not the 256 GB read on 2026-10-02. The BIOS settings and the clock are lost when the power is off. Sources: Phase 1 Validation Run 2026-12-23, Findings 1 and 3, and Phase 1 Internet Tests Run 2026-12-23, Finding 1.
+- itc-uvy-dc01 BIOS: factory defaults since 2026-12-25 (CR-0007). Boot Mode is BIOS. The clock is set to Swedish time.
+- itc-uvy-ms01 memory: eight 32 GB modules, HP 752372-081, LRDIMM, 2133 MHz. Slots 1, 4, 9 and 12 of both processors are filled, all others are empty. The module in Processor 1, slot 12 has failed. Start-up errors 207, 295 and 266 (R, 2026-12-25).
 - itc-uvy-ms01 disk, read in Smart Storage Administrator: model string "ATA Samsung SSD 870", 1 TB SATA SSD, Port 1I : Box 1 : Bay 2. Status OK. Firmware SVT03B6Q. Serial ending 014K. The screen does not say EVO or QVO; the firmware prefix SVT points to the 870 EVO (R, 2026-12-18).
 - When PDU-01 was switched on at 18:43 on 2026-12-18, most servers started by themselves. Which ones: not noted (S, uncertain). They had been switched off with a long press before PDU-01 was last switched off (17:42 and 17:44).
 
@@ -333,4 +335,5 @@ These were not surveyed, by owner decision on 2026-12-18: low value, and no effe
 - **Privileged Access Log** (`docs/runs/privileged-access-log.md`) — console cable names, 6.13.
 - **Rack Inventory Verification Run** — the server survey of 2026-10-02.
 - **CR-0002 Rack power cabling** — the power rework of 2026-10-06/07.
+- **CR-0007 dc01 baseline** (`docs/changes/CR-0007-dc01-baseline.md`) — the reset of itc-uvy-dc01, and the memory layout and error codes of itc-uvy-ms01.
 - **Documentation Standard** — type Register.

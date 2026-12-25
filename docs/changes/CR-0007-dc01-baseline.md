@@ -1,6 +1,6 @@
 # CR-0007 dc01 baseline — plans and records the reset of itc-uvy-dc01 to a known, clean state before Phase 2.
 
-**Status:** Approved · **Version:** 1.0 · **Last updated:** 2026-12-25 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.1 · **Last updated:** 2026-12-25 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -161,11 +161,70 @@ Before itc-uvy-core01 Gi1/0/10 is opened, Enable NIC is read once more. That che
 
 ### 6.8 Outcome
 
-*Added after the work.*
+Added 2026-12-25.
+
+**Result: completed.** The BIOS and the iDRAC of itc-uvy-dc01 were reset, the iDRAC has a new password, and its network access is off. No network port was opened and no cable was moved. itc-uvy-ms01 was only read.
+
+| Item | Time |
+|---|---|
+| Plan approved (PR #46) | Before 15:28 |
+| Rack last without power | From the end of the last session, about 00:44 on 2026-12-24 (owner statement and Privileged Access Log entry 10). About 39 hours |
+| PDU-01 on | 15:45 |
+| BIOS defaults saved | 16:15 |
+| iDRAC reset started (point of no return) | 16:18 |
+| iDRAC reset reported complete | By 16:25 |
+| New password and network setting saved | 16:35 |
+| itc-uvy-dc01 off | 16:43 |
+| itc-uvy-ms01 off | 17:01 |
+| PDU-01 off | 17:02 |
+
+**Verification results**, read after a restart
+
+| # | Result |
+|---|---|
+| 1 | PASS. 192.168.0.120, the factory default. |
+| 2 | PASS. The factory default name: `idrac-` and the service tag, ending MYQ2. |
+| 3 | PASS. Disabled. |
+| 4 | PASS. The server showed 16:43:49 when the real time was 16:42:30. It is 1 minute 19 seconds fast. |
+
+**What was read on itc-uvy-dc01**
+
+- A4: the date was right and the clock was 8 hours behind (07:57 against 15:58). The minutes matched, so the battery kept the clock for about 39 hours. The clock was most likely set for another time zone.
+- A5: the iDRAC was also set to VLAN 99, which the register did not show. After the reset, VLAN tagging is off.
+- A6: no link light on LAN port 1.
+- B6: Boot Mode is **BIOS**. Before the reset it was UEFI.
+- Before the reset, Secure Boot (only signed software may start the server) was disabled, and the TPM (a security chip) was version 1.2 and off. Neither was read again after the reset.
+
+**For the Phase 2 build:** set Boot Mode to UEFI before Windows is installed. Decide on Secure Boot and the TPM at the same time.
+
+**What was read on itc-uvy-ms01 (Part C, for CR-0008)**
+
+- C2: the clock showed 2001-01-01 01:03 at 16:50, about 65 minutes after PDU-01 was switched on. It started from zero. The "default configured" message appeared again.
+- The start-up screen showed three errors: 207 and 295 for Processor 1, DIMM 12, and 266 (stored settings corrupt, defaults loaded). Code 266 was not recorded before.
+- C3: eight identical 32 GB modules, HP part number 752372-081. Both processors have slots 1, 4, 9 and 12 filled. All other slots are empty.
+- For CR-0008, step C5: slots 10 and 11 of Processor 1 are empty, so no other module moves. The memory should then be 224 GB.
+
+**Departures from the steps**
+
+1. A1: PDU-01 was switched on before the KVM switch was set to PC1. The KVM switch has no power of its own. It is fed over USB from the servers (Lab Asset Register, 6.6). No effect.
+2. A5: the photos were also sent to the project chat. They show the full service tag and the iDRAC MAC address. Neither is in the repository.
+
+**Evidence:** photos of the screens, held outside the repository. These have no photo and are owner statements: P1 to P3, A1 to A3, A6, B3, B5, B6, C1 and C4, and the messages that the settings were saved.
 
 ### 6.9 Post-implementation review
 
-*Added after the work.*
+Added 2026-12-25.
+
+- **Did it achieve its reason?** Yes. itc-uvy-dc01 starts from a known state, and its iDRAC network access is off. The board card stays open for the other three servers.
+- **What went well:**
+  - One action per message, with a check after each.
+  - The restart was confirmed before the point of no return.
+  - Part C answered the open question in CR-0008 before the server is opened.
+- **What changes next time:**
+  - Power first, then the KVM switch. CR-0011, step 1, has the same wrong order and is corrected before its approval.
+  - The plan lists every BIOS page and sub-page to photograph. Four were missed at first.
+  - The plan says what to answer when a menu asks to save changes.
+- **Still open:** the new password is not tested. See 6.7.
 
 ## 7. Acceptance criteria
 
