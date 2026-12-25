@@ -4,8 +4,8 @@
 
 ## Status
 
-**Now** (updated 2026-12-24)\
-Phase 1 closed: all 30 active tests passed, documents match the lab · Next: clean up the Backlog, then Phase 2\
+**Now** (updated 2026-12-25)\
+Preparing Phase 2: servers reset to a known baseline, 1 of 4 done (dc01), esxi02 cabling corrected · Next: repair itc-uvy-ms01, reset the other three, clean up the Backlog\
 Open: itc-uvy-ms01 hardware health, no break-glass workstation
 
 | Phase | Progress | Status |

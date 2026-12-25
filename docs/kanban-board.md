@@ -22,6 +22,7 @@ kanban-plugin: board
     - Done when: every network device asks for a login on the console, logs out idle sessions, and the design says so.
     - Also (2026-12-23): device clocks are not synchronised. core01 is about 20 minutes fast, oob01 has no set time.
     - Also (2026-12-23): itc-uvy-rtr01 has no firewall policy for traffic to the router itself (the self zone). It is protected only because no service listens. Decide on an outside-to-self policy.
+    - Also (2026-12-25, CR-0009): core01 Gi1/0/34 now holds itc-uvy-esxi02 LOM1, but is still labelled UNUSED and has no VLAN.
     - Also (2026-12-03): core01 call-home active, stray switchport mode access on Gi1/0/40, leftover PnP files in flash. oob01 leftover dhcp-snoop file. rtr01 runs a 2015 IOS image.
 - [ ] [[Privileged Access Log 1.1 — break-glass from another workstation]]
     - Why: the PN52 is gone. The Wi-Fi-off rule assumed two workstations (H4), and no break-glass workstation exists (H2).
@@ -81,10 +82,6 @@ kanban-plugin: board
     - esxi01, esxi02 and ms01: no factory reset of the iDRAC or iLO, it can delete the licence. Password and network are set by hand.
     - Also: read the ms01 iLO name and put it in the register. An old card called it itc-uvy-ms-01.
     - Done when: every server and BMC is at baseline, with its result in a change record.
-- [ ] [[Correct itc-uvy-esxi02 cabling and remove the port 40 cable]]
-    - Why: esxi02 LOM1 is cabled to the management switch (oob01 Gi0/2), and the iDRAC has no cable. A loose cable is plugged into core01 Gi1/0/40.
-    - Plan: LOM1 keeps patch panel port 14, its front cord moves to core01 Gi1/0/33. The iDRAC gets its own cable, through panel port 16, to oob01 Gi0/2. The port 40 cable is removed. Change record: CR-0009.
-    - Done when: the cables match the design, and the register and port map are updated. Before oob01 Gi0/2 is ever opened.
 
 
 ## Review
@@ -92,6 +89,7 @@ kanban-plugin: board
 
 
 ## Done
+- [ ] [[Correct itc-uvy-esxi02 cabling and remove the port 40 cable]] — Done 2026-12-25: CR-0009 (PR #47, squash commit 83e48a3). LOM1 on core01 Gi1/0/34, iDRAC through panel port 16 on oob01 Gi0/2, port 40 cable removed. Links not tested, both ports stay shut.
 - [ ] [[Phase 1 Document Corrections]] — Done 2026-12-24: PR #45, squash commit 9d03d40. Eight documents corrected and approved, Asset Register 1.0, dated notes in two records. Last item of Phase 1.
 - [ ] [[Sanitise certificate names in older files]] — Done 2026-12-24: PR #44, squash commit 4c1d6d7. The number is removed from 5 files, 15 lines. Documentation Standard 1.1, Rule 7 lists every value to remove. The Git history is not rewritten (accepted risk, PR #43).
 - [ ] [[Apply Device Configuration 1.2 and re-run validation]] — Done 2026-12-24: configuration applied under CR-0004 (PR #39). All 30 active tests passed: Phase 1 Validation Run and Phase 1 Internet Tests Run, both 2026-12-23 (PR #42, PR #43, squash commit f2e0aa0).
