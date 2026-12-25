@@ -1,12 +1,12 @@
 # Lab Asset Register — lists every item in the lab, where it is, how it is connected, and the evidence for each fact.
 
-**Status:** Approved · **Version:** 1.1 · **Last updated:** 2026-12-25 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.2 · **Last updated:** 2026-12-25 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
 This register is the single list of what the lab holds. Each row is one item or one connection. Each fact carries an evidence code and the date it was verified, or says "unknown".
 
-Version 0.1 covered the power distribution, read on 2026-12-04. Version 0.2 added the rack, the rack elevation, the wall sockets, the lower PDU's bars, the peripherals, the KVM switch, the patch panel and the data cables that pass through it, read on 2026-12-11. Version 0.3 adds the U30 shelf contents, the spare disks, the WAN switch and the backup disk (owner answers and label photos, 2026-12-11 evening). It also adds the server network ports, the cables outside the patch panel, the console equipment and the lower PDU's outputs, read on 2026-12-18. Version 0.4 adds the three network devices, read by console later the same day (6.15). Version 0.5 adds the servers, read by screen and KVM that evening (6.16). Version 0.6 adds the T470s (6.12) and the spare cable bags (6.14). The items left as unknown, by owner decision, are listed in 6.17. Version 0.7 adds the PAW-01 virtual machine and the Ubuntu USB stick, updates the T470s, and stops tracking the rack's position in the room (6.2), and corrects the console cable colours (6.13). Version 0.8 adds what the Phase 1 tests of 2026-12-23 showed: the itc-uvy-ms01 LOM1 path (6.9, 6.10), the rtr01 WAN cable (6.11), the PAW-01 virtual machine and the WAN switch (6.12), and the itc-uvy-ms01 hardware (6.16). Version 1.0 is the first approved version. Version 1.1 records the reset of itc-uvy-dc01 and the memory layout of itc-uvy-ms01 (6.16).
+Version 0.1 covered the power distribution, read on 2026-12-04. Version 0.2 added the rack, the rack elevation, the wall sockets, the lower PDU's bars, the peripherals, the KVM switch, the patch panel and the data cables that pass through it, read on 2026-12-11. Version 0.3 adds the U30 shelf contents, the spare disks, the WAN switch and the backup disk (owner answers and label photos, 2026-12-11 evening). It also adds the server network ports, the cables outside the patch panel, the console equipment and the lower PDU's outputs, read on 2026-12-18. Version 0.4 adds the three network devices, read by console later the same day (6.15). Version 0.5 adds the servers, read by screen and KVM that evening (6.16). Version 0.6 adds the T470s (6.12) and the spare cable bags (6.14). The items left as unknown, by owner decision, are listed in 6.17. Version 0.7 adds the PAW-01 virtual machine and the Ubuntu USB stick, updates the T470s, and stops tracking the rack's position in the room (6.2), and corrects the console cable colours (6.13). Version 0.8 adds what the Phase 1 tests of 2026-12-23 showed: the itc-uvy-ms01 LOM1 path (6.9, 6.10), the rtr01 WAN cable (6.11), the PAW-01 virtual machine and the WAN switch (6.12), and the itc-uvy-ms01 hardware (6.16). Version 1.0 is the first approved version. Version 1.1 records the reset of itc-uvy-dc01 and the memory layout of itc-uvy-ms01 (6.16). Version 1.2 records the corrected cabling of itc-uvy-esxi02 (CR-0009): 6.9, 6.10, 6.11, 6.14 and 6.16.
 
 ## 3. Scope
 
@@ -178,13 +178,14 @@ Read each row as one path: the rear cable, the patch panel port, then the front 
 | 5 | ESXI02-LOM2 | itc-uvy-esxi02 LOM2 (traced) | Nothing | N, R | 2026-12-11 |
 | 10 | DC-01 LOM1 | itc-uvy-dc01 LOM1 (per tag) | itc-uvy-core01 port 10 | N | 2026-12-11 |
 | 13 | ESXI01-IDRAC | itc-uvy-esxi01 iDRAC (per tag) | itc-uvy-oob01 port 1 | N | 2026-12-11 |
-| 14 | ESXI02-LOM1 | itc-uvy-esxi02 LOM1 (traced) | itc-uvy-oob01 port 2 | N, R | 2026-12-11 |
+| 14 | ESXI02-LOM1 | itc-uvy-esxi02 LOM1 (traced 2026-12-11) | itc-uvy-core01 port 34 (traced) | N, R | 2026-12-25 |
 | 15 | MS-01-iLO | itc-uvy-ms01 iLO (per tag) | itc-uvy-oob01 port 3 | N | 2026-12-11 |
+| 16 | ESXI02-IDRAC | itc-uvy-esxi02 iDRAC (traced) | itc-uvy-oob01 port 2 (traced) | R | 2026-12-25 |
 | 17 | 3560 PORT 9 | itc-uvy-oob01 Gi0/9 (confirmed by CDP, 6.15) | itc-uvy-core01 Gi1/0/48 (confirmed by CDP) | N, C | 2026-12-18 |
 | 21 | 3850 PORT 46 | itc-uvy-rtr01 port 7, green cable (traced) | itc-uvy-core01 port 46 | N, R | 2026-12-11 |
 | 23 | Nothing | Nothing | itc-uvy-core01 port 23 | N, R | 2026-12-11 |
 | 24 | Nothing | Nothing | itc-uvy-core01 port 24 | N, R | 2026-12-11 |
-| 6–9, 11, 12, 16, 18–20, 22 | Nothing | Nothing | Nothing | N | 2026-12-11 |
+| 6–9, 11, 12, 18–20, 22 | Nothing | Nothing | Nothing | N | 2026-12-11 |
 
 ### 6.10 Server network ports
 
@@ -200,7 +201,7 @@ Read at the back of each server, look only. The far end is the patch panel port 
 | itc-uvy-esxi02 | LOM1 | Yes | PP14 (traced) | R | 2026-12-18 |
 | itc-uvy-esxi02 | LOM2 | Yes | PP05 (traced) | R | 2026-12-18 |
 | itc-uvy-esxi02 | LOM3, LOM4 | No | — | R | 2026-12-18 |
-| itc-uvy-esxi02 | iDRAC | No | — | R | 2026-12-18 |
+| itc-uvy-esxi02 | iDRAC | Yes, 2 m | PP16 (traced) | R, S | 2026-12-25 |
 | itc-uvy-ms01 | LOM1 | Yes | PP03 (confirmed by link state) | R, C | 2026-12-23 |
 | itc-uvy-ms01 | LOM2 | Yes | PP04 (per tag) | R | 2026-12-18 |
 | itc-uvy-ms01 | LOM3, LOM4 | No | — | R | 2026-12-18 |
@@ -210,8 +211,8 @@ Read at the back of each server, look only. The far end is the patch panel port 
 
 - itc-uvy-ms01 has no add-in network card; embedded ports only (R, 2026-12-18).
 - itc-uvy-dc01: iDRAC Express. No dedicated iDRAC port and no remote console (S, 2026-12-11).
-- Count check: the servers hold 9 network cables, and the patch panel rear holds 9 server tags. No server cable bypasses the patch panel, by count (R, 2026-12-18).
-- No server cable carries a tag at the server end (R, 2026-12-18). The "per tag" ends were not traced by hand (hooks and velcro), and the switch ports facing the servers are shut down by configuration (6.15). itc-uvy-ms01 LOM1 was confirmed on 2026-12-23, when its switch port was opened (Phase 1 Validation Run 2026-12-23, 6.4). Each of the others is confirmed when its switch port is first opened.
+- Count check: the servers hold 10 network cables, and the patch panel rear holds 10 server tags. No server cable bypasses the patch panel, by count (R, 2026-12-18, plus the cable added on 2026-12-25).
+- No server cable carries a tag at the server end (R, 2026-12-18), except the itc-uvy-esxi02 iDRAC cable, tagged at both ends (S, 2026-12-25). The "per tag" ends were not traced by hand (hooks and velcro), and the switch ports facing the servers are shut down by configuration (6.15). itc-uvy-ms01 LOM1 was confirmed on 2026-12-23, when its switch port was opened (Phase 1 Validation Run 2026-12-23, 6.4). Each of the others is confirmed when its switch port is first opened.
 - Power-on behaviour: see 6.16.
 
 ### 6.11 Data cables outside the patch panel
@@ -219,7 +220,6 @@ Read at the back of each server, look only. The far end is the patch panel port 
 | Cable | End A | End B | Tag | Evidence | Verified |
 |---|---|---|---|---|---|
 | oob01 port 8 cable | itc-uvy-oob01 port 8, plugged in | Loose in the rack. The PAW-01 connection point | Not read | R | 2026-12-18 |
-| core01 port 40 cable | itc-uvy-core01 port 40, plugged in | Loose. A Lenovo RJ45-to-USB-C network adapter is attached. Probably a test cable from earlier lab iterations (S) | None | R, S | 2026-12-18 |
 | rtr01 WAN cable (white, Cat6) | Not connected. itc-uvy-rtr01 port 8 has no cable | Not connected | "WAN" | S | 2026-12-24 |
 
 The rtr01 WAN cable lies on the owner's bench (S, 2026-12-24). It is connected only when a task needs it. It was last connected on 2026-12-23 from 23:33 to 00:15, for the internet tests (CR-0006).
@@ -265,6 +265,7 @@ The build of PAW-01 is in `docs/runs/evidence/2026-12-22/t470s-paw-01-build.txt`
 | VGA cable | One spare VGA cable | — | — | U30 shelf | S | 2026-12-11 |
 | RACK STUDS box | "RACK STUDS Series II DUO" box | — | — | U30 shelf | L, S | 2026-12-11 |
 | Power cable | Schuko cord taken out of the screen on 2026-12-18 (Lab Asset Survey Run 2026-12-18, Planned change 1). Probably the test cable that powered the screen until about 20:45 on 2026-12-04 | — | — | In a spare cable bag | R, S | 2026-12-18 |
+| Network adapter | Lenovo RJ45-to-USB-C. It was on the loose end of the cable in itc-uvy-core01 port 40, removed on 2026-12-25 (CR-0009) | Not read | Not read | In a spare cable bag, with that cable | S | 2026-12-25 |
 | Spare cable bags | Bags of spare network cables, power cables and similar. Consumables: contents are not itemised (owner decision, 2026-12-18). Hold the Schuko cord (Power cable row) | — | — | A closet in the owner's home, outside the lab | S | 2026-12-18 |
 
 ### 6.15 Network devices
@@ -297,11 +298,12 @@ Read on 2026-12-18 by screen and KVM, look only. Nothing was saved. Lab Asset Su
 |---|---|---|---|---|---|
 | itc-uvy-dc01 | Last (AC Power Recovery), read before the BIOS reset of 2026-12-25 and not read again | One supply, slot 2 empty (2026-10-02) | iDRAC8 Express, shares LOM1. **NIC disabled.** Factory defaults since 2026-12-25 (CR-0007): IPv4 static 192.168.0.120/24, gateway 192.168.0.1, DHCP off, no VLAN. Name `idrac-` and the service tag, ending MYQ2. DNS registration off. New password for `root` | R | 2026-12-25 |
 | itc-uvy-esxi01 | Last (AC Power Recovery) | Two. Both lights green with PDU-01 on | Not read. 2026-10-02: no address, default name | R | 2026-12-18 |
-| itc-uvy-esxi02 | Last (AC Power Recovery) | Two. Both lights green with PDU-01 on | iDRAC7, dedicated port, no cable (6.10). NIC enabled. DHCP on. Unused static fields hold 10.0.10.4/24, gateway 10.0.10.1. Name `itc-uvy-idrac-prx-01`. Auto config domain name on. DNS registration off. Leftover from before IHPC | R | 2026-12-18 |
+| itc-uvy-esxi02 | Last (AC Power Recovery) | Two. Both lights green with PDU-01 on | iDRAC7, dedicated port, cabled since 2026-12-25 (6.10). Settings as read on 2026-12-18: NIC enabled. DHCP on. Unused static fields hold 10.0.10.4/24, gateway 10.0.10.1. Name `itc-uvy-idrac-prx-01`. Auto config domain name on. DNS registration off. Leftover from before IHPC | R | 2026-12-18 |
 | itc-uvy-ms01 | Restore Last Power State (Automatic Power-On) | Two. Both lights green with PDU-01 on | Not read. 2026-10-02: dedicated port, no IPv4 address | R | 2026-12-18 |
 
 - **Last** means the server returns to the state it was in when power was cut: on if it was running, off if it was off.
 - **itc-uvy-ms01 has hardware faults. To be checked and fixed before anything is installed on this server** (board card "ms01 hardware health"). Processor 1, DIMM 12 has failed: Ubuntu sees 220 GiB of memory, not the 256 GB read on 2026-10-02. The BIOS settings and the clock are lost when the power is off. Sources: Phase 1 Validation Run 2026-12-23, Findings 1 and 3, and Phase 1 Internet Tests Run 2026-12-23, Finding 1.
+- itc-uvy-esxi02 has an old label "PI-ESXI-50" on its back. It is not the name of this server (R, 2026-12-25).
 - itc-uvy-dc01 BIOS: factory defaults since 2026-12-25 (CR-0007). Boot Mode is BIOS. The clock is set to Swedish time.
 - itc-uvy-ms01 memory: eight 32 GB modules, HP 752372-081, LRDIMM, 2133 MHz. Slots 1, 4, 9 and 12 of both processors are filled, all others are empty. The module in Processor 1, slot 12 has failed. Start-up errors 207, 295 and 266 (R, 2026-12-25).
 - itc-uvy-ms01 disk, read in Smart Storage Administrator: model string "ATA Samsung SSD 870", 1 TB SATA SSD, Port 1I : Box 1 : Bay 2. Status OK. Firmware SVT03B6Q. Serial ending 014K. The screen does not say EVO or QVO; the firmware prefix SVT points to the 870 EVO (R, 2026-12-18).
@@ -336,4 +338,5 @@ These were not surveyed, by owner decision on 2026-12-18: low value, and no effe
 - **Rack Inventory Verification Run** — the server survey of 2026-10-02.
 - **CR-0002 Rack power cabling** — the power rework of 2026-10-06/07.
 - **CR-0007 dc01 baseline** (`docs/changes/CR-0007-dc01-baseline.md`) — the reset of itc-uvy-dc01, and the memory layout and error codes of itc-uvy-ms01.
+- **CR-0009 esxi02 cabling** (`docs/changes/CR-0009-esxi02-cabling.md`) — the two corrected data paths and the removed cable.
 - **Documentation Standard** — type Register.

@@ -1,6 +1,6 @@
 # Device Configuration and Bring-Up — turns the Phase 1 designs into the actual commands that configure each device.
 
-**Status:** Approved · **Version:** 1.3 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.4 · **Last updated:** 2026-12-25 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -24,6 +24,8 @@ The document covers Phase 1 only. All network devices are administered by serial
 
 **Version 1.3 records what is on the devices and changes nothing on them.** Version 1.2 was applied on 2026-12-22 (CR-0004). A comparison with the running configurations found one line on the edge router that this document did not mention: CDP is turned off (6.2). The management address ranges move to the VLAN and IP Address Plan.
 
+**Version 1.4 follows the corrected cabling of itc-uvy-esxi02** (CR-0009, 2026-12-25) and changes nothing on the devices. It affects one port on the core switch (6.1) and one on the management switch (6.3).
+
 ## 3. Scope
 
 Covers the Phase 1 configuration of the three network devices — itc-uvy-core01, itc-uvy-rtr01, and itc-uvy-oob01 — as annotated command excerpts, plus the bring-up order and rollback that span them.
@@ -42,7 +44,7 @@ Covers Phase 1 only.
 
 Every design this card implements comes from an approved Phase 1 document. Card 5 adds no new design decisions — it applies the ones already settled.
 
-- **Physical Port Map** (Approved 1.3) — which device interface lands on which port. Governs every access-port, trunk, and uplink assignment in the device sections.
+- **Physical Port Map** (Approved 1.4) — which device interface lands on which port. Governs every access-port, trunk, and uplink assignment in the device sections.
 - **Segmentation Design** (Approved 1.1) — the three segments and the trust boundaries between them. The reason the config separates traffic the way it does.
 - **VLAN and IP Address Plan** (Approved 1.1) — the VLAN IDs, subnets, and gateway addresses the config applies. The SVIs, the transit addressing, and the DHCP range all come from here.
 - **Routing and ACL Design** (Approved 1.2) — where routing lives, the transit link, the static return routes, and the management flow matrix. The core's inter-VLAN routing, the edge's NAT and firewall posture, and the management ACLs all implement this document.
@@ -189,6 +191,8 @@ interface GigabitEthernet1/0/10
 ```
 
 dc01 sits on the Servers segment, so when it is introduced its port joins VLAN 20. The esxi01 and ms01 ports (Gi1/0/1–4) follow the same pattern and are held shut the same way, awaiting their devices. Which NIC on each server takes which role — and whether the two are teamed — is a host-design decision deferred to when that server is introduced; the Physical Port Map records only that both are cabled. The prepared drops (Gi1/0/23–24) likewise stay shut with no VLAN assigned until their purpose is decided. The port-to-device mapping is the Physical Port Map's; this section only records when each port goes live.
+
+itc-uvy-esxi02 LOM1 is cabled to Gi1/0/34. On the switch, that port is still shut, labelled as unused and in no assigned VLAN. It gets its description and VLAN when the server has a role.
 
 Every remaining port on the switch — those with no reserved purpose at all — is also held shut and labelled, so that no port on the device is live without a documented reason:
 
@@ -467,7 +471,7 @@ interface GigabitEthernet0/8
  shutdown
 ```
 
-The controller ports (Gi0/1–3, the iDRAC and iLO interfaces) follow the same pattern — access mode, VLAN 10 — and are held shut until their servers are introduced. Gi0/2 is meant for the itc-uvy-esxi02 iDRAC, but today a normal server port is cabled to it (see Physical Port Map, 6.4). It stays shut until that cable is corrected. PAW-01's port is shown as the template; it too stays shut until PAW-01 is connected under break-glass. No port is brought up while its device is off. The remaining access ports and the unused second uplink are shut and labelled as unused.
+The controller ports (Gi0/1–3, the iDRAC and iLO interfaces) follow the same pattern — access mode, VLAN 10 — and are held shut until their servers are introduced. Gi0/2 is cabled to the itc-uvy-esxi02 iDRAC since 2026-12-25 (CR-0009). PAW-01's port is shown as the template; it too stays shut until PAW-01 is connected under break-glass. No port is brought up while its device is off. The remaining access ports and the unused second uplink are shut and labelled as unused.
 
 **Trunk uplink to the core switch**
 
