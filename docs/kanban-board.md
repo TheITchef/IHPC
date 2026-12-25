@@ -6,13 +6,6 @@ kanban-plugin: board
 
 ## Backlog
 
-- [ ] [[ms01 hardware health]]
-    - Why: ms01 loses its BIOS settings and clock without power, and Processor 1, DIMM 12 has failed. Source: Phase 1 Validation Run 2026-12-23, Findings 1 to 4.
-    - Plan: new battery, remove the failed module. Change record: CR-0008.
-    - Read 2026-12-25 (CR-0007, Part C): wrong date again, and error 266 (stored settings corrupt). Slots 10 and 11 of Processor 1 are empty, so no other module moves. 224 GB is left.
-    - Also: itc-uvy-esxi01 showed a low battery warning on its front panel, night of 2026-12-24 (owner statement). Replace it in the same session.
-    - Until fixed: set the ms01 clock before every start of Ubuntu.
-    - Done when: ms01 keeps its clock and settings after a power-off, no memory error at start, no battery warning on esxi01, register updated. Before anything is installed on ms01.
 - [ ] [[AD redundancy - DC02 and backup, no RAID1]]
     - Why: dc01 has one 600 GB disk, and there is no adapter for a second. Decision 2026-12-03, confirmed 2026-12-25: no RAID1, risk accepted. A second domain controller runs as a VM on ms01.
     - Condition: until DC02 runs, dc01 is backed up to the ST750 (encrypted), and one restore is tested.
@@ -74,6 +67,13 @@ kanban-plugin: board
 
 ## WIP
 
+- [ ] [[ms01 hardware health]]
+    - Why: ms01 loses its BIOS settings and clock without power, and Processor 1, DIMM 12 has failed. Source: Phase 1 Validation Run 2026-12-23, Findings 1 to 4.
+    - Plan: new battery, remove the failed module. Change record: CR-0008.
+    - Read 2026-12-25 (CR-0007, Part C): wrong date again, and error 266 (stored settings corrupt). Slots 10 and 11 of Processor 1 are empty, so no other module moves. 224 GB is left.
+    - Also: itc-uvy-esxi01 showed a low battery warning on its front panel, night of 2026-12-24 (owner statement). Replace it in the same session.
+    - Until fixed: set the ms01 clock before every start of Ubuntu.
+    - Done when: ms01 keeps its clock and settings after a power-off, no memory error at start, no battery warning on esxi01, register updated. Before anything is installed on ms01.
 - [ ] [[Reset All Servers to Baseline (normal change)]]
     - Why: servers and BMCs start from a known baseline (agreed 2026-10-08). Network devices keep their Phase 1 config.
     - Left: esxi02 and esxi01 (CR-0010) and ms01 (CR-0011). esxi01 and ms01 only after their repair (CR-0008).
