@@ -48,6 +48,10 @@ kanban-plugin: board
     - Why: Finding 19 (2026-12-18). Daily account is a local administrator. Computer name not to the itc-uvy- pattern. BitLocker stays with its own card (D8).
     - Hyper-V enabled 2026-12-22.
     - Done when: separate admin account, daily account standard user, name set, recorded in the register.
+- [ ] [[Cable tags - easier to read]]
+    - Why: 2026-12-25 (CR-0008), the tags were hard to read, and two were first put on the cables of the wrong server.
+    - Idea: one colour of tape per server, short text on both sides, 5 cm from the plug.
+    - Done when: one way is chosen, and all server cables have it.
 
 
 ## Ready
@@ -67,16 +71,11 @@ kanban-plugin: board
 
 ## WIP
 
-- [ ] [[ms01 hardware health]]
-    - Why: ms01 loses its BIOS settings and clock without power, and Processor 1, DIMM 12 has failed. Source: Phase 1 Validation Run 2026-12-23, Findings 1 to 4.
-    - Plan: new battery, remove the failed module. Change record: CR-0008.
-    - Read 2026-12-25 (CR-0007, Part C): wrong date again, and error 266 (stored settings corrupt). Slots 10 and 11 of Processor 1 are empty, so no other module moves. 224 GB is left.
-    - Also: itc-uvy-esxi01 showed a low battery warning on its front panel, night of 2026-12-24 (owner statement). Replace it in the same session.
-    - Until fixed: set the ms01 clock before every start of Ubuntu.
-    - Done when: ms01 keeps its clock and settings after a power-off, no memory error at start, no battery warning on esxi01, register updated. Before anything is installed on ms01.
 - [ ] [[Reset All Servers to Baseline (normal change)]]
     - Why: servers and BMCs start from a known baseline (agreed 2026-10-08). Network devices keep their Phase 1 config.
-    - Left: esxi02 and esxi01 (CR-0010) and ms01 (CR-0011). esxi01 and ms01 only after their repair (CR-0008).
+    - Left: esxi02 and esxi01 (CR-0010) and ms01 (CR-0011). The repair of esxi01 and ms01 is done (CR-0008).
+    - Handover 2026-12-25: next is CR-0010. Both texts are reviewed but not on GitHub: they are only in the zip IHPC-CR-0008-0010-0011-reviewed on the T470s. Before approval: CR-0010, confirm the iDRAC name (proposal: itc-uvy-esxi02-idrac). CR-0011, step 1: ms01 no longer starts by itself. New passwords are chosen and stored first.
+    - Look for error 312 (Smart Storage Battery) at the next start of ms01. Seen once on 2026-12-25.
     - dc01: done 2026-12-25, CR-0007 (PR #46, squash commit d1634c0). Read Enable NIC once more before core01 Gi1/0/10 is opened.
     - For the Phase 2 build of dc01: Boot Mode to UEFI before Windows is installed. Decide on Secure Boot and the TPM.
     - esxi01, esxi02 and ms01: no factory reset of the iDRAC or iLO, it can delete the licence. Password and network are set by hand.
@@ -89,6 +88,7 @@ kanban-plugin: board
 
 
 ## Done
+- [ ] [[ms01 hardware health]] — Done 2026-12-25: CR-0008 (PR #48, squash commit dc1251e). New system batteries in ms01 and esxi01, failed memory module removed, ms01 has 224 GB. Both keep their clock without power. Module and old batteries still to be recycled.
 - [ ] [[Correct itc-uvy-esxi02 cabling and remove the port 40 cable]] — Done 2026-12-25: CR-0009 (PR #47, squash commit 83e48a3). LOM1 on core01 Gi1/0/34, iDRAC through panel port 16 on oob01 Gi0/2, port 40 cable removed. Links not tested, both ports stay shut.
 - [ ] [[Phase 1 Document Corrections]] — Done 2026-12-24: PR #45, squash commit 9d03d40. Eight documents corrected and approved, Asset Register 1.0, dated notes in two records. Last item of Phase 1.
 - [ ] [[Sanitise certificate names in older files]] — Done 2026-12-24: PR #44, squash commit 4c1d6d7. The number is removed from 5 files, 15 lines. Documentation Standard 1.1, Rule 7 lists every value to remove. The Git history is not rewritten (accepted risk, PR #43).

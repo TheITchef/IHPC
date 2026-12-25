@@ -5,8 +5,8 @@
 ## Status
 
 **Now** (updated 2026-12-25)\
-Preparing Phase 2: servers reset to a known baseline, 1 of 4 done (dc01), esxi02 cabling corrected · Next: repair itc-uvy-ms01, reset the other three, clean up the Backlog\
-Open: itc-uvy-ms01 hardware health, no break-glass workstation
+Preparing Phase 2: servers reset to a known baseline, 1 of 4 done (dc01), esxi02 cabling corrected, ms01 and esxi01 repaired · Next: reset the other three, clean up the Backlog\
+Open: no break-glass workstation
 
 | Phase | Progress | Status |
 |---|---|---|
