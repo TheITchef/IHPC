@@ -1,6 +1,6 @@
 # CR-0008 ms01 and esxi01 repair — plans and records two new system batteries and the removal of a failed memory module.
 
-**Status:** Approved · **Version:** 1.0 · **Last updated:** 2026-12-25 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.1 · **Last updated:** 2026-12-25 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -142,11 +142,85 @@ A short power-off does not prove that the battery is good for days. The first no
 
 ### 6.8 Outcome
 
-*Added after the work.*
+Added 2026-12-25.
+
+**Result: completed.** Both servers have a new system battery and keep their clock without power. The failed memory module is out of itc-uvy-ms01, and its memory errors are gone. All six checks passed.
+
+| Item | Time |
+|---|---|
+| Plan approved (comment on PR #48, commit fc8fb46) | 19:18 |
+| Batteries checked (A1) | 19:29 |
+| Rack checked as off (A2) | 19:32 |
+| itc-uvy-esxi01: cables unplugged, server out | 19:53, 19:56 |
+| itc-uvy-esxi01: new battery in | 20:01 |
+| itc-uvy-esxi01: server in, cables back | 20:09, 20:14 |
+| itc-uvy-ms01: cables unplugged, server out | 20:36, 20:38 |
+| itc-uvy-ms01: new battery in | 20:41 |
+| itc-uvy-ms01: failed module out | 20:45 |
+| itc-uvy-ms01: server in, after a second look inside | 20:54 |
+| itc-uvy-ms01: cables back | 20:58 |
+| PDU-01 on, first start | 21:27 |
+| itc-uvy-ms01 clock set, memory read | 21:36, 21:40 |
+| itc-uvy-esxi01 clock set | 21:45 |
+| PDU-01 off, then on again | 21:49, 21:55 |
+| Clocks read: itc-uvy-ms01, itc-uvy-esxi01 | 22:00, 22:03 |
+| PDU-01 off | 22:04 |
+
+**Verification results**, after about 6 minutes without power
+
+| # | Result |
+|---|---|
+| 1 | PASS. 23 seconds behind. It was 24 seconds behind when it was set. |
+| 2 | PASS. Not shown, and no error 266. |
+| 3 | PASS. 16 seconds behind. |
+| 4 | PASS. No battery warning. |
+| 5 | PASS. No error 207 or 295. The memory size is 224 GB. |
+| 6 | PASS. Compared with the first photos. The screen and USB plugs of itc-uvy-ms01 are not in the last photos. Both worked at the start. |
+
+**What was seen on itc-uvy-ms01**
+
+- First start (21:27): the clock had started from zero (01/01/2001), and error 266 appeared. Both are normal after a battery change.
+- **Error 312** appeared at the same start: no contact with the Smart Storage Battery, the battery pack of the disk controller. It did not appear at the two starts after that. It is not in any earlier record. The cause is not known. Look for it at the next start (CR-0011).
+- After the second power-on the server stayed off until its power button was pressed. This fits its setting (Restore Last Power State). Before the repair it started by itself, on 2026-12-22, 2026-12-23 and 2026-12-25.
+
+**What was seen on itc-uvy-esxi01**
+
+- The old date was in 2019. The time was not noted.
+- It started by itself at the second power-on. The reason is not known.
+- The label on its front says `itc-uvy-esxi-01`. The name of the server is itc-uvy-esxi01. The label was not changed.
+
+**Departures from the steps**
+
+1. B1, C1: the tags carry the name of the server and stay on the cables. All 14 cables of the two servers are now tagged at the server end.
+2. C1: the VGA and USB tags for itc-uvy-ms01 were first put on two cables of itc-uvy-esxi02. This was seen in the photos and corrected before anything was unplugged.
+3. B3: there was no cover over the battery of itc-uvy-esxi01.
+4. B5: the rails of itc-uvy-esxi01 (Dell) lock when the server is out. Both side releases must be held to slide it back. The plan did not say so. The rails of itc-uvy-ms01 (HP) have no such lock (owner statement).
+5. C6: itc-uvy-ms01 was opened a second time, on the owner's decision. Two photos showed a small loose object on the main board, and it was not found at first. It was something like a breadcrumb (owner statement). The place was clean in the last photo.
+6. Part D: itc-uvy-ms01 was done before itc-uvy-esxi01.
+7. D2: the clock was first set to UTC. It was corrected to Swedish time before the restart.
+8. D4: the power was off for about 6 minutes, not one. itc-uvy-esxi01 started by itself and itc-uvy-ms01 did not. The plan expected the opposite.
+9. Photos were also sent to the project chat. Some show a full service tag, serial numbers and the iLO's IPv6 address. None is in the repository.
+
+**Still to do:** the two old batteries and the failed module are set aside for recycling. They are not recycled yet.
+
+**Evidence:** photos, held outside the repository. The phone's file names are one hour behind the times in this record. These are owner statements: A1, A2, the check of the three network tags on itc-uvy-ms01, the old date of itc-uvy-esxi01, how the servers started, and that error 312 did not return.
 
 ### 6.9 Post-implementation review
 
-*Added after the work.*
+Added 2026-12-25.
+
+- **Did it achieve its reason?** Yes. itc-uvy-ms01 keeps its clock and settings, and it has no memory error. The low battery warning on itc-uvy-esxi01 is gone. itc-uvy-ms01 can now be reset to its baseline (CR-0011).
+- **What went well:**
+  - A photo before unplugging showed two tags on the wrong server. Without it, two cables of itc-uvy-esxi02 would have been unplugged.
+  - The position of the failed module was taken from the drawing inside the cover and compared with CR-0007.
+  - The owner asked for a second look inside before power was connected.
+- **What changes next time:**
+  - A tag goes on close to the plug, so that plug and tag are in one photo.
+  - A different way of tagging the cables is considered. The tags used today were hard to read and to follow between the cables.
+  - The board is checked for loose objects before the cover goes on.
+  - The plan says how a Dell server is released from its rails.
+  - CR-0011, step 1, says that itc-uvy-ms01 starts by itself. This is no longer true. It is corrected before its approval.
+- **Still open:** error 312, and whether the clocks hold for days. See 6.7.
 
 ## 7. Acceptance criteria
 

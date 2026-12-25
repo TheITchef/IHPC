@@ -1,12 +1,12 @@
 # Lab Asset Register — lists every item in the lab, where it is, how it is connected, and the evidence for each fact.
 
-**Status:** Approved · **Version:** 1.2 · **Last updated:** 2026-12-25 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.3 · **Last updated:** 2026-12-25 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
 This register is the single list of what the lab holds. Each row is one item or one connection. Each fact carries an evidence code and the date it was verified, or says "unknown".
 
-Version 0.1 covered the power distribution, read on 2026-12-04. Version 0.2 added the rack, the rack elevation, the wall sockets, the lower PDU's bars, the peripherals, the KVM switch, the patch panel and the data cables that pass through it, read on 2026-12-11. Version 0.3 adds the U30 shelf contents, the spare disks, the WAN switch and the backup disk (owner answers and label photos, 2026-12-11 evening). It also adds the server network ports, the cables outside the patch panel, the console equipment and the lower PDU's outputs, read on 2026-12-18. Version 0.4 adds the three network devices, read by console later the same day (6.15). Version 0.5 adds the servers, read by screen and KVM that evening (6.16). Version 0.6 adds the T470s (6.12) and the spare cable bags (6.14). The items left as unknown, by owner decision, are listed in 6.17. Version 0.7 adds the PAW-01 virtual machine and the Ubuntu USB stick, updates the T470s, and stops tracking the rack's position in the room (6.2), and corrects the console cable colours (6.13). Version 0.8 adds what the Phase 1 tests of 2026-12-23 showed: the itc-uvy-ms01 LOM1 path (6.9, 6.10), the rtr01 WAN cable (6.11), the PAW-01 virtual machine and the WAN switch (6.12), and the itc-uvy-ms01 hardware (6.16). Version 1.0 is the first approved version. Version 1.1 records the reset of itc-uvy-dc01 and the memory layout of itc-uvy-ms01 (6.16). Version 1.2 records the corrected cabling of itc-uvy-esxi02 (CR-0009): 6.9, 6.10, 6.11, 6.14 and 6.16.
+Version 0.1 covered the power distribution, read on 2026-12-04. Version 0.2 added the rack, the rack elevation, the wall sockets, the lower PDU's bars, the peripherals, the KVM switch, the patch panel and the data cables that pass through it, read on 2026-12-11. Version 0.3 adds the U30 shelf contents, the spare disks, the WAN switch and the backup disk (owner answers and label photos, 2026-12-11 evening). It also adds the server network ports, the cables outside the patch panel, the console equipment and the lower PDU's outputs, read on 2026-12-18. Version 0.4 adds the three network devices, read by console later the same day (6.15). Version 0.5 adds the servers, read by screen and KVM that evening (6.16). Version 0.6 adds the T470s (6.12) and the spare cable bags (6.14). The items left as unknown, by owner decision, are listed in 6.17. Version 0.7 adds the PAW-01 virtual machine and the Ubuntu USB stick, updates the T470s, and stops tracking the rack's position in the room (6.2), and corrects the console cable colours (6.13). Version 0.8 adds what the Phase 1 tests of 2026-12-23 showed: the itc-uvy-ms01 LOM1 path (6.9, 6.10), the rtr01 WAN cable (6.11), the PAW-01 virtual machine and the WAN switch (6.12), and the itc-uvy-ms01 hardware (6.16). Version 1.0 is the first approved version. Version 1.1 records the reset of itc-uvy-dc01 and the memory layout of itc-uvy-ms01 (6.16). Version 1.2 records the corrected cabling of itc-uvy-esxi02 (CR-0009): 6.9, 6.10, 6.11, 6.14 and 6.16. Version 1.3 records the repair of itc-uvy-ms01 and itc-uvy-esxi01 (CR-0008): 6.5, 6.10 and 6.16.
 
 ## 3. Scope
 
@@ -134,6 +134,11 @@ Both power supplies of itc-uvy-core01 are PWR-C1-715WAC, each with a cord connec
 
 Cords were traced with the rack powered off. Whether each server supply powers up: see 6.16. On 2026-12-18, after the rack move, no cord was taut or partly out of its socket (R, look only).
 
+Position of the supplies, seen from the back of the server (2026-12-25, CR-0008):
+
+- itc-uvy-esxi01: PSU 1 is on the left, PSU 2 on the right. The numbers are stamped in the cover (R, L).
+- itc-uvy-ms01: PSU 2 is on the left, PSU 1 on the right. There is no number on the server. This follows the order in the HPE user guide. The two itc-uvy-ms01 rows above are from 2026-12-04. Whether they used the same numbering: not checked.
+
 ### 6.6 Peripherals
 
 All peripherals sit on the retractable tray at U16–U17.
@@ -212,7 +217,9 @@ Read at the back of each server, look only. The far end is the patch panel port 
 - itc-uvy-ms01 has no add-in network card; embedded ports only (R, 2026-12-18).
 - itc-uvy-dc01: iDRAC Express. No dedicated iDRAC port and no remote console (S, 2026-12-11).
 - Count check: the servers hold 10 network cables, and the patch panel rear holds 10 server tags. No server cable bypasses the patch panel, by count (R, 2026-12-18, plus the cable added on 2026-12-25).
-- No server cable carries a tag at the server end (R, 2026-12-18), except the itc-uvy-esxi02 iDRAC cable, tagged at both ends (S, 2026-12-25). The "per tag" ends were not traced by hand (hooks and velcro), and the switch ports facing the servers are shut down by configuration (6.15). itc-uvy-ms01 LOM1 was confirmed on 2026-12-23, when its switch port was opened (Phase 1 Validation Run 2026-12-23, 6.4). Each of the others is confirmed when its switch port is first opened.
+- **Tags at the server end:** all seven cables of itc-uvy-esxi01 and all seven of itc-uvy-ms01 (two power, two LOM, iDRAC or iLO, VGA, USB) carry a tag with server and port, for example ESXI01-LOM1 (R, L, 2026-12-25, CR-0008). The itc-uvy-esxi02 iDRAC cable is tagged at both ends (S, 2026-12-25). The other cables of itc-uvy-esxi02 and itc-uvy-dc01 have no tag at the server end (R, 2026-12-18).
+- itc-uvy-ms01 network ports, seen from the back, from left to right: iLO, LOM1, LOM2, LOM3, LOM4 (order in the HPE user guide, and the ports in use, 2026-12-25).
+- The "per tag" ends were not traced by hand (hooks and velcro), and the switch ports facing the servers are shut down by configuration (6.15). itc-uvy-ms01 LOM1 was confirmed on 2026-12-23, when its switch port was opened (Phase 1 Validation Run 2026-12-23, 6.4). Each of the others is confirmed when its switch port is first opened.
 - Power-on behaviour: see 6.16.
 
 ### 6.11 Data cables outside the patch panel
@@ -302,10 +309,12 @@ Read on 2026-12-18 by screen and KVM, look only. Nothing was saved. Lab Asset Su
 | itc-uvy-ms01 | Restore Last Power State (Automatic Power-On) | Two. Both lights green with PDU-01 on | Not read. 2026-10-02: dedicated port, no IPv4 address | R | 2026-12-18 |
 
 - **Last** means the server returns to the state it was in when power was cut: on if it was running, off if it was off.
-- **itc-uvy-ms01 has hardware faults. To be checked and fixed before anything is installed on this server** (board card "ms01 hardware health"). Processor 1, DIMM 12 has failed: Ubuntu sees 220 GiB of memory, not the 256 GB read on 2026-10-02. The BIOS settings and the clock are lost when the power is off. Sources: Phase 1 Validation Run 2026-12-23, Findings 1 and 3, and Phase 1 Internet Tests Run 2026-12-23, Finding 1.
+- **itc-uvy-ms01 was repaired on 2026-12-25 (CR-0008).** It has a new system battery, and the failed module in Processor 1, slot 12 is removed. It kept its clock and settings through about 6 minutes without power. The clock is set to Swedish time. The faults before the repair are in Phase 1 Validation Run 2026-12-23, Findings 1 and 3, and Phase 1 Internet Tests Run 2026-12-23, Finding 1.
+- itc-uvy-ms01 showed error 312 once, at the first start after the repair: no contact with the Smart Storage Battery, the battery pack of the disk controller. It did not return at the two starts after that. Cause: unknown (R, S, 2026-12-25).
+- itc-uvy-esxi01 has a new system battery since 2026-12-25 (CR-0008). No battery warning. The clock is set to Swedish time. The label on its front says `itc-uvy-esxi-01`. The name of the server is itc-uvy-esxi01 (R, L).
 - itc-uvy-esxi02 has an old label "PI-ESXI-50" on its back. It is not the name of this server (R, 2026-12-25).
 - itc-uvy-dc01 BIOS: factory defaults since 2026-12-25 (CR-0007). Boot Mode is BIOS. The clock is set to Swedish time.
-- itc-uvy-ms01 memory: eight 32 GB modules, HP 752372-081, LRDIMM, 2133 MHz. Slots 1, 4, 9 and 12 of both processors are filled, all others are empty. The module in Processor 1, slot 12 has failed. Start-up errors 207, 295 and 266 (R, 2026-12-25).
+- itc-uvy-ms01 memory: **224 GB**, seven 32 GB modules, HP 752372-081, LRDIMM, 2133 MHz. Processor 1: slots 1, 4 and 9. Processor 2: slots 1, 4, 9 and 12. All other slots are empty. No memory error at start (R, L, 2026-12-25). The removed module is set aside for recycling and is not a spare (S, 2026-12-25).
 - itc-uvy-ms01 disk, read in Smart Storage Administrator: model string "ATA Samsung SSD 870", 1 TB SATA SSD, Port 1I : Box 1 : Bay 2. Status OK. Firmware SVT03B6Q. Serial ending 014K. The screen does not say EVO or QVO; the firmware prefix SVT points to the 870 EVO (R, 2026-12-18).
 - When PDU-01 was switched on at 18:43 on 2026-12-18, most servers started by themselves. Which ones: not noted (S, uncertain). They had been switched off with a long press before PDU-01 was last switched off (17:42 and 17:44).
 
@@ -338,5 +347,6 @@ These were not surveyed, by owner decision on 2026-12-18: low value, and no effe
 - **Rack Inventory Verification Run** — the server survey of 2026-10-02.
 - **CR-0002 Rack power cabling** — the power rework of 2026-10-06/07.
 - **CR-0007 dc01 baseline** (`docs/changes/CR-0007-dc01-baseline.md`) — the reset of itc-uvy-dc01, and the memory layout and error codes of itc-uvy-ms01.
+- **CR-0008 ms01 and esxi01 repair** (`docs/changes/CR-0008-ms01-esxi01-repair.md`) — the new batteries, the removed memory module and the cable tags.
 - **CR-0009 esxi02 cabling** (`docs/changes/CR-0009-esxi02-cabling.md`) — the two corrected data paths and the removed cable.
 - **Documentation Standard** — type Register.

@@ -1,6 +1,6 @@
 # Validation and Handover — defines how the Phase 1 fabric is proven correct, and the state it hands to Phase 2.
 
-**Status:** Approved · **Version:** 1.5 · **Last updated:** 2026-12-25 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.6 · **Last updated:** 2026-12-25 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -21,6 +21,8 @@ The handover records what Phase 1 leaves behind — a routed, filtered, document
 **Version 1.4 records the result.** The plan has been run in full, and all 30 active tests passed. The handover (6.8) says so, and lists what is still open. The edge section (6.5) now separates traffic through the router from traffic to the router itself. No test has changed.
 
 **Version 1.5 closes one open item.** The cabling of itc-uvy-esxi02 is corrected and the loose cable is removed (CR-0009, 2026-12-25). Its row is gone from the list in 6.8. No test has changed.
+
+**Version 1.6 closes one more.** itc-uvy-ms01 is repaired (CR-0008, 2026-12-25). Its row is gone from the list in 6.8. No test has changed.
 
 ## 3. Scope
 
@@ -46,7 +48,7 @@ This card validates the Phase 1 fabric, so it depends on every approved Phase 1 
 - **VLAN and IP Address Plan** (Approved 1.1) — the VLAN IDs, subnets, and gateway addresses. The source for every concrete address a test uses as a source or destination.
 - **Routing and ACL Design** (Approved 1.2) — the routing responsibilities, the transit link, the static return route, and the management flow matrix. Defines what "routes where allowed, denies where required" means — the expected results the routing, ACL, and NAT tests check against.
 - **Device Configuration and Bring-Up** (Approved 1.4) — the configuration actually applied to each device. The fabric under test; every test proves a line of this document does what it was written to do.
-- **Lab Asset Register** (Approved 1.2) — the cable path from the test host to its switch port.
+- **Lab Asset Register** (Approved 1.3) — the cable path from the test host to its switch port.
 
 ## 5. Deliverables
 
@@ -229,7 +231,6 @@ Two earlier runs led to these corrections. The run of 2026-09-11 brought the dev
 | No network device asks for a login on the console. The router has no policy for traffic to itself. | Network device hardening - console auth, exec-timeout, PoE, Null0 |
 | The VTP and spanning-tree settings on the switches are not covered by any design. VTP copies VLAN lists between switches. Spanning tree prevents network loops. | VTP and spanning-tree design |
 | The Wi-Fi rule of the Privileged Access Log does not work with one workstation, and there is no break-glass workstation. | Privileged Access Log 1.1 — break-glass from another workstation |
-| itc-uvy-ms01 has a failed memory module and loses its settings when the power is off. | ms01 hardware health |
 
 ### 6.9 Loose-end closures
 
