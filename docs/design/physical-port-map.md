@@ -1,6 +1,6 @@
 # Physical Port Map — defines every cabled connection in the lab and where it lands.
 
-**Status:** Approved · **Version:** 1.3 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.4 · **Last updated:** 2026-12-25 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -9,6 +9,8 @@ This document records the physical network connections of the lab: which device 
 The three network devices are configured and carry the names used here. The servers are not installed yet, so their names are planned.
 
 **Version 1.3 corrects the map against the rack.** The survey of December 2026 found differences between version 1.2 and the real cabling. The evidence for each connection, and the date it was read, is in the Lab Asset Register.
+
+**Version 1.4 records the corrected cabling of itc-uvy-esxi02** (CR-0009, 2026-12-25). Its LOM1 moves to the core switch, its iDRAC gets a path to the management switch, and the loose cable in core port 40 is gone. The rule on direct runs is now written down (6.6).
 
 ## 3. Scope
 
@@ -43,9 +45,9 @@ Read each row as a single physical run. The device cable plugs into the rear of 
 | 10 | itc-uvy-dc01 LOM1 | itc-uvy-core01 Gi1/0/10 |
 | 11–12 | *unused* | *unused* |
 | 13 | itc-uvy-esxi01 iDRAC | itc-uvy-oob01 Gi0/1 |
-| 14 | itc-uvy-esxi02 LOM1 (see 6.4) | itc-uvy-oob01 Gi0/2 |
+| 14 | itc-uvy-esxi02 LOM1 | itc-uvy-core01 Gi1/0/34 |
 | 15 | itc-uvy-ms01 iLO | itc-uvy-oob01 Gi0/3 |
-| 16 | *unused* | *unused* |
+| 16 | itc-uvy-esxi02 iDRAC | itc-uvy-oob01 Gi0/2 |
 | 17 | itc-uvy-oob01 Gi0/9 (uplink) | itc-uvy-core01 Gi1/0/48 |
 | 18–20 | *unused* | *unused* |
 | 21 | itc-uvy-rtr01 Gi7 | itc-uvy-core01 Gi1/0/46 |
@@ -68,7 +70,7 @@ The core switch carries all production traffic and is the Layer 3 boundary for t
 | Gi1/0/10 | PP10 → itc-uvy-dc01 LOM1 |
 | Gi1/0/23 | PP23 — prepared drop, no device |
 | Gi1/0/24 | PP24 — prepared drop, no device |
-| Gi1/0/40 | Loose cable, no purpose (see 6.6) |
+| Gi1/0/34 | PP14 → itc-uvy-esxi02 LOM1 |
 | Gi1/0/46 | PP21 → itc-uvy-rtr01 Gi7 |
 | Gi1/0/48 | PP17 → itc-uvy-oob01 Gi0/9 (management uplink) |
 | all other Gi1/0/x | *unused* |
@@ -83,14 +85,12 @@ The out-of-band switch is where the management segment connects. The segment its
 | Port | Connects to |
 |---|---|
 | Gi0/1 | PP13 → itc-uvy-esxi01 iDRAC |
-| Gi0/2 | PP14 → itc-uvy-esxi02 LOM1. Differs from the design, see below |
+| Gi0/2 | PP16 → itc-uvy-esxi02 iDRAC |
 | Gi0/3 | PP15 → itc-uvy-ms01 iLO |
 | Gi0/4–Gi0/7 | *unused* |
 | Gi0/8 | Reserved for PAW-01, the virtual machine on the Lenovo T470s. Cable plugged in at the switch, other end loose |
 | Gi0/9 | PP17 → itc-uvy-core01 Gi1/0/48 (uplink to core) |
 | Gi0/10 | *unused* |
-
-**Gi0/2 differs from the design.** The Segmentation Design places the server controllers on this switch. The itc-uvy-esxi02 iDRAC has no cable, and a normal server port (LOM1) is connected in its place. The port is held shut, so nothing is exposed. This is corrected before Gi0/2 is ever opened (board card "Correct itc-uvy-esxi02 cabling and remove the port 40 cable"). The LOM1 cable stays in patch panel port 14, and its front cord moves to a port on itc-uvy-core01. The iDRAC gets its own cable, through a free patch panel port, to Gi0/2.
 
 **Gi0/8 is reserved for PAW-01,** the lab's only privileged access workstation. It is a virtual machine on the Lenovo T470s, and it is not hardened yet. The cable is connected to the T470s only for a session recorded in the Privileged Access Log. The network devices themselves are administered by console cable.
 
@@ -108,11 +108,12 @@ The WAN switch is a D-Link DGS-1100-08V2, a managed switch (it has a settings pa
 
 ### 6.6 Direct runs (bypassing the patch panel)
 
+**Rule: no direct runs between devices in the rack. Every run goes through the patch panel.** The two runs below are allowed because they serve equipment outside the rack.
+
 | Run | Purpose | Status |
 |---|---|---|
 | itc-uvy-rtr01 Gi8 → WAN switch | WAN uplink | Not connected at either end. Connected only when a task needs the internet. |
 | PAW-01 (T470s) → itc-uvy-oob01 Gi0/8 | Privileged access workstation, management segment | Plugged in at the switch only. Connected to the T470s only for a logged session. |
-| itc-uvy-core01 Gi1/0/40 → loose end | None. Left from earlier use, with a Lenovo network adapter on the loose end | Temporary. The port is held shut. Removed under the board card named in 6.4. |
 
 A further direct run, core01 Gi1/0/26 → itc-uvy-ms01 LOM4, existed as a troubleshooting leftover from a previous lab iteration. It has been disconnected and is not part of this map.
 
@@ -122,12 +123,12 @@ A further direct run, core01 Gi1/0/26 → itc-uvy-ms01 LOM4, existed as a troubl
 |---|---|---|---|
 | itc-uvy-dc01 (T330) | 2 | LOM1 (patched) | 1 |
 | itc-uvy-esxi01 (R620) | 8 — 4 onboard + 4 PCIe | LOM1, LOM2 | 6 |
-| itc-uvy-esxi02 (R620) | 4 | LOM1 (patched to itc-uvy-oob01), LOM2 (patched to the panel only) | 2 |
+| itc-uvy-esxi02 (R620) | 4 | LOM1 (patched), LOM2 (patched to the panel only) | 2 |
 | itc-uvy-ms01 (DL360) | 4 | LOM1, LOM2 | 2 |
 
-itc-uvy-esxi02 carries four onboard interfaces only, with no PCIe card fitted. Its iDRAC is not cabled. Its role remains undecided and will be recorded in an Architectural Decision Record when Phase 3 begins.
+itc-uvy-esxi02 carries four onboard interfaces only, with no PCIe card fitted. Its iDRAC has a dedicated port, cabled since 2026-12-25. Its role remains undecided and will be recorded in an Architectural Decision Record when Phase 3 begins.
 
-Patch panel ports 06–09, 11, 12, 16, 18–20 and 22 are unused on both sides.
+Patch panel ports 06–09, 11, 12, 18–20 and 22 are unused on both sides.
 
 ## 7. Acceptance criteria
 

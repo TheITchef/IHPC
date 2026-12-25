@@ -1,6 +1,6 @@
 # CR-0009 esxi02 cabling — plans and records two corrected data paths and the removal of a leftover cable.
 
-**Status:** Approved · **Version:** 1.0 · **Last updated:** 2026-12-25 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.1 · **Last updated:** 2026-12-25 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -130,11 +130,58 @@ Every step can be undone. There is no point of no return.
 
 ### 6.8 Outcome
 
-*Added after the work.*
+Added 2026-12-25.
+
+**Result: completed.** LOM1 of itc-uvy-esxi02 now goes to itc-uvy-core01. Its iDRAC goes to itc-uvy-oob01. The loose cable in itc-uvy-core01 port 40 is gone. No switch port was opened and no setting was changed.
+
+| Item | Time |
+|---|---|
+| PDU-01 off | 17:02, at the end of CR-0007 |
+| Plan approved (comment on PR #47, commit e814a52) | 17:29 |
+| Rack checked as off (step 1) | 17:31 |
+| Photos before (step 2) | 17:33 to 17:36 |
+| Port 14 cord followed, then moved (steps 3 and 4) | 17:38 to 17:39 |
+| iDRAC cable in the server (step 5) | 17:44 |
+| iDRAC cable in panel port 16, rear (step 6) | 17:46 |
+| Front cord, port 16 to itc-uvy-oob01 port 2 (step 7) | 17:48 |
+| Port 40 cable removed (step 8) | 17:51 |
+| Photos after (step 9) | 17:52 to 17:55 |
+
+**Verification results**
+
+| # | Result |
+|---|---|
+| 1 | PASS. itc-uvy-core01 port **34**, see departure 1. |
+| 2 | PASS. The cable was followed by hand to the rear of patch panel port 16. |
+| 3 | PASS. itc-uvy-oob01 port 2. |
+| 4 | PASS. Empty. |
+| 5 | PASS. Compared with the first photos. |
+
+**Cables used:** the iDRAC cable is 2 m long and labelled "ESXI02-IDRAC" on both ends. The removed cable and its Lenovo adapter are in the spare cable bags.
+
+**Departures from the steps**
+
+1. Step 4: the cord went into itc-uvy-core01 port 34, not port 33. Port 33 was not a good fit (owner statement). The plan names port 34 as the second choice. Port 34 has the same settings: shut, labelled "UNUSED held shut", no VLAN. The known difference in 6.7 therefore applies to port 34, and port 33 is unused.
+2. Step 1 expected all lights off. The light on PDU-01 was on, although its switch was off: its input cord is still in the wall socket. No device had power. No effect.
+3. The photos were also sent to the project chat. One shows part of a service tag. None is in the repository.
+
+**Found, not changed:** a label "PI-ESXI-50" on the back of itc-uvy-esxi02. It is not the name of this server. It is recorded in the register.
+
+**Evidence:** photos, held outside the repository. The phone's file names are one hour behind the times in this record. These are owner statements: the reason for port 34, check 2, the length and labels of the iDRAC cable, and where the removed cable is now.
 
 ### 6.9 Post-implementation review
 
-*Added after the work.*
+Added 2026-12-25.
+
+- **Did it achieve its reason?** Yes. No normal server port is on the management switch any more, and the iDRAC has its own path. itc-uvy-oob01 Gi0/2 can be opened later, by its own change.
+- **What went well:**
+  - The plan review found a backout in the wrong order before any cable was moved.
+  - A photo after each cable step showed that port 34 was used, before the next step started.
+  - The second-choice port was already in the plan, so the work did not have to stop.
+- **What changes next time:**
+  - A backout is written as the steps in reverse order.
+  - "All lights are off" becomes "no device has a light on". A PDU can keep its own light.
+- **Still open:** no link is tested. See 6.7.
 
 ## 7. Acceptance criteria
 

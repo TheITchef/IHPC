@@ -1,6 +1,6 @@
 # Validation and Handover — defines how the Phase 1 fabric is proven correct, and the state it hands to Phase 2.
 
-**Status:** Approved · **Version:** 1.4 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.5 · **Last updated:** 2026-12-25 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -19,6 +19,8 @@ The handover records what Phase 1 leaves behind — a routed, filtered, document
 **Version 1.3 names the test hosts the lab has today.** The PN52 is gone, so its roles are reassigned. The test host for VLAN 20 is now itc-uvy-ms01, started from a USB stick. PAW-01 joins VLAN 10 as a virtual machine (VM) on the T470s. The rules in 6.1 cover both. V12, V16 and V24 are corrected so they can run as written, and 6.8 and 6.9.2 state the current position.
 
 **Version 1.4 records the result.** The plan has been run in full, and all 30 active tests passed. The handover (6.8) says so, and lists what is still open. The edge section (6.5) now separates traffic through the router from traffic to the router itself. No test has changed.
+
+**Version 1.5 closes one open item.** The cabling of itc-uvy-esxi02 is corrected and the loose cable is removed (CR-0009, 2026-12-25). Its row is gone from the list in 6.8. No test has changed.
 
 ## 3. Scope
 
@@ -39,12 +41,12 @@ The handover records what Phase 1 leaves behind — a routed, filtered, document
 
 This card validates the Phase 1 fabric, so it depends on every approved Phase 1 design. It adds no new design; it proves the ones already settled. Each document below contributes the claim this card tests against it.
 
-- **Physical Port Map** (Approved 1.3) — which device interface lands on which port. The tests reference real ports when a link is exercised; this is the source for them.
+- **Physical Port Map** (Approved 1.4) — which device interface lands on which port. The tests reference real ports when a link is exercised; this is the source for them.
 - **Segmentation Design** (Approved 1.1) — the three segments and the trust boundaries between them. Defines what "correctly isolated" means — the boundaries the deny tests prove hold.
 - **VLAN and IP Address Plan** (Approved 1.1) — the VLAN IDs, subnets, and gateway addresses. The source for every concrete address a test uses as a source or destination.
 - **Routing and ACL Design** (Approved 1.2) — the routing responsibilities, the transit link, the static return route, and the management flow matrix. Defines what "routes where allowed, denies where required" means — the expected results the routing, ACL, and NAT tests check against.
-- **Device Configuration and Bring-Up** (Approved 1.3) — the configuration actually applied to each device. The fabric under test; every test proves a line of this document does what it was written to do.
-- **Lab Asset Register** (Approved 1.0) — the cable path from the test host to its switch port.
+- **Device Configuration and Bring-Up** (Approved 1.4) — the configuration actually applied to each device. The fabric under test; every test proves a line of this document does what it was written to do.
+- **Lab Asset Register** (Approved 1.2) — the cable path from the test host to its switch port.
 
 ## 5. Deliverables
 
@@ -216,7 +218,7 @@ The second protection is the weaker one: a service turned on by mistake would be
 - **Phase 1 Validation Run 2026-12-23:** 26 tests, without the internet link.
 - **Phase 1 Internet Tests Run 2026-12-23:** the other four, and V23 again with the link up.
 
-The management posture is shown with real traffic. A server could not reach a live machine in the management segment, and management could not reach the internet. Version 1.3 of Device Configuration changes nothing on the devices, so the results stand.
+The management posture is shown with real traffic. A server could not reach a live machine in the management segment, and management could not reach the internet. Versions 1.3 and 1.4 of Device Configuration change nothing on the devices, so the results stand.
 
 Two earlier runs led to these corrections. The run of 2026-09-11 brought the devices up. The run of 2026-09-18 found that the management ACL faced the wrong direction and that the core switch had no default route. Both were fixed under CR-0004 on 2026-12-22.
 
@@ -227,7 +229,6 @@ Two earlier runs led to these corrections. The run of 2026-09-11 brought the dev
 | No network device asks for a login on the console. The router has no policy for traffic to itself. | Network device hardening - console auth, exec-timeout, PoE, Null0 |
 | The VTP and spanning-tree settings on the switches are not covered by any design. VTP copies VLAN lists between switches. Spanning tree prevents network loops. | VTP and spanning-tree design |
 | The Wi-Fi rule of the Privileged Access Log does not work with one workstation, and there is no break-glass workstation. | Privileged Access Log 1.1 — break-glass from another workstation |
-| A server port of itc-uvy-esxi02 is cabled to the management switch, and a loose cable is plugged into the core switch. Both ports are shut. | Correct itc-uvy-esxi02 cabling and remove the port 40 cable |
 | itc-uvy-ms01 has a failed memory module and loses its settings when the power is off. | ms01 hardware health |
 
 ### 6.9 Loose-end closures
