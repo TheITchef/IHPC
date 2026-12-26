@@ -6,70 +6,44 @@ kanban-plugin: board
 
 ## Backlog
 
-- [ ] [[AD redundancy - DC02 and backup, no RAID1]]
-    - Why: dc01 has one 600 GB disk, and there is no adapter for a second. Decision 2026-12-03, confirmed 2026-12-25: no RAID1, risk accepted. A second domain controller runs as a VM on ms01.
-    - Condition: until DC02 runs, dc01 is backed up to the ST750 (encrypted), and one restore is tested.
-    - Done when: DC02 replicates with dc01, and the restore test has a run record.
-- [ ] [[Network device hardening - console auth, exec-timeout, PoE, Null0]]
-    - Why: 2026-11-26, oob01 has no console login and no enable password. The design defers users (device-configuration.md line 80). Also: PoE off on unused ports, Null0 for unused 10.x on core01.
-    - Done when: every network device asks for a login on the console, logs out idle sessions, and the design says so.
-    - Also (2026-12-23): device clocks are not synchronised. core01 is about 20 minutes fast, oob01 has no set time.
-    - Also (2026-12-23): itc-uvy-rtr01 has no firewall policy for traffic to the router itself (the self zone). It is protected only because no service listens. Decide on an outside-to-self policy.
-    - Also (2026-12-25, CR-0009): core01 Gi1/0/34 now holds itc-uvy-esxi02 LOM1, but is still labelled UNUSED and has no VLAN.
-    - Also (2026-12-03): core01 call-home active, stray switchport mode access on Gi1/0/40, leftover PnP files in flash. oob01 leftover dhcp-snoop file. rtr01 runs a 2015 IOS image.
-- [ ] [[Privileged Access Log 1.1 — break-glass from another workstation]]
-    - Why: the PN52 is gone. The Wi-Fi-off rule assumed two workstations (H4), and no break-glass workstation exists (H2).
-    - Proposal: Wi-Fi may stay on for console-only sessions and stays off for Gi0/8. The PAW end of the cable is the single control.
-    - Also (2026-12-24): the baseline (2026-10-08) and the document versions in the log are out of date. Test the phone as a backup console: USB adapter, console cable, terminal app.
-    - Done when: the log's rules work with one workstation, published as version 1.1.
-- [ ] [[Repo structure and navigation]]
-    - Why: the Master Document has drifts D1-D12 (2026-11-26). Also covers README/CHANGELOG, Charter folders, an ADR home, and removing the Obsidian/ folder.
-    - Done when: the Master Document matches git ls-files, and Obsidian/ is gone from the repo.
-- [ ] [[VTP and spanning-tree design]]
-    - Why: 2026-12-03, core01 and oob01 both run VTP server mode with an empty domain. Spanning-tree priorities are set (core01 4096, oob01 28672), but no design document covers VTP or spanning tree.
-    - Done when: the design states the VTP mode and the spanning-tree root for every switch, and the devices match.
-- [ ] [[Decision log and one-time harvest]]
-    - Why: 2026-12-04, decisions made in chat threads did not reach the repo. Example to confirm: dc01 without RAID1, AD redundancy from a second DC as a VM (2026-12-03). This conflicts with the card "dc01 disk redundancy".
-    - Done when: docs/decision-log.md exists, and every decision found in chat threads, notes and the paper notebook has a row or a card.
-- [ ] [[Record the operating model in the repo]]
-    - Why: the lighter operating model of 2026-11-06 lives only in the project instructions. The repo still names Operational Change Procedure 1.1 as the only rule.
-    - Done when: a short governance note records the model, and the procedure points to it.
-    - Also (2026-12-18, PR #38 R6): the README Now block and phase ticks are updated at every card close, in the board commit on main.
-
-- [ ] [[Triage survey findings]]
-    - Why: the asset survey (2026-12-04 to 12-18) recorded Findings 1-19 in its run records. Most are not yet on this board. Some belong to existing cards (CR-0004, network device hardening, VTP, Phase 1 Document Corrections).
-    - Also: Finding 18 - note which servers start by themselves at the next power-on. Whether oob01 had a console session on 2026-12-03. PuTTY profile still has session logging on.
-    - Also (2026-12-22, CR-0004): Findings 13 and 15 are fixed on the devices. Finding 18: only ms01 started by itself at this power-on, and again on 2026-12-23.
-    - Also (2026-12-26): esxi01 and esxi02 started by themselves at 01:40, against their setting (Last). Not at 23:42 the evening before. Cause unknown.
-    - Also (2026-12-26): ms01 error 312, seen once on 2026-12-25, not at the five starts after it. Cause unknown.
-    - Also (2026-12-23): Finding 9 - the WAN switch is at factory default (owner statement), so its default password is still set.
-    - Also (2026-12-24): the core01 list MGMT-IN counts each ping twice. Cause unknown, the block is not affected.
-    - Done when: every finding is on a card or closed with a reason.
-    - Also (2026-12-18, PR #38 R7): build the findings register docs/findings.md, IDs FND-nnn. Then add "Open findings: N" to the README Now block.
-- [ ] [[T470s baseline hardening]]
-    - Why: Finding 19 (2026-12-18). Daily account is a local administrator. Computer name not to the itc-uvy- pattern. BitLocker stays with its own card (D8).
-    - Hyper-V enabled 2026-12-22.
-    - Done when: separate admin account, daily account standard user, name set, recorded in the register.
-- [ ] [[Cable tags - easier to read]]
-    - Why: 2026-12-25 (CR-0008), the tags were hard to read, and two were first put on the cables of the wrong server.
-    - Idea: one colour of tape per server, short text on both sides, 5 cm from the plug.
-    - Done when: one way is chosen, and all server cables have it.
+- [ ] [[Operating model and Master Document]]
+    - Priority: 1
+    - Why: the working rules are only in the project instructions, and the Master Document is out of date.
+    - Rules to include: if two decisions conflict, the newer one counts. A decision goes in its change record or in the phase document. The README Now block is updated at every card close.
+    - Done when: one short document holds the rules and the repo map, the change procedure points to it, and `Obsidian/` is gone.
 - [ ] [[Phase 2 server build - decisions and open checks]]
+    - Priority: 2
     - Why: 2026-12-26, left from the baseline of the four servers (CR-0007, CR-0010, CR-0011).
     - Before the switch port of an iDRAC or the iLO is opened: read that its network is off, test the new password, read the list of users. For dc01 the port is core01 Gi1/0/10.
     - ms01 also: read the iLO name (not verified in CR-0011) and the permissions of Administrator.
     - Decide before Windows is installed: Secure Boot on dc01 and ms01, the TPM on dc01, disk encryption on ms01, which has no TPM. dc01 needs Boot Mode UEFI.
+    - At the next start: note which servers start by themselves, and watch for error 312 on ms01.
     - Done when: every check has a result, and the decisions are in the build plan.
+- [ ] [[T470s hardening and access rules]]
+    - Priority: 3
+    - Why: the disk is not encrypted, the daily account is an administrator, and the Wi-Fi rule does not work with one laptop.
+    - Done when: BitLocker is on, the daily account is a standard user, the computer name is set, raw evidence has a second, encrypted copy, and Privileged Access Log 1.1 is published with a correct baseline and a tested or rejected phone console.
+- [ ] [[Network device hardening]]
+    - Priority: 4
+    - First: a rule on rtr01 for internet traffic to the router itself, and a new password on the WAN switch.
+    - Then: console login and idle logout, VTP and spanning tree (VLAN 20 included), clocks, PoE off on unused ports, Null0 for unused 10.x on core01.
+    - Leftovers: core01 Gi1/0/34 label and VLAN, call-home, access mode on Gi1/0/40, PnP files. oob01 dhcp-snoop file. rtr01 IOS image from 2015.
+    - Done when: the devices and the design match.
+- [ ] [[dc01 - first domain controller]]
+    - Priority: 5
+    - Why: Phase 2 starts here. dc01 is at baseline, with no operating system.
+    - Decide first: the domain name.
+    - Done when: Windows Server runs on dc01, the domain exists, DNS and DHCP answer, and the as-built notes are in the repo.
+- [ ] [[AD redundancy - DC02 and backup, no RAID1]]
+    - Priority: 6
+    - Why: dc01 has one disk. No RAID1, risk accepted (2026-12-03, confirmed 2026-12-25).
+    - Until DC02 runs: dc01 is backed up to the ST750 (encrypted), and one restore is tested.
+    - Done when: ms01 runs Hyper-V, DC02 runs there as a VM and replicates with dc01, and the restore test has a run record.
+- [ ] [[Later - ideas for when there is budget]]
+    - No priority. Cable tags that are easier to read, a second patch panel, coloured patch cables.
 
 
 ## Ready
-
-- [ ] [[Backlog cleanup]]
-    - Why: too many cards, some left from earlier iterations. First job after Phase 1, before any Phase 2 work.
-    - Test per card: does Phase 2 fail or become unsafe without it? Yes: keep, in priority order. No: merge or delete.
-    - Also: CR-0003 still says "Not verified" for its cable checks. The survey of 2026-12-11 answers most of them. Project instructions, sections 11 and 12, are out of date.
-    - Done when: every card left is needed and has a priority, and the open-items list in Validation and Handover, 6.8, uses the same card names.
-    - Handover 2026-12-26: this is the next card. The rack days are done, no open branch. Done: baseline, esxi02 cabling, ms01 repair. Decided: AD redundancy. The other Backlog cards are undecided. Still open: CR-0003 checks, project instructions 8, 11 and 12, the learning note, Validation 6.8, and Asset Register 6.16, which still says that the removed memory module is set aside.
 
 
 
@@ -78,6 +52,13 @@ kanban-plugin: board
 
 
 ## WIP
+
+- [ ] [[Backlog cleanup]]
+    - Why: too many cards, some left from earlier iterations. First job after Phase 1, before any Phase 2 work.
+    - Decided 2026-12-26: 11 cards became 7. Each has a priority, except Later.
+    - Survey findings: the open ones are on their cards. 1 and 4 (one power feed, core01 on one strip) are accepted risks. The rest are fixed, or closed with no effect on Phase 2.
+    - Still open: CR-0003 checks, card names in Validation 6.8 and the change procedure 6.7, Asset Register 6.16, project instructions 8, 11 and 12, the learning note.
+    - Done when: the open points above are done.
 
 
 
