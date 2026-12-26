@@ -1,6 +1,6 @@
 # Operational Change Procedure — defines how changes to the lab's hardware and configuration are planned, approved, made and recorded.
 
-**Status:** Approved · **Version:** 1.3 · **Last updated:** 2026-12-26 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.4 · **Last updated:** 2026-12-26 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -11,6 +11,8 @@ The procedure follows ITIL 4 change enablement (the industry's standard practice
 **Version 1.2** makes SC-01 an active standard change (6.6), and states what happens in an emergency now that there is no second workstation (6.7).
 
 **Version 1.3** updates one card name in 6.7. No rule has changed.
+
+**Version 1.4** adds the rule for server builds (6.10): one change record per build. The general working rules of the project are in the Master Document.
 
 ## 3. Scope
 
@@ -29,7 +31,7 @@ The procedure follows ITIL 4 change enablement (the industry's standard practice
 ## 4. Dependencies
 
 - **Documentation Standard** (Approved 1.1) — change records are records (6.1), and Rules 6 and 7 apply to them.
-- **Change-Management SOP** (Approved 1.0) — the review process a normal change record passes through before work starts.
+- **Change-Management SOP** (Approved 1.1) — the review process a normal change record passes through before work starts.
 - **Privileged Access Log** (Approved 1.0) — every change made over a privileged session is linked to its log entry.
 - **Physical Port Map** (Approved 1.3) — the reference that cable and port work is verified against.
 
@@ -41,6 +43,7 @@ The procedure follows ITIL 4 change enablement (the industry's standard practice
 - Rules for emergency changes and break-glass use.
 - Rules for changes discovered after they were made.
 - The location and numbering of change records.
+- The rule for server builds.
 
 ## 6. Detailed content
 
@@ -168,6 +171,16 @@ A change made without a change record is recorded as soon as it is found.
 
 Change records are kept in `docs/changes/`. Each is named `CR-NNNN-short-title.md`, numbered in the order the records are created. A number is never reused, even if the change is cancelled.
 
+### 6.10 Server builds
+
+Building a server is one normal change, with one change record. It starts with an empty server and ends when the board card of the build closes.
+
+- **Plan.** The plan is about one page: the goal, the devices and switch ports it touches, the risk, the main steps, the backout and the checks. It uses the template in 6.4, and is approved before work starts (6.5).
+- **During the build.** Everything inside the plan is covered. It needs no other change record. Privileged sessions are still logged. Scripts and settings are saved in the repository.
+- **Outside the plan.** Work stops. Another device, cable or port needs an updated plan, approved again, or its own change record.
+- **After the card closes.** The server is in service. From then on, every change to it follows 6.2.
+- **As-built notes.** How the server was built is written in the document of its phase, not in a document per server.
+
 ## 7. Acceptance criteria
 
 - Every kind of change listed in 6.1 falls under one of the types in 6.2.
@@ -180,6 +193,7 @@ Change records are kept in `docs/changes/`. Each is named `CR-NNNN-short-title.m
 - The location and numbering of change records are stated.
 - The responses to a stopped change are stated, and an unplanned fix on the spot is excluded.
 - A step that cannot be undone is named in the plan as the point of no return.
+- The server build rule states when a build starts, when it ends, and what happens outside the plan.
 - The procedure names no specific tools.
 
 ## 8. References
@@ -190,4 +204,4 @@ Change records are kept in `docs/changes/`. Each is named `CR-NNNN-short-title.m
 - **Physical Port Map** — the reference for cable and port work.
 - **Device Configuration and Bring-Up** — holds itc-uvy-oob01 Gi0/8 shut (SC-01).
 - **Project Charter** — the single-operator constraint behind the approval model.
-- **Master Document** — where this procedure sits in the repository.
+- **Master Document** — the working rules of the project, and where this procedure sits in the repository.

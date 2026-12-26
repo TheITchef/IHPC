@@ -1,6 +1,6 @@
 # Change-Management SOP — defines how changes to project documents and work are proposed, tracked, and reversed.
 
-**Status:** Approved · **Version:** 1.0 · **Last updated:** 2026-07-13 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.1 · **Last updated:** 2026-12-26 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -21,6 +21,8 @@ Requires the Documentation Standard — this SOP governs changes to the metadata
 - A change procedure — the steps for making, recording, and reversing a change, including the failed-review return loop.
 
 ## 6. Detailed content
+
+**From version 1.1:** the merge is the approval, and the README status may also be edited on `main`. These rules are in the Master Document (6.3 and 6.4). Where 6.2 to 6.4 below differ from them, the Master Document applies.
 
 ### 6.1 Status vocabulary
 
@@ -97,5 +99,5 @@ A negligible change, as defined in section 6.3, follows the same path but update
 ## 8. References
 
 - Documentation Standard — the eight-part format, the metadata block's fields, and the writing rules this document follows.
-- Master Document — the version-control workflow and the board columns this SOP's procedure runs on.
+- Master Document — the approval rule, the version-control workflow and the board columns this SOP's procedure runs on.
 - Project Charter — the project's purpose and canonical audience.
