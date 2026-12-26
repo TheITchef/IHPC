@@ -1,6 +1,6 @@
 # CR-0003 Rack Data Cabling — records, after the fact, the re-routing of every data cable in the rack.
 
-**Status:** Approved · **Version:** 1.0 · **Last updated:** 2026-10-23 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.1 · **Last updated:** 2026-12-26 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -93,6 +93,20 @@ To be carried out at the Second Rack Survey. Results are added to this record as
 | Every label matches the cable it is on | Label and traced link agree | Not verified. |
 | The Privileged Access Log baseline still holds | Gi0/8 cable far end unplugged; console cable 1 attached at the itc-uvy-core01 console port, workstation end unplugged | Not verified. |
 | Link lights | Lit on every connected port | Owner: all green after the work. This shows a connection, not the right connection. |
+
+**Verification results**
+
+Added 2026-12-26. The checks were made during the three surveys of December 2026. No cable was traced again for this addition.
+
+| Check | Result |
+|---|---|
+| Every data link matches the Physical Port Map | **Failed, 2026-12-11.** Patch panel ports 5, 14, 17 and 18 did not match the map (Lab Asset Survey Run 2026-12-11, 6.3). The map was corrected on 2026-12-24 (PR #45). The itc-uvy-esxi02 cables were corrected on 2026-12-25 (CR-0009). |
+| Every label matches the cable it is on | **Partly verified.** The label was right on every rear cable that was traced or confirmed by its link. Front cords have no labels. |
+| The Privileged Access Log baseline still holds | **Failed, 2026-12-18.** The Gi0/8 cable was as expected. Console cable 1 was on itc-uvy-oob01, not on itc-uvy-core01 (Lab Asset Survey Run 2026-12-18, 6.4). |
+
+- **Not traced to the server:** the cables on patch panel ports 1, 2, 4, 10, 13 and 15. Each is confirmed when its switch port is first opened (Lab Asset Register, 6.10).
+- **Cause of the differences:** not known. The state before this change was not recorded, so it cannot be said whether this work caused them.
+- **Cards named in Scope:** "Rack Cabling Standard" and "Cable Labelling" are not on the board. Their ideas are on the card "Later - ideas for when there is budget".
 
 ### 6.8 Outcome
 
