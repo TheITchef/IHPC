@@ -6,15 +6,6 @@ kanban-plugin: board
 
 ## Backlog
 
-- [ ] [[Phase 2 server build - decisions and open checks]]
-    - Priority: 2
-    - Why: 2026-12-26, left from the baseline of the four servers (CR-0007, CR-0010, CR-0011).
-    - Decide first, before the dc01 build: Windows Server version, licence and install media. Time source for dc01.
-    - Before the switch port of an iDRAC or the iLO is opened: read that its network is off, test the new password, read the list of users. For dc01 the port is core01 Gi1/0/10.
-    - ms01 also: read the iLO name (not verified in CR-0011) and the permissions of Administrator.
-    - Decide before Windows is installed: Secure Boot on dc01 and ms01, the TPM on dc01, disk encryption on ms01, which has no TPM. dc01 needs Boot Mode UEFI.
-    - At the next start: note which servers start by themselves, and watch for error 312 on ms01.
-    - Done when: every check has a result, and the decisions are in the build plan.
 - [ ] [[T470s hardening and access rules]]
     - Priority: 3
     - Why: the disk is not encrypted, the daily account is an administrator, and the Wi-Fi rule does not work with one laptop.
@@ -50,6 +41,15 @@ kanban-plugin: board
 
 ## WIP
 
+- [ ] [[Phase 2 server build - decisions and open checks]]
+    - Priority: 2
+    - Why: 2026-12-26, left from the baseline of the four servers (CR-0007, CR-0010, CR-0011).
+    - Decide first, before the dc01 build: Windows Server version, licence and install media. Time source for dc01.
+    - Before the switch port of an iDRAC or the iLO is opened: read that its network is off, test the new password, read the list of users. For dc01 the port is core01 Gi1/0/10.
+    - ms01 also: read the iLO name (not verified in CR-0011) and the permissions of Administrator.
+    - Decide before Windows is installed: Secure Boot on dc01 and ms01, the TPM on dc01, disk encryption on ms01, which has no TPM. dc01 needs Boot Mode UEFI.
+    - At the next start: note which servers start by themselves, and watch for error 312 on ms01.
+    - Done when: every check has a result, and the decisions are in the build plan.
 
 
 
