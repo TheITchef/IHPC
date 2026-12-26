@@ -52,7 +52,7 @@ kanban-plugin: board
     - rtr01: a rule for internet traffic to the router itself.
     - D-Link WAN switch: a new password, and a check of the firmware. The home internet runs through it (ports 1 and 2).
     - Done when: both are changed under a change record and tested, and the home internet works.
-    - Handover 2026-12-26, 21:40: Part A (the D-Link) is completed, checks 1 to 6 passed. Outcome in CR-0013 1.1, branch `feature/wan-protection-plan`, commit d6d188b, PR #53. Do not merge it before Part B is done. Next: Part B, the router, from step B1, in a new thread. Open: correct the documents named in CR-0013 part 5 before the card closes. Server traffic past the new router rule is not tested here, check it when dc01 first goes online. The old D-Link firmware is in Documents\CR-0013 on the T470s, keep it until the card closes.
+    - Handover 2026-12-26, 23:15: Part B (the router) is completed, all 11 checks passed. The rule is saved on the router, the WAN cable is out, the rack is off. Six documents are corrected. All of it is on branch `feature/wan-protection-plan`, commit a908fac, PR #53. Next, in a new thread: the owner reads Routing and ACL Design 1.3 and Device Configuration 1.5 as a whole, on paper. Then squash-merge PR #53, delete the branch, close the card, update the README. Open: run V14 and V15 again when the router is next on. Check server traffic past the new rule when dc01 first goes online. The old D-Link firmware is in Documents\CR-0013 on the T470s, delete it when the card closes.
 
 
 
