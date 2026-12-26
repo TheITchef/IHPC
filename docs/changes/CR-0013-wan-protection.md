@@ -369,6 +369,8 @@ The times are those of the owner's chat messages. The router's log gives the sam
 3. B9: the first scan stopped at once with "Host unreachable". The app checks first if the host answers, and the rule blocks that check. The scan was repeated without it. Response: continue.
 4. B12: `show logging` was also read before the power was switched off. It only reads.
 
+**Missing from the plan.** Validation and Handover also became untrue with this change, but part 5 does not name it. Its test V14 would have failed on a correct router. It is corrected together with the others (version 1.8).
+
 **Evidence:** `configs/network/itc-uvy-rtr01-running-config.txt`, `docs/runs/evidence/2026-12-26-wan-protection/` and Privileged Access Log entry 12.
 
 ### 6.11 Post-implementation review
@@ -396,6 +398,7 @@ The times are those of the owner's chat messages. The router's log gives the sam
   - A limit in a plan says if it is technical or only chosen. Chosen limits are shown to the owner at plan review.
   - A plan that releases an address does not renew it straight away. It waits for the new address first.
   - A port scan of a protected device is run without the app's reachability check.
+  - The list of documents to correct is made by searching the whole repository for the old state.
 - **What is left:** traffic from a server through the router is checked when itc-uvy-dc01 first goes online (6.4). Other hardening is on the card "Network device hardening".
 
 ## 7. Acceptance criteria

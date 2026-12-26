@@ -561,7 +561,7 @@ Configured and verified first, because it holds the routing for the entire lab. 
 
 Configured second. It depends on the core switch in one direction — its static return route points at the core's transit address (10.30.0.1), which must exist first — and the transit SVI on the core must be up for the link to pass traffic. The edge router brings the lab's path to the internet online, but that path is only useful once the core is routing beneath it.
 
-Within the router, the order is: identity (hostname, management services closed), interfaces (WAN and transit), NAT, firewall, static route. The firewall comes late because it is the piece most likely to need iteration, and within it the policy is built before the interfaces are zoned. The router's WAN link becomes live as soon as the device boots, so the interval between first boot and the firewall being in place is worth keeping short.
+Within the router, the order is: identity (hostname, management services closed), interfaces (WAN and transit), NAT, firewall, static route. The firewall comes late because it is the piece most likely to need iteration, and within it the policy is built before the interfaces are zoned. The WAN cable stays out until the firewall is in place, including the rule for traffic to the router itself (6.2).
 
 **3. itc-uvy-oob01 — the management switch**
 
