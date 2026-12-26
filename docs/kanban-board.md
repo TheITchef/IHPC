@@ -73,12 +73,14 @@ kanban-plugin: board
 
 - [ ] [[Reset All Servers to Baseline (normal change)]]
     - Why: servers and BMCs start from a known baseline (agreed 2026-10-08). Network devices keep their Phase 1 config.
-    - Left: esxi02 and esxi01 (CR-0010) and ms01 (CR-0011). The repair of esxi01 and ms01 is done (CR-0008).
-    - Handover 2026-12-25: next is CR-0010. Both texts are reviewed but not on GitHub: they are only in the zip IHPC-CR-0008-0010-0011-reviewed on the T470s. Before approval: CR-0010, confirm the iDRAC name (proposal: itc-uvy-esxi02-idrac). CR-0011, step 1: ms01 no longer starts by itself. New passwords are chosen and stored first.
+    - Left: ms01 (CR-0011).
+    - Handover 2026-12-26: next is CR-0011. No open branch. The text is reviewed but not on GitHub: it is only in the zip IHPC-CR-0008-0010-0011-reviewed on the T470s.
+    - Correct in CR-0011 before approval: step 1, power first, then the KVM switch, and ms01 is started with its power button. Lab Asset Register is 1.4. Decide on the clock: it holds Swedish time, but Time Zone is UTC+0 and Time Format is UTC. The new iLO password is chosen and stored first.
     - Look for error 312 (Smart Storage Battery) at the next start of ms01. Seen once on 2026-12-25.
     - dc01: done 2026-12-25, CR-0007 (PR #46, squash commit d1634c0). Read Enable NIC once more before core01 Gi1/0/10 is opened.
+    - esxi02 and esxi01: done 2026-12-26, CR-0010 (PR #49, squash commit c3906f3). Before oob01 Gi0/1 or Gi0/2 is opened: read Enable NIC again, test the new password and read the list of iDRAC users.
     - For the Phase 2 build of dc01: Boot Mode to UEFI before Windows is installed. Decide on Secure Boot and the TPM.
-    - esxi01, esxi02 and ms01: no factory reset of the iDRAC or iLO, it can delete the licence. Password and network are set by hand.
+    - ms01: no factory reset of the iLO, it can delete the licence. Password and network are set by hand.
     - Also: read the ms01 iLO name and put it in the register. An old card called it itc-uvy-ms-01.
     - Done when: every server and BMC is at baseline, with its result in a change record.
 
