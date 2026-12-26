@@ -5,7 +5,7 @@
 ## Status
 
 **Now** (updated 2026-12-26)\
-Preparing Phase 2: all four servers are at a known baseline, and the Backlog is in priority order · Next: record the operating model and shorten the Master Document\
+Preparing Phase 2: the servers are at a known baseline, and the working rules are approved and in one place · Next: the decisions needed before the dc01 build\
 Open: no break-glass workstation
 
 | Phase | Progress | Status |
@@ -35,8 +35,7 @@ Delivered: a network where the right machines talk to each other and the wrong o
 <details>
 <summary><b>Phase 0 Governance</b> — closed</summary>
 
-Delivered: rules written before anything got plugged in. (Charter, Documentation Standard, Change Procedure.)\
-Known drift: the Master Document. Fixed by the board card "Operating model and Master Document".
+Delivered: rules written before anything got plugged in. (Charter, Documentation Standard, Change Procedure.)
 
 </details>
 
@@ -93,6 +92,6 @@ Things break here. Configurations go wrong and designs get revised. Every change
 ## Start here
 
 - **Why** → [Project Charter](docs/governance/project-charter.md)
-- **The map** → [Master Document](docs/master-document.md) (known drift, see Phase 0)
+- **The map** → [Master Document](docs/master-document.md)
 - **The rules** → [Documentation Standard](docs/governance/documentation-standard.md) · [Operational Change Procedure](docs/procedures/operational-change-procedure.md)
 - **Learning in the open** → [docs/learning/](docs/learning/)

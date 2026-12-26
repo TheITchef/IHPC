@@ -9,6 +9,7 @@ kanban-plugin: board
 - [ ] [[Phase 2 server build - decisions and open checks]]
     - Priority: 2
     - Why: 2026-12-26, left from the baseline of the four servers (CR-0007, CR-0010, CR-0011).
+    - Decide first, before the dc01 build: Windows Server version, licence and install media. Time source for dc01.
     - Before the switch port of an iDRAC or the iLO is opened: read that its network is off, test the new password, read the list of users. For dc01 the port is core01 Gi1/0/10.
     - ms01 also: read the iLO name (not verified in CR-0011) and the permissions of Administrator.
     - Decide before Windows is installed: Secure Boot on dc01 and ms01, the TPM on dc01, disk encryption on ms01, which has no TPM. dc01 needs Boot Mode UEFI.
@@ -17,10 +18,11 @@ kanban-plugin: board
 - [ ] [[T470s hardening and access rules]]
     - Priority: 3
     - Why: the disk is not encrypted, the daily account is an administrator, and the Wi-Fi rule does not work with one laptop.
+    - Before the domain is created: BitLocker and the standard user.
     - Done when: BitLocker is on, the daily account is a standard user, the computer name is set, raw evidence has a second, encrypted copy, and Privileged Access Log 1.1 is published with a correct baseline and a tested or rejected phone console.
 - [ ] [[Network device hardening]]
     - Priority: 4
-    - First: a rule on rtr01 for internet traffic to the router itself, and a new password on the WAN switch.
+    - First, before the WAN cable is connected again: a rule on rtr01 for internet traffic to the router itself, and a new password on the WAN switch.
     - Then: console login and idle logout, VTP and spanning tree (VLAN 20 included), clocks, PoE off on unused ports, Null0 for unused 10.x on core01.
     - Leftovers: core01 Gi1/0/34 label and VLAN, call-home, access mode on Gi1/0/40, PnP files. oob01 dhcp-snoop file. rtr01 IOS image from 2015.
     - Done when: the devices and the design match.
@@ -48,11 +50,6 @@ kanban-plugin: board
 
 ## WIP
 
-- [ ] [[Operating model and Master Document]]
-    - Priority: 1
-    - Why: the working rules are only in the project instructions, and the Master Document is out of date.
-    - Rules to include: if two decisions conflict, stop and discuss first. The newer one usually applies, but check the reasons for both. A decision goes in its change record or in the phase document. The README Now block is updated at every card close.
-    - Done when: one short document holds the rules and the repo map, the change procedure points to it, and `Obsidian/` is gone.
 
 
 
@@ -61,6 +58,7 @@ kanban-plugin: board
 
 
 ## Done
+- [ ] [[Operating model and Master Document]] — Done 2026-12-26: PR #52, squash commit 6698e52. Master Document 1.2 (working rules, repo map), Operational Change Procedure 1.4 (one change record per server build), Change-Management SOP 1.1, `Obsidian/` removed. Next: "Phase 2 server build - decisions and open checks".
 - [ ] [[Backlog cleanup]] — Done 2026-12-26: 11 cards became 7, six with a priority (commit 6f94bae). PR #51, squash commit ce4ee1a: CR-0003 check results, card names in two documents, Asset Register 1.6, learning note. Open survey findings are on their cards. Findings 1 and 4 (one power feed, core01 on one strip) are accepted risks. The other findings are fixed, or closed with no effect on Phase 2. Next: "Operating model and Master Document".
 - [ ] [[Reset All Servers to Baseline (normal change)]] — Done 2026-12-26: dc01 in CR-0007 (PR #46), esxi02 and esxi01 in CR-0010 (PR #49), ms01 in CR-0011 (PR #50, squash commit 5d31223). BIOS at defaults, new management chip passwords, their network off. Open checks moved to the card "Phase 2 server build - decisions and open checks".
 - [ ] [[ms01 hardware health]] — Done 2026-12-25: CR-0008 (PR #48, squash commit dc1251e). New system batteries in ms01 and esxi01, failed memory module removed, ms01 has 224 GB. Both keep their clock without power. Module and old batteries sent for recycling, 2026-12-26 (owner statement).
