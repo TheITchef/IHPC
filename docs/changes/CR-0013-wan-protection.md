@@ -1,6 +1,6 @@
 # CR-0013 WAN protection — plans and records the protection of the router and the WAN switch against the internet.
 
-**Status:** Draft · **Version:** 0.1 · **Last updated:** 2026-12-26 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.0 · **Last updated:** 2026-12-26 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
