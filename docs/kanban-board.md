@@ -53,12 +53,6 @@ kanban-plugin: board
 
 ## WIP
 
-- [ ] [[Backlog cleanup]]
-    - Why: too many cards, some left from earlier iterations. First job after Phase 1, before any Phase 2 work.
-    - Decided 2026-12-26: 11 cards became 7. Each has a priority, except Later.
-    - Survey findings: the open ones are on their cards. 1 and 4 (one power feed, core01 on one strip) are accepted risks. The rest are fixed, or closed with no effect on Phase 2.
-    - Still open: CR-0003 checks, card names in Validation 6.8 and the change procedure 6.7, Asset Register 6.16, project instructions 8, 11 and 12, the learning note.
-    - Done when: the open points above are done.
 
 
 
@@ -67,6 +61,7 @@ kanban-plugin: board
 
 
 ## Done
+- [ ] [[Backlog cleanup]] — Done 2026-12-26: 11 cards became 7, six with a priority (commit 6f94bae). PR #51, squash commit ce4ee1a: CR-0003 check results, card names in two documents, Asset Register 1.6, learning note. Open survey findings are on their cards. Findings 1 and 4 (one power feed, core01 on one strip) are accepted risks. The other findings are fixed, or closed with no effect on Phase 2. Next: "Operating model and Master Document".
 - [ ] [[Reset All Servers to Baseline (normal change)]] — Done 2026-12-26: dc01 in CR-0007 (PR #46), esxi02 and esxi01 in CR-0010 (PR #49), ms01 in CR-0011 (PR #50, squash commit 5d31223). BIOS at defaults, new management chip passwords, their network off. Open checks moved to the card "Phase 2 server build - decisions and open checks".
 - [ ] [[ms01 hardware health]] — Done 2026-12-25: CR-0008 (PR #48, squash commit dc1251e). New system batteries in ms01 and esxi01, failed memory module removed, ms01 has 224 GB. Both keep their clock without power. Module and old batteries sent for recycling, 2026-12-26 (owner statement).
 - [ ] [[Correct itc-uvy-esxi02 cabling and remove the port 40 cable]] — Done 2026-12-25: CR-0009 (PR #47, squash commit 83e48a3). LOM1 on core01 Gi1/0/34, iDRAC through panel port 16 on oob01 Gi0/2, port 40 cable removed. Links not tested, both ports stay shut.

@@ -5,7 +5,7 @@
 ## Status
 
 **Now** (updated 2026-12-26)\
-Preparing Phase 2: all four servers reset to a known baseline (dc01, esxi02, esxi01, ms01) · Next: clean up the Backlog\
+Preparing Phase 2: all four servers are at a known baseline, and the Backlog is in priority order · Next: record the operating model and shorten the Master Document\
 Open: no break-glass workstation
 
 | Phase | Progress | Status |
@@ -36,7 +36,7 @@ Delivered: a network where the right machines talk to each other and the wrong o
 <summary><b>Phase 0 Governance</b> — closed</summary>
 
 Delivered: rules written before anything got plugged in. (Charter, Documentation Standard, Change Procedure.)\
-Known drift: the Master Document. Fixed by the board card "Repo structure and navigation".
+Known drift: the Master Document. Fixed by the board card "Operating model and Master Document".
 
 </details>
 
