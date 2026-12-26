@@ -6,11 +6,6 @@ kanban-plugin: board
 
 ## Backlog
 
-- [ ] [[Operating model and Master Document]]
-    - Priority: 1
-    - Why: the working rules are only in the project instructions, and the Master Document is out of date.
-    - Rules to include: if two decisions conflict, the newer one counts. A decision goes in its change record or in the phase document. The README Now block is updated at every card close.
-    - Done when: one short document holds the rules and the repo map, the change procedure points to it, and `Obsidian/` is gone.
 - [ ] [[Phase 2 server build - decisions and open checks]]
     - Priority: 2
     - Why: 2026-12-26, left from the baseline of the four servers (CR-0007, CR-0010, CR-0011).
@@ -53,6 +48,11 @@ kanban-plugin: board
 
 ## WIP
 
+- [ ] [[Operating model and Master Document]]
+    - Priority: 1
+    - Why: the working rules are only in the project instructions, and the Master Document is out of date.
+    - Rules to include: if two decisions conflict, stop and discuss first. The newer one usually applies, but check the reasons for both. A decision goes in its change record or in the phase document. The README Now block is updated at every card close.
+    - Done when: one short document holds the rules and the repo map, the change procedure points to it, and `Obsidian/` is gone.
 
 
 
