@@ -1,6 +1,6 @@
 # Device Configuration and Bring-Up — turns the Phase 1 designs into the actual commands that configure each device.
 
-**Status:** Approved · **Version:** 1.4 · **Last updated:** 2026-12-25 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.5 · **Last updated:** 2026-12-26 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -26,6 +26,8 @@ The document covers Phase 1 only. All network devices are administered by serial
 
 **Version 1.4 follows the corrected cabling of itc-uvy-esxi02** (CR-0009, 2026-12-25) and changes nothing on the devices. It affects one port on the core switch (6.1) and one on the management switch (6.3).
 
+**Version 1.5 adds the firewall rule for traffic to the edge router itself** (6.2). It was applied and tested on 2026-12-26 (CR-0013).
+
 ## 3. Scope
 
 Covers the Phase 1 configuration of the three network devices — itc-uvy-core01, itc-uvy-rtr01, and itc-uvy-oob01 — as annotated command excerpts, plus the bring-up order and rollback that span them.
@@ -44,10 +46,10 @@ Covers Phase 1 only.
 
 Every design this card implements comes from an approved Phase 1 document. Card 5 adds no new design decisions — it applies the ones already settled.
 
-- **Physical Port Map** (Approved 1.4) — which device interface lands on which port. Governs every access-port, trunk, and uplink assignment in the device sections.
-- **Segmentation Design** (Approved 1.1) — the three segments and the trust boundaries between them. The reason the config separates traffic the way it does.
+- **Physical Port Map** (Approved 1.5) — which device interface lands on which port. Governs every access-port, trunk, and uplink assignment in the device sections.
+- **Segmentation Design** (Approved 1.2) — the three segments and the trust boundaries between them. The reason the config separates traffic the way it does.
 - **VLAN and IP Address Plan** (Approved 1.1) — the VLAN IDs, subnets, and gateway addresses the config applies. The SVIs, the transit addressing, and the DHCP range all come from here.
-- **Routing and ACL Design** (Approved 1.2) — where routing lives, the transit link, the static return routes, and the management flow matrix. The core's inter-VLAN routing, the edge's NAT and firewall posture, and the management ACLs all implement this document.
+- **Routing and ACL Design** (Approved 1.3) — where routing lives, the transit link, the static return routes, and the management flow matrix. The core's inter-VLAN routing, the edge's NAT and firewall posture, and the management ACLs all implement this document.
 
 ## 5. Deliverables
 
@@ -271,7 +273,7 @@ As with the core switch, users and in-band access are deferred in Phase 1.
 
 `no cdp run` turns off CDP (Cisco Discovery Protocol), with which a device announces its name, model and software to its neighbours. An internet-facing router should not announce itself to the provider's network. The line was on the device when it was read on 2026-12-18, but earlier versions of this document did not record it.
 
-The web management server is off, and the vty lines refuse every remote protocol. Both were present on the device when it was checked on 2026-09-28, but version 1.1 did not record them. They are recorded now so the documented and actual state agree. On this device they are load-bearing: the WAN address is directly internet-reachable, and traffic to the router itself is permitted by default (see the `self` zone under the firewall below).
+The web management server is off, and the vty lines refuse every remote protocol. Both were present on the device when it was checked on 2026-09-28, but version 1.1 did not record them. They are recorded now so the documented and actual state agree. On this device they matter more than on the others, because the WAN address is directly internet-reachable. They are the second layer behind the firewall rule for traffic to the router itself (see the `self` zone under the firewall below).
 
 **A note on the ISP's DHCP lease.** On a router with no saved configuration, the WAN port takes a lease as soon as it boots, and that lease supplies more than an address. It can set the device hostname, configure an external time server, and install routes. Those are the ISP's defaults, not this design's decisions: the hostname and time server are replaced or removed at bring-up. The default route the lease installs is genuinely needed and stays. Time synchronisation is a Phase 1 deferral and is settled by the later in-band-management work, not adopted by accident from DHCP.
 
@@ -410,7 +412,55 @@ Inspection is what makes the firewall stateful: it remembers each outbound sessi
 
 The inbound deny is enforced by absence: there is deliberately no outside-to-inside zone-pair, so internet-initiated traffic has no policy permitting it and hits the ZBF default deny. Nothing inbound is written as a rule; it is simply never permitted. The two mechanisms are worth holding apart — the outbound `class-default` drop is written explicitly for readability, while the inbound deny cannot be written at all and exists only as a deliberate omission.
 
-IOS also defines a built-in `self` zone, representing traffic to and from the router itself rather than through it. Traffic involving `self` is permitted by default unless a zone-pair is created for it, which is why console access and the router's own DHCP client are unaffected by zoning. No `self` zone-pair is created in Phase 1.
+IOS also defines a built-in `self` zone, representing traffic to and from the router itself rather than through it. Traffic involving `self` is permitted by default unless a zone-pair is created for it, so until version 1.5 the internet could reach the router itself. Console access is never affected: it does not pass an interface.
+
+**Traffic to the router itself.** Two zone-pairs close this gap, one in each direction. The design is in Routing and ACL Design, 6.4.
+
+The DHCP packets are described first, by their two ports: `bootps` is the server side, `bootpc` the client side.
+
+```
+ip access-list extended DHCP-IN
+ permit udp any eq bootps any eq bootpc
+ip access-list extended DHCP-OUT
+ permit udp any eq bootpc any eq bootps
+
+class-map type inspect match-all DHCP-REPLY
+ match access-group name DHCP-IN
+class-map type inspect match-all DHCP-REQUEST
+ match access-group name DHCP-OUT
+class-map type inspect match-any ROUTER-OUT
+ match protocol tcp
+ match protocol udp
+ match protocol icmp
+```
+
+Then the two policies, and the zone-pairs that make them live:
+
+```
+policy-map type inspect OUTSIDE-TO-ROUTER
+ class type inspect DHCP-REPLY
+  pass
+ class class-default
+  drop
+policy-map type inspect ROUTER-TO-OUTSIDE
+ class type inspect DHCP-REQUEST
+  pass
+ class type inspect ROUTER-OUT
+  inspect
+ class class-default
+  drop
+
+zone-pair security OUT-SELF source OUTSIDE destination self
+ service-policy type inspect OUTSIDE-TO-ROUTER
+zone-pair security SELF-OUT source self destination OUTSIDE
+ service-policy type inspect ROUTER-TO-OUTSIDE
+```
+
+- `pass` lets a packet through without tracking it. It is used for DHCP only, on Cisco's advice, because tracking can make the address request fail.
+- `inspect` tracks what the router starts, so only the replies to it come back.
+- `drop` stops the rest and counts it. `show policy-map type inspect zone-pair OUT-SELF` shows the number.
+
+**On a rebuild,** enter this block before the WAN cable is connected. Traffic between the lab side and the router has no zone-pair, so it is still permitted by default.
 
 **Static return route to the lab**
 
@@ -564,8 +614,9 @@ Where more than one device must be rolled back, back out in the reverse of the b
 - **VLAN and IP Address Plan** — the VLAN IDs, subnets, and gateway addresses the configuration applies.
 - **Routing and ACL Design** — the routing responsibilities, edge posture, and management flow matrix the configuration implements.
 - **Validation and Handover** — the validation plan for this configuration, and the break-glass terms governing PAW-01.
-- **Running configurations** (`configs/network/`) — what is on each device, read on 2026-12-22 after CR-0004.
+- **Running configurations** (`configs/network/`) — what is on each device. The two switches were read on 2026-12-22 after CR-0004, the edge router on 2026-12-26 after CR-0013.
 - **CR-0004 Apply Device Configuration 1.2** — the change that applied this configuration.
+- **CR-0013 WAN protection** — the change that added and tested the rule for traffic to the edge router itself.
 - **Network Fabric Bring-Up Run (2026-09-11)** — the bench record that produced the corrections in version 1.1.
 - **Phase 1 Validation Run (2026-09-18)** — the bench record that produced the ACL and default-route corrections in version 1.2.
 - **Naming Convention** — the convention behind the device hostnames applied here *(not yet written)*.
