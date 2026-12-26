@@ -5,7 +5,7 @@
 ## Status
 
 **Now** (updated 2026-12-26)\
-Preparing Phase 2: the servers are at a known baseline, and the working rules are approved and in one place · Next: the decisions needed before the dc01 build\
+Preparing Phase 2: the Windows version, domain name, disk encryption and time source for dc01 are decided · Next: protect the router and the WAN switch, before the internet cable is connected again\
 Open: no break-glass workstation
 
 | Phase | Progress | Status |
