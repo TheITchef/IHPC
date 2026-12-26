@@ -1,6 +1,6 @@
 # CR-0013 WAN protection — plans and records the protection of the router and the WAN switch against the internet.
 
-**Status:** Approved · **Version:** 1.0 · **Last updated:** 2026-12-26 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.1 · **Last updated:** 2026-12-26 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -238,11 +238,97 @@ end
 
 ### 6.10 Outcome
 
-Written after the work.
+**Part A — the WAN switch.** Added 2026-12-26.
+
+**Result of Part A: completed.** The WAN switch has new firmware and a new password, and what is not needed is off. Checks 1 to 6 passed. The home internet works. Part B, the router, is not done, so this change is still open.
+
+| Item | Time (2026-12-26) |
+|---|---|
+| Firmware downloaded | 20:09 |
+| T470s offline | 20:28 |
+| Both home internet cables out of the WAN switch | 20:29 |
+| T470s connected to port 8 | 20:32 |
+| First login, before state photographed | 20:41 to 20:46 |
+| Owner's go for the upgrade | 20:46 |
+| Old firmware saved | 20:47 |
+| Upgrade started (point of no return) | 20:53 |
+| New firmware running | 20:54 |
+| New password in use | By 20:57 |
+| Ports 4 to 7 off | 21:00 |
+| Saved, restarted, and checks 1 to 5 read | By 21:07 |
+| USB-C adapter unplugged | 21:08 |
+| Both home internet cables back | By 21:10 |
+| Wi-Fi on | 21:12 |
+| Check 6 | 21:13 |
+| Provider's cable tested and put back, port 1 at 1000M | Between 21:17 and 21:27 |
+
+**Verification results.** Checks 1 to 5 were read after a restart.
+
+| # | Result |
+|---|---|
+| 1 | PASS. "Wrong password". The new password works. |
+| 2 | PASS. 1.00.015. |
+| 3 | PASS. Static, 10.90.90.90, mask 255.0.0.0. |
+| 4 | PASS. Both Disabled. |
+| 5 | PASS. No light on port 4. Green light on port 8. |
+| 6 | PASS. `curl` to github.com from the T470s on the home Wi-Fi: `200 OK`. |
+
+**What was read**
+
+| Item | Before | After |
+|---|---|---|
+| Firmware | 1.00.003 | 1.00.015 |
+| Boot PROM (start-up program) | 1.0.0 | 1.0.0 |
+| Password | Factory | New |
+| Address | Static, 10.90.90.90 | The same |
+| SNMP | Disabled | Disabled |
+| D-Link Discovery Protocol | Enabled | Disabled |
+| Ports 4 to 7 | Enabled | Disabled |
+| Ports 1, 2, 3 and 8 | Enabled | Enabled |
+| Link lights | Port 1 amber (10/100M), port 2 green (1000M) | The same at 21:10. Port 1 green (1000M) by 21:27, see departure 6 |
+
+- **The factory settings are confirmed.** The first login used the factory password. Before this, it was only an owner statement.
+- **The settings page does not need Java.** The release notes ask for it.
+- **The Boot PROM did not change.** The release notes list 1.0.1 with this firmware. It has no known effect here.
+
+**Firmware file**
+
+- Source: support.dlink.com, `DGS-1100-05V2_08V2_REVA_FIRMWARE_v1.00.015_HOTFIX.zip`. No hash from D-Link was found to compare with.
+- SHA256 of the zip: `5B60F41936248C4BF802D6FD3422468DE1D422ECB22687998466455B276055CB`
+- SHA256 of the `.bin` inside it: `07EAD6C9BF1975D4130ED2EC34F01F03340AA6731C6D7FC68C4A862E91F37B59`
+- The way back: `DGS-1100-08V2_REVA_FIRMWARE_v1.00.003.zip`, also from support.dlink.com. It is kept outside the repository until this change is closed. SHA256: `9B886D57D0B66E7921CB2E027592A339CF11161ED9D941D0A767105EB65F02A9`
+
+**Departures from the steps**
+
+1. P1: the firmware is not in D-Link's folder for the 08V2. It is in the folder for the 05V2, and covers both models. Response: continue.
+2. A2: Wi-Fi was judged to be off from the taskbar, and the adapter list was not read. At A4, two ping answers came from the laptop's old Wi-Fi address. Work stopped until the list showed Wi-Fi `Disconnected`, at 20:40. That was before the first login. Response: continue.
+3. A6: the zip had been unpacked twice, into two folders. The upgrade page shows only the file name, so it cannot be proven which copy was used. Both came from the same zip. Response: continue.
+4. A8: no change was needed. The address was already Static.
+5. Photos sent to the project chat show the MAC address and the serial number of the WAN switch and of the USB-C adapter. They are not in the repository.
+6. After A12, outside the steps: the owner moved the provider's cable from port 1 to the USB-C adapter on the T470s, and back. It linked at 1000M in both places. Before this, port 1 ran at 10/100M, for an unknown time. A poor contact in the plug is likely, but not proven. The home internet worked afterwards: a speed test at 21:27 gave 263 Mbps down and 281 Mbps up. During the test, the T470s was connected straight to the provider's line, without a router in front of it.
+7. The old firmware saved in A6 was deleted by mistake at about 21:35, when the Downloads folder was cleared. It was replaced at 21:36 with version 1.00.003 from D-Link. The file has the same size as the backup (766 KB). It replaces "the old firmware saved in A6" in 6.8.
+
+**For the Lab Asset Register:** the new state of the WAN switch, and the USB-C adapter: part number (FRU) 03X7456, serial ending 5CRS.
+
+**Evidence:** Privileged Access Log entry 11. Photos of the switch and its pages, held outside the repository. The phone's file names are one hour behind the times in this record. The times 21:08 and 21:12, the login with the new password, and the cable test in departure 6 are owner statements.
+
+**Part B — the router.** Written after the work.
 
 ### 6.11 Post-implementation review
 
-Written after the work.
+**Part A.** Added 2026-12-26.
+
+- **What went well:**
+  - The old firmware was saved before the upgrade.
+  - The name of the file was read on the page before the point of no return.
+  - The restart proved that the settings were saved.
+- **What changes next time:**
+  - "Offline" is checked with the adapter list, not with the taskbar.
+  - A downloaded file is unpacked once, into one folder.
+  - A backup is moved to its own folder at once, and not left in Downloads.
+  - The speed of each link is compared with what it should be, not only with the photo.
+
+**Part B and the whole change.** Written after the work.
 
 ## 7. Acceptance criteria
 
