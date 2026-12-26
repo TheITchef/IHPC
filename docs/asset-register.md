@@ -1,12 +1,12 @@
 # Lab Asset Register — lists every item in the lab, where it is, how it is connected, and the evidence for each fact.
 
-**Status:** Approved · **Version:** 1.3 · **Last updated:** 2026-12-25 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.4 · **Last updated:** 2026-12-26 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
 This register is the single list of what the lab holds. Each row is one item or one connection. Each fact carries an evidence code and the date it was verified, or says "unknown".
 
-Version 0.1 covered the power distribution, read on 2026-12-04. Version 0.2 added the rack, the rack elevation, the wall sockets, the lower PDU's bars, the peripherals, the KVM switch, the patch panel and the data cables that pass through it, read on 2026-12-11. Version 0.3 adds the U30 shelf contents, the spare disks, the WAN switch and the backup disk (owner answers and label photos, 2026-12-11 evening). It also adds the server network ports, the cables outside the patch panel, the console equipment and the lower PDU's outputs, read on 2026-12-18. Version 0.4 adds the three network devices, read by console later the same day (6.15). Version 0.5 adds the servers, read by screen and KVM that evening (6.16). Version 0.6 adds the T470s (6.12) and the spare cable bags (6.14). The items left as unknown, by owner decision, are listed in 6.17. Version 0.7 adds the PAW-01 virtual machine and the Ubuntu USB stick, updates the T470s, and stops tracking the rack's position in the room (6.2), and corrects the console cable colours (6.13). Version 0.8 adds what the Phase 1 tests of 2026-12-23 showed: the itc-uvy-ms01 LOM1 path (6.9, 6.10), the rtr01 WAN cable (6.11), the PAW-01 virtual machine and the WAN switch (6.12), and the itc-uvy-ms01 hardware (6.16). Version 1.0 is the first approved version. Version 1.1 records the reset of itc-uvy-dc01 and the memory layout of itc-uvy-ms01 (6.16). Version 1.2 records the corrected cabling of itc-uvy-esxi02 (CR-0009): 6.9, 6.10, 6.11, 6.14 and 6.16. Version 1.3 records the repair of itc-uvy-ms01 and itc-uvy-esxi01 (CR-0008): 6.5, 6.10 and 6.16.
+Version 0.1 covered the power distribution, read on 2026-12-04. Version 0.2 added the rack, the rack elevation, the wall sockets, the lower PDU's bars, the peripherals, the KVM switch, the patch panel and the data cables that pass through it, read on 2026-12-11. Version 0.3 adds the U30 shelf contents, the spare disks, the WAN switch and the backup disk (owner answers and label photos, 2026-12-11 evening). It also adds the server network ports, the cables outside the patch panel, the console equipment and the lower PDU's outputs, read on 2026-12-18. Version 0.4 adds the three network devices, read by console later the same day (6.15). Version 0.5 adds the servers, read by screen and KVM that evening (6.16). Version 0.6 adds the T470s (6.12) and the spare cable bags (6.14). The items left as unknown, by owner decision, are listed in 6.17. Version 0.7 adds the PAW-01 virtual machine and the Ubuntu USB stick, updates the T470s, and stops tracking the rack's position in the room (6.2), and corrects the console cable colours (6.13). Version 0.8 adds what the Phase 1 tests of 2026-12-23 showed: the itc-uvy-ms01 LOM1 path (6.9, 6.10), the rtr01 WAN cable (6.11), the PAW-01 virtual machine and the WAN switch (6.12), and the itc-uvy-ms01 hardware (6.16). Version 1.0 is the first approved version. Version 1.1 records the reset of itc-uvy-dc01 and the memory layout of itc-uvy-ms01 (6.16). Version 1.2 records the corrected cabling of itc-uvy-esxi02 (CR-0009): 6.9, 6.10, 6.11, 6.14 and 6.16. Version 1.3 records the repair of itc-uvy-ms01 and itc-uvy-esxi01 (CR-0008): 6.5, 6.10 and 6.16. Version 1.4 records the baseline of itc-uvy-esxi02 and itc-uvy-esxi01 (CR-0010): 6.7 and 6.16.
 
 ## 3. Scope
 
@@ -160,7 +160,7 @@ All peripherals sit on the retractable tray at U16–U17.
 | PC3 | itc-uvy-esxi01 | R | 2026-12-11 |
 | PC4 | itc-uvy-esxi02 | R | 2026-12-11 |
 | VGA OUT | Screen | R | 2026-12-11 |
-| USB (two ports) | Keyboard and mouse. Which plug is in which port: unknown | R | 2026-12-11 |
+| USB (two ports) | Keyboard and mouse. Which plug is in which port: unknown. The two plugs were swapped on 2026-12-26 (CR-0010) | R, S | 2026-12-26 |
 
 ### 6.8 Patch panel
 
@@ -299,19 +299,22 @@ All other switch ports are shut down by configuration.
 
 Hardware (CPU, memory, disk controllers, disks, BIOS and BMC firmware, operating system) is in the Rack Inventory Verification Run, 6.2, read on 2026-10-02. The owner states it is unchanged (S, 2026-12-11), except itc-uvy-ms01, see the note below the table. Network ports: 6.10. Power cords: 6.5.
 
-Read on 2026-12-18 by screen and KVM, look only. Nothing was saved. Lab Asset Survey Run 2026-12-18, Session 2. The itc-uvy-dc01 row was read again on 2026-12-25, after its reset (CR-0007).
+Read on 2026-12-18 by screen and KVM, look only. Nothing was saved. Lab Asset Survey Run 2026-12-18, Session 2. The itc-uvy-dc01 row was read again on 2026-12-25, after its reset (CR-0007). The itc-uvy-esxi01 and itc-uvy-esxi02 rows were read again on 2026-12-26, after their reset (CR-0010), except the power supplies.
 
 | Server | Power-recovery setting | Power supplies | BMC network | Evidence | Verified |
 |---|---|---|---|---|---|
 | itc-uvy-dc01 | Last (AC Power Recovery), read before the BIOS reset of 2026-12-25 and not read again | One supply, slot 2 empty (2026-10-02) | iDRAC8 Express, shares LOM1. **NIC disabled.** Factory defaults since 2026-12-25 (CR-0007): IPv4 static 192.168.0.120/24, gateway 192.168.0.1, DHCP off, no VLAN. Name `idrac-` and the service tag, ending MYQ2. DNS registration off. New password for `root` | R | 2026-12-25 |
-| itc-uvy-esxi01 | Last (AC Power Recovery) | Two. Both lights green with PDU-01 on | Not read. 2026-10-02: no address, default name | R | 2026-12-18 |
-| itc-uvy-esxi02 | Last (AC Power Recovery) | Two. Both lights green with PDU-01 on | iDRAC7, dedicated port, cabled since 2026-12-25 (6.10). Settings as read on 2026-12-18: NIC enabled. DHCP on. Unused static fields hold 10.0.10.4/24, gateway 10.0.10.1. Name `itc-uvy-idrac-prx-01`. Auto config domain name on. DNS registration off. Leftover from before IHPC | R | 2026-12-18 |
+| itc-uvy-esxi01 | Last (AC Power Recovery) | Two. Both lights green with PDU-01 on (2026-12-18) | iDRAC7 Enterprise, dedicated port. **NIC disabled** since 2026-12-26 (CR-0010). New password for `root`. Name `idrac-` and the service tag, ending L5Y1. Leftover from before IHPC, without effect while the NIC is disabled: DHCP on, unused static fields 10.0.10.3/24, gateway 10.0.10.1. IPv6, IPMI over LAN and VLAN off. DNS registration off | R | 2026-12-26 |
+| itc-uvy-esxi02 | Last (AC Power Recovery) | Two. Both lights green with PDU-01 on (2026-12-18) | iDRAC7 Enterprise, dedicated port, cabled since 2026-12-25 (6.10). **NIC disabled** since 2026-12-26 (CR-0010). New password for `root`. Name `itc-uvy-esxi02-idrac`. Leftover from before IHPC, without effect while the NIC is disabled: DHCP on, unused static fields 10.0.10.4/24, gateway 10.0.10.1, auto config domain name on. IPv6, IPMI over LAN and VLAN off. DNS registration off | R, S | 2026-12-26 |
 | itc-uvy-ms01 | Restore Last Power State (Automatic Power-On) | Two. Both lights green with PDU-01 on | Not read. 2026-10-02: dedicated port, no IPv4 address | R | 2026-12-18 |
 
 - **Last** means the server returns to the state it was in when power was cut: on if it was running, off if it was off.
 - **itc-uvy-ms01 was repaired on 2026-12-25 (CR-0008).** It has a new system battery, and the failed module in Processor 1, slot 12 is removed. It kept its clock and settings through about 6 minutes without power. The clock is set to Swedish time. The faults before the repair are in Phase 1 Validation Run 2026-12-23, Findings 1 and 3, and Phase 1 Internet Tests Run 2026-12-23, Finding 1.
 - itc-uvy-ms01 showed error 312 once, at the first start after the repair: no contact with the Smart Storage Battery, the battery pack of the disk controller. It did not return at the two starts after that. Cause: unknown (R, S, 2026-12-25).
 - itc-uvy-esxi01 has a new system battery since 2026-12-25 (CR-0008). No battery warning. The clock is set to Swedish time. The label on its front says `itc-uvy-esxi-01`. The name of the server is itc-uvy-esxi01 (R, L).
+- itc-uvy-esxi01 and itc-uvy-esxi02 BIOS: factory defaults since 2026-12-26 (CR-0010). Boot Mode is BIOS on both. It was UEFI on itc-uvy-esxi02 before the reset. Both clocks are set to Swedish time (R, S).
+- iDRAC user accounts other than `root` on itc-uvy-esxi01 and itc-uvy-esxi02: not read. The setup screen shows one user only. The list is read before itc-uvy-oob01 Gi0/1 or Gi0/2 is opened (CR-0010).
+- When PDU-01 was switched on at 23:42 on 2026-12-25, no server started by itself (S).
 - itc-uvy-esxi02 has an old label "PI-ESXI-50" on its back. It is not the name of this server (R, 2026-12-25).
 - itc-uvy-dc01 BIOS: factory defaults since 2026-12-25 (CR-0007). Boot Mode is BIOS. The clock is set to Swedish time.
 - itc-uvy-ms01 memory: **224 GB**, seven 32 GB modules, HP 752372-081, LRDIMM, 2133 MHz. Processor 1: slots 1, 4 and 9. Processor 2: slots 1, 4, 9 and 12. All other slots are empty. No memory error at start (R, L, 2026-12-25). The removed module is set aside for recycling and is not a spare (S, 2026-12-25).
@@ -349,4 +352,5 @@ These were not surveyed, by owner decision on 2026-12-18: low value, and no effe
 - **CR-0007 dc01 baseline** (`docs/changes/CR-0007-dc01-baseline.md`) — the reset of itc-uvy-dc01, and the memory layout and error codes of itc-uvy-ms01.
 - **CR-0008 ms01 and esxi01 repair** (`docs/changes/CR-0008-ms01-esxi01-repair.md`) — the new batteries, the removed memory module and the cable tags.
 - **CR-0009 esxi02 cabling** (`docs/changes/CR-0009-esxi02-cabling.md`) — the two corrected data paths and the removed cable.
+- **CR-0010 esxi02 and esxi01 baseline** (`docs/changes/CR-0010-esxi-hosts-baseline.md`) — the BIOS reset and the iDRAC settings of both servers.
 - **Documentation Standard** — type Register.
