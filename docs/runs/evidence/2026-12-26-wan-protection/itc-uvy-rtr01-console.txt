@@ -1,0 +1,276 @@
+! itc-uvy-rtr01 — console session for CR-0013 Part B, 2026-12-26, 22:08 to 22:39
+! Path: console, USB-to-RJ45 cable (cable 2), directly into the T470s. Privileged Access Log entry 12.
+! Sanitised per Documentation Standard, Rule 7. <REMOVED> is the public address of Gi8, the provider's gateway, or the Client-ID, which holds a MAC address.
+! Empty lines and empty prompt lines cut. Long commands that the window had cut are written in full. Times in the headings are Swedish time (UTC+1), from the owner's chat messages.
+! Device clock: UTC and about 18 minutes slow. Not synchronised.
+! The full running configuration (B11) is in configs/network/itc-uvy-rtr01-running-config.txt.
+
+! ===== B2: before state, WAN cable out (22:11) =====
+itc-uvy-rtr01#show archive config differences nvram:startup-config system:running-config
+!Contextual Config Diffs:
+line con 0
+ +length 0
+itc-uvy-rtr01#show ip int brief
+Interface                  IP-Address      OK? Method Status                Protocol
+Async3                     unassigned      YES unset  down                  down
+BRI0                       unassigned      YES NVRAM  administratively down down
+BRI0:1                     unassigned      YES unset  administratively down down
+BRI0:2                     unassigned      YES unset  administratively down down
+FastEthernet0              unassigned      YES NVRAM  administratively down down
+GigabitEthernet0           unassigned      YES unset  administratively down down
+GigabitEthernet1           unassigned      YES unset  administratively down down
+GigabitEthernet2           unassigned      YES unset  administratively down down
+GigabitEthernet3           unassigned      YES unset  administratively down down
+GigabitEthernet4           unassigned      YES unset  administratively down down
+GigabitEthernet5           unassigned      YES unset  administratively down down
+GigabitEthernet6           unassigned      YES unset  administratively down down
+GigabitEthernet7           unassigned      YES unset  up                    up
+GigabitEthernet8           unassigned      YES NVRAM  down                  down
+NVI0                       unassigned      YES unset  administratively down down
+Vlan1                      unassigned      YES unset  down                  down
+Vlan30                     10.30.0.2       YES NVRAM  up                    up
+
+! ===== B3: rule entered, not saved (22:12) =====
+! The lines of CR-0013, 6.7, were pasted in one block. Every line was accepted, with no error.
+*Dec 26 20:54:30.107: %SYS-5-CONFIG_I: Configured from console by console
+
+! ===== B4: zone pairs (22:14) =====
+itc-uvy-rtr01#show zone-pair security
+Zone-pair name IN-OUT
+    Source-Zone INSIDE  Destination-Zone OUTSIDE
+    service-policy INSIDE-TO-OUTSIDE
+Zone-pair name OUT-SELF
+    Source-Zone OUTSIDE  Destination-Zone self
+    service-policy OUTSIDE-TO-ROUTER
+Zone-pair name SELF-OUT
+    Source-Zone self  Destination-Zone OUTSIDE
+    service-policy ROUTER-TO-OUTSIDE
+
+! ===== Added check after B4, WAN cable still out (22:15) =====
+itc-uvy-rtr01#show archive config differences nvram:startup-config system:running-config
+!Contextual Config Diffs:
++class-map type inspect match-all DHCP-REPLY
+ +match access-group name DHCP-IN
++class-map type inspect match-all DHCP-REQUEST
+ +match access-group name DHCP-OUT
++class-map type inspect match-any ROUTER-OUT
+ +match protocol tcp
+ +match protocol udp
+ +match protocol icmp
++policy-map type inspect OUTSIDE-TO-ROUTER
+ +class type inspect DHCP-REPLY
+  +pass
+ +class class-default
+  +drop
++policy-map type inspect ROUTER-TO-OUTSIDE
+ +class type inspect DHCP-REQUEST
+  +pass
+ +class type inspect ROUTER-OUT
+  +inspect
+ +class class-default
+  +drop
++zone-pair security OUT-SELF source OUTSIDE destination self
+ +service-policy type inspect OUTSIDE-TO-ROUTER
++zone-pair security SELF-OUT source self destination OUTSIDE
+ +service-policy type inspect ROUTER-TO-OUTSIDE
++ip access-list extended DHCP-IN
+ +permit udp any eq bootps any eq bootpc
++ip access-list extended DHCP-OUT
+ +permit udp any eq bootpc any eq bootps
+
+! ===== B6: WAN cable in since 22:17 (22:19) =====
+itc-uvy-rtr01#show ip interface brief
+Interface                  IP-Address      OK? Method Status                Protocol
+Async3                     unassigned      YES unset  down                  down
+BRI0                       unassigned      YES NVRAM  administratively down down
+BRI0:1                     unassigned      YES unset  administratively down down
+BRI0:2                     unassigned      YES unset  administratively down down
+FastEthernet0              unassigned      YES NVRAM  administratively down down
+GigabitEthernet0           unassigned      YES unset  administratively down down
+GigabitEthernet1           unassigned      YES unset  administratively down down
+GigabitEthernet2           unassigned      YES unset  administratively down down
+GigabitEthernet3           unassigned      YES unset  administratively down down
+GigabitEthernet4           unassigned      YES unset  administratively down down
+GigabitEthernet5           unassigned      YES unset  administratively down down
+GigabitEthernet6           unassigned      YES unset  administratively down down
+GigabitEthernet7           unassigned      YES unset  up                    up
+GigabitEthernet8           <REMOVED>       YES DHCP   up                    up
+NVI0                       unassigned      YES unset  administratively down down
+Vlan1                      unassigned      YES unset  down                  down
+Vlan30                     10.30.0.2       YES NVRAM  up                    up
+
+! ===== B7: release and renew (22:20 to 22:22) =====
+itc-uvy-rtr01#release dhcp GigabitEthernet8
+(no output)
+itc-uvy-rtr01#renew dhcp GigabitEthernet8
+Not in Bound state.
+*Dec 26 21:03:04.835: %DHCP-6-ADDRESS_ASSIGN: Interface GigabitEthernet8 assigned DHCP address <REMOVED>, mask 255.255.248.0, hostname itc-uvy-rtr01
+(a different address from the one in B6)
+itc-uvy-rtr01#renew dhcp GigabitEthernet8
+(no output)
+itc-uvy-rtr01#show dhcp lease
+Temp IP addr: <REMOVED>  for peer on Interface: GigabitEthernet8
+Temp  sub net mask: 255.255.248.0
+   DHCP Lease server: 172.21.249.175, state: 5 Bound
+   DHCP transaction id: 8A7
+   Lease: 3600 secs,  Renewal: 1800 secs,  Rebind: 2400 secs
+Temp default-gateway addr: <REMOVED>
+   Next timer fires after: 00:29:44
+   Retry count: 0   Client-ID: <REMOVED>
+   Client-ID hex dump: <REMOVED>
+
+! ===== B8 (22:22) =====
+itc-uvy-rtr01#ping 8.8.8.8
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 8.8.8.8, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/2/4 ms
+
+! ===== B9: before the scan (22:23) =====
+itc-uvy-rtr01#show policy-map type inspect zone-pair OUT-SELF
+policy exists on zp OUT-SELF
+  Zone-pair: OUT-SELF
+  Service-policy inspect : OUTSIDE-TO-ROUTER
+    Class-map: DHCP-REPLY (match-all)
+      Match: access-group name DHCP-IN
+      Pass
+        5 packets, 1595 bytes
+    Class-map: class-default (match-any)
+      Match: any
+      Drop
+        213 packets, 28241 bytes
+
+! ===== B9: the scan, from a phone on mobile data (finished by 22:34) =====
+! PortDroid on the Poco X8s. Ports 1-2000, reachability check off. Result: OPEN 0, CLOSED 2000.
+! The app counts blocked ports as closed. A first try with the reachability check on stopped with "Host unreachable".
+
+! ===== B9: after the scan (22:34) =====
+itc-uvy-rtr01#show policy-map type inspect zone-pair OUT-SELF
+policy exists on zp OUT-SELF
+  Zone-pair: OUT-SELF
+  Service-policy inspect : OUTSIDE-TO-ROUTER
+    Class-map: DHCP-REPLY (match-all)
+      Match: access-group name DHCP-IN
+      Pass
+        5 packets, 1595 bytes
+    Class-map: class-default (match-any)
+      Match: any
+      Drop
+        6287 packets, 267046 bytes
+
+! ===== B10: WAN cable out since 22:35 (22:36) =====
+itc-uvy-rtr01#show archive config differences nvram:startup-config system:running-config
+!Contextual Config Diffs:
++class-map type inspect match-all DHCP-REPLY
+ +match access-group name DHCP-IN
++class-map type inspect match-all DHCP-REQUEST
+ +match access-group name DHCP-OUT
++class-map type inspect match-any ROUTER-OUT
+ +match protocol tcp
+ +match protocol udp
+ +match protocol icmp
++policy-map type inspect OUTSIDE-TO-ROUTER
+ +class type inspect DHCP-REPLY
+  +pass
+ +class class-default
+  +drop
++policy-map type inspect ROUTER-TO-OUTSIDE
+ +class type inspect DHCP-REQUEST
+  +pass
+ +class type inspect ROUTER-OUT
+  +inspect
+ +class class-default
+  +drop
++zone-pair security OUT-SELF source OUTSIDE destination self
+ +service-policy type inspect OUTSIDE-TO-ROUTER
++zone-pair security SELF-OUT source self destination OUTSIDE
+ +service-policy type inspect ROUTER-TO-OUTSIDE
++ip access-list extended DHCP-IN
+ +permit udp any eq bootps any eq bootpc
++ip access-list extended DHCP-OUT
+ +permit udp any eq bootpc any eq bootps
+
+! ===== B11: save, and compare again (22:36 and 22:37) =====
+itc-uvy-rtr01#copy running-config startup-config
+Destination filename [startup-config]?
+Building configuration...
+[OK]
+itc-uvy-rtr01#show archive config differences nvram:startup-config system:running-config
+!Contextual Config Diffs:
+!No changes were found
+
+! ===== B12: log before power-off (22:39) =====
+itc-uvy-rtr01#show logging
+Syslog logging: enabled (0 messages dropped, 3 messages rate-limited, 0 flushes, 0 overruns, xml disabled, filtering disabled)
+No Active Message Discriminator.
+No Inactive Message Discriminator.
+    Console logging: level debugging, 52 messages logged, xml disabled,
+                     filtering disabled
+    Monitor logging: level debugging, 0 messages logged, xml disabled,
+                     filtering disabled
+    Buffer logging:  level debugging, 52 messages logged, xml disabled,
+                    filtering disabled
+    Exception Logging: size (8192 bytes)
+    Count and timestamp logging messages: disabled
+    Persistent logging: disabled
+No active filter modules.
+    Trap logging: level informational, 57 message lines logged
+        Logging Source-Interface:       VRF Name:
+Log Buffer (8192 bytes):
+*Jan  2 00:00:00.995: %IOS_LICENSE_IMAGE_APPLICATION-6-LICENSE_LEVEL: Module name = c800 Next reboot level = advipservices and License = advipservices
+*Dec 26 20:48:51.723: %VPN_HW-6-INFO_LOC: Crypto engine: onboard 0  State changed to: Initialized
+*Dec 26 20:48:51.723: %VPN_HW-6-INFO_LOC: Crypto engine: onboard 0  State changed to: Enabled
+*Dec 26 20:49:01.523: %CTS-6-ENV_DATA_START_STATE: Environment Data Download in start state
+*Dec 26 20:49:06.503: %LINEPROTO-5-UPDOWN: Line protocol on Interface VoIP-Null0, changed state to up
+*Dec 26 20:49:06.503: %LINEPROTO-5-UPDOWN: Line protocol on Interface BRI0, changed state to down
+*Dec 26 20:49:06.503: %LINEPROTO-5-UPDOWN: Line protocol on Interface BRI0:1, changed state to down
+*Dec 26 20:49:06.503: %LINEPROTO-5-UPDOWN: Line protocol on Interface BRI0:2, changed state to down
+*Dec 26 20:49:06.503: %LINK-3-UPDOWN: Interface GigabitEthernet8, changed state to up
+*Dec 26 20:49:06.503: %LINK-3-UPDOWN: Interface FastEthernet0, changed state to up
+*Dec 26 20:49:07.079: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan1, changed state to down
+*Dec 26 20:49:07.503: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet8, changed state to down
+*Dec 26 20:49:07.503: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0, changed state to up
+*Dec 26 20:49:09.311: %LINK-3-UPDOWN: Interface GigabitEthernet8, changed state to down
+*Dec 26 20:49:09.503: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0, changed state to down
+*Dec 26 20:49:10.503: %LINK-3-UPDOWN: Interface FastEthernet0, changed state to down
+*Dec 26 20:49:16.903: %LINK-5-CHANGED: Interface BRI0, changed state to administratively down
+*Dec 26 20:49:17.823: %LINEPROTO-5-UPDOWN: Line protocol on Interface NVI0, changed state to up
+*Dec 26 20:49:17.831: %SYS-5-CONFIG_I: Configured from memory by console
+*Dec 26 20:49:18.803: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan30, changed state to down
+*Dec 26 20:49:18.807: %LINK-5-CHANGED: Interface FastEthernet0, changed state to administratively down
+*Dec 26 20:49:18.807: %LINK-5-CHANGED: Interface GigabitEthernet0, changed state to administratively down
+*Dec 26 20:49:18.807: %LINK-5-CHANGED: Interface GigabitEthernet1, changed state to administratively down
+*Dec 26 20:49:18.807: %LINK-5-CHANGED: Interface GigabitEthernet2, changed state to administratively down
+*Dec 26 20:49:18.807: %LINK-5-CHANGED: Interface GigabitEthernet3, changed state to administratively down
+*Dec 26 20:49:18.807: %LINK-5-CHANGED: Interface GigabitEthernet4, changed state to administratively down
+*Dec 26 20:49:18.807: %LINK-5-CHANGED: Interface GigabitEthernet5, changed state to administratively down
+*Dec 26 20:49:18.807: %LINK-5-CHANGED: Interface GigabitEthernet6, changed state to administratively down
+*Dec 26 20:49:19.847: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0, changed state to down
+*Dec 26 20:49:19.847: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1, changed state to down
+*Dec 26 20:49:19.847: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet2, changed state to down
+*Dec 26 20:49:19.847: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet3, changed state to down
+*Dec 26 20:49:19.847: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet4, changed state to down
+*Dec 26 20:49:19.847: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet5, changed state to down
+*Dec 26 20:49:19.847: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet6, changed state to down
+*Dec 26 20:49:19.847: %LINK-5-CHANGED: Interface NVI0, changed state to administratively down
+*Dec 26 20:49:20.995: %LINEPROTO-5-UPDOWN: Line protocol on Interface NVI0, changed state to down
+*Dec 26 20:49:21.207: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet7, changed state to down
+*Dec 26 20:49:22.423: %SYS-5-RESTART: System restarted --
+Cisco IOS Software, C800 Software (C800-UNIVERSALK9-M), Version 15.4(3)M3, RELEASE SOFTWARE (fc2)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2015 by Cisco Systems, Inc.
+Compiled Fri 05-Jun-15 16:04 by prod_rel_team
+*Dec 26 20:49:23.623: %CRYPTO-6-ISAKMP_ON_OFF: ISAKMP is OFF
+*Dec 26 20:49:23.623: %CRYPTO-6-GDOI_ON_OFF: GDOI is OFF
+*Dec 26 20:49:26.299: %SYS-3-CPUHOG: Task is running for (2000)msecs, more than (2000)msecs (0/0),process = STILE PERIODIC TASK.
+-Traceback= 0x8B217C4z 0x8B233D4z 0x8B0ABB4z 0x8B09300z 0x8AFA938z 0x8AFACE0z 0x8AE58E8z 0x8AE4C14z 0x8AE4C9Cz 0x8AFAEA8z 0x5DD0600z 0x5DB7520z
+*Dec 26 20:52:21.607: %LINK-3-UPDOWN: Interface GigabitEthernet7, changed state to up
+*Dec 26 20:52:22.607: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet7, changed state to up
+*Dec 26 20:52:50.623: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan30, changed state to up
+*Dec 26 20:54:30.107: %SYS-5-CONFIG_I: Configured from console by console
+*Dec 26 20:59:34.423: %LINK-3-UPDOWN: Interface GigabitEthernet8, changed state to up
+*Dec 26 20:59:35.423: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet8, changed state to up
+*Dec 26 20:59:47.459: %DHCP-6-ADDRESS_ASSIGN: Interface GigabitEthernet8 assigned DHCP address <REMOVED>, mask 255.255.248.0, hostname itc-uvy-rtr01
+*Dec 26 21:03:04.835: %DHCP-6-ADDRESS_ASSIGN: Interface GigabitEthernet8 assigned DHCP address <REMOVED>, mask 255.255.248.0, hostname itc-uvy-rtr01
+*Dec 26 21:17:43.423: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet8, changed state to down
+*Dec 26 21:17:44.423: %LINK-3-UPDOWN: Interface GigabitEthernet8, changed state to down

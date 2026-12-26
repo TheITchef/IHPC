@@ -1,6 +1,6 @@
 # CR-0013 WAN protection — plans and records the protection of the router and the WAN switch against the internet.
 
-**Status:** Approved · **Version:** 1.1 · **Last updated:** 2026-12-26 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.2 · **Last updated:** 2026-12-26 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -238,9 +238,11 @@ end
 
 ### 6.10 Outcome
 
+**Result: completed.** The WAN switch and the router are protected as planned. All 11 checks passed. The documents in part 5 are corrected before the card closes.
+
 **Part A — the WAN switch.** Added 2026-12-26.
 
-**Result of Part A: completed.** The WAN switch has new firmware and a new password, and what is not needed is off. Checks 1 to 6 passed. The home internet works. Part B, the router, is not done, so this change is still open.
+**Result of Part A: completed.** The WAN switch has new firmware and a new password, and what is not needed is off. Checks 1 to 6 passed. The home internet works.
 
 | Item | Time (2026-12-26) |
 |---|---|
@@ -260,7 +262,7 @@ end
 | Both home internet cables back | By 21:10 |
 | Wi-Fi on | 21:12 |
 | Check 6 | 21:13 |
-| Provider's cable tested and put back, port 1 at 1000M | Between 21:17 and 21:27 |
+| Port 1 at 1000M, see "Port 1 speed" | By 21:27 |
 
 **Verification results.** Checks 1 to 5 were read after a restart.
 
@@ -285,7 +287,7 @@ end
 | D-Link Discovery Protocol | Enabled | Disabled |
 | Ports 4 to 7 | Enabled | Disabled |
 | Ports 1, 2, 3 and 8 | Enabled | Enabled |
-| Link lights | Port 1 amber (10/100M), port 2 green (1000M) | The same at 21:10. Port 1 green (1000M) by 21:27, see departure 6 |
+| Link lights | Port 1 amber (10/100M), port 2 green (1000M) | The same at 21:10. Port 1 green (1000M) by 21:27, see "Port 1 speed" |
 
 - **The factory settings are confirmed.** The first login used the factory password. Before this, it was only an owner statement.
 - **The settings page does not need Java.** The release notes ask for it.
@@ -305,14 +307,69 @@ end
 3. A6: the zip had been unpacked twice, into two folders. The upgrade page shows only the file name, so it cannot be proven which copy was used. Both came from the same zip. Response: continue.
 4. A8: no change was needed. The address was already Static.
 5. Photos sent to the project chat show the MAC address and the serial number of the WAN switch and of the USB-C adapter. They are not in the repository.
-6. After A12, outside the steps: the owner moved the provider's cable from port 1 to the USB-C adapter on the T470s, and back. It linked at 1000M in both places. Before this, port 1 ran at 10/100M, for an unknown time. A poor contact in the plug is likely, but not proven. The home internet worked afterwards: a speed test at 21:27 gave 263 Mbps down and 281 Mbps up. During the test, the T470s was connected straight to the provider's line, without a router in front of it.
-7. The old firmware saved in A6 was deleted by mistake at about 21:35, when the Downloads folder was cleared. It was replaced at 21:36 with version 1.00.003 from D-Link. The file has the same size as the backup (766 KB). It replaces "the old firmware saved in A6" in 6.8.
+6. The old firmware saved in A6 was deleted by mistake at about 21:35, when the Downloads folder was cleared. It was replaced at 21:36 with version 1.00.003 from D-Link. The file has the same size as the backup (766 KB). It replaces "the old firmware saved in A6" in 6.8.
+
+**Port 1 speed.** Port 1 ran at 10/100M before, for an unknown time. After the owner unplugged the provider's cable and plugged it in again, it ran at 1000M. A poor contact in the plug is likely, but not proven. This was a private test of the home line, not part of this change.
 
 **For the Lab Asset Register:** the new state of the WAN switch, and the USB-C adapter: part number (FRU) 03X7456, serial ending 5CRS.
 
-**Evidence:** Privileged Access Log entry 11. Photos of the switch and its pages, held outside the repository. The phone's file names are one hour behind the times in this record. The times 21:08 and 21:12, the login with the new password, and the cable test in departure 6 are owner statements.
+**Evidence:** Privileged Access Log entry 11. Photos of the switch and its pages, held outside the repository. The phone's file names are one hour behind the times in this record. The times 21:08 and 21:12, the login with the new password, and the port 1 speed at 21:27 are owner statements.
 
-**Part B — the router.** Written after the work.
+**Part B — the router.** Added 2026-12-26.
+
+**Result of Part B: completed.** The router now drops traffic from the internet to itself, except DHCP answers and replies to its own traffic. Checks 7 to 11 passed, and the rule is saved.
+
+| Item | Time (2026-12-26) |
+|---|---|
+| Part B approved, with the additions below | 22:02 |
+| T470s on the phone hotspot | 22:03 |
+| PDU-01 on | 22:04 |
+| Console cable connected | 22:08 |
+| Before state read (B2) | 22:11 |
+| Rule entered, not saved (B3) | 22:12 |
+| Rule checked line by line | 22:15 |
+| Owner's go for the WAN cable | 22:15 |
+| WAN cable connected (B5) | 22:17 |
+| Address received (B6), renewed (B7), ping (B8) | 22:19, 22:22, 22:22 |
+| Scan finished, counter read (B9) | 22:34 |
+| WAN cable out at both ends (B10) | 22:35 |
+| Rule saved (B11) | 22:36 |
+| Console cable out | 22:39 |
+| PDU-01 off | 22:40 |
+
+The times are those of the owner's chat messages. The router's log gives the same length for the WAN window: 18 minutes and 10 seconds. The router's own clock is about 18 minutes slow.
+
+**Verification results**
+
+| # | Result |
+|---|---|
+| 7 | PASS. An address on the first request, 13 seconds after the link came up. A new one after the release. The lease (60 minutes) was then renewed on request. |
+| 8 | PASS. 5 of 5 replies. |
+| 9 | PASS. 2,000 TCP ports scanned from mobile data, 0 open. Dropped packets: 213 before the scan, 6,287 after it. |
+| 10 | PASS. "No changes were found". |
+| 11 | PASS. No cable in either (owner statement). |
+
+**What check 9 shows.** The counter rose by 6,074, about three packets for each scanned port. Unasked traffic from others was about 35 packets a minute, so it explains only a small part. The rule did the blocking. Earlier tests could only show that no service answered (CR-0006).
+
+**What is not shown.** UDP and the TCP ports above 2000 were not scanned. The rule drops them in the same way. Server traffic through the router was not tested (6.4).
+
+**Decisions made by the owner before the start.** They change the approved steps.
+
+1. The comparison from B2 is also run after B4, before the cable goes in.
+2. If the router is restarted, the question to save is answered with no. It was not needed.
+3. Output is pasted into the private project chat as it is. The public address is removed before anything goes into the repository. This replaces the rule in 6.7. The mark in the files is `<REMOVED>` (Documentation Standard, Rule 7).
+4. The times are taken from the chat messages.
+5. The 30 minutes, the single connection and the number 1,000 are guides, not limits. All three were met anyway.
+6. A loss of the home internet in B5 is discussed first. It is not a STOP. It did not happen.
+
+**Departures from the steps**
+
+1. B7: the first `renew` was refused with "Not in Bound state", because the address had just been released. The router asked for a new address by itself. The command was then repeated, and the lease was read with `show dhcp lease`. Response: continue.
+2. B9: no website was opened on the phone. The project chat ran through the same mobile connection. Response: continue.
+3. B9: the first scan stopped at once with "Host unreachable". The app checks first if the host answers, and the rule blocks that check. The scan was repeated without it. Response: continue.
+4. B12: `show logging` was also read before the power was switched off. It only reads.
+
+**Evidence:** `configs/network/itc-uvy-rtr01-running-config.txt`, `docs/runs/evidence/2026-12-26-wan-protection/` and Privileged Access Log entry 12.
 
 ### 6.11 Post-implementation review
 
@@ -328,7 +385,18 @@ end
   - A backup is moved to its own folder at once, and not left in Downloads.
   - The speed of each link is compared with what it should be, not only with the photo.
 
-**Part B and the whole change.** Written after the work.
+**Part B and the whole change.** Added 2026-12-26.
+
+- **Did it achieve its reason?** Yes. Both devices at the internet edge are protected, so itc-uvy-dc01 can go online when its build needs it.
+- **What went well:**
+  - Every line of the rule was checked before the cable went in.
+  - The scan and the drop counter together proved the block. One without the other would not.
+  - The steps were given one at a time, with one confirmation each.
+- **What changes next time:**
+  - A limit in a plan says if it is technical or only chosen. Chosen limits are shown to the owner at plan review.
+  - A plan that releases an address does not renew it straight away. It waits for the new address first.
+  - A port scan of a protected device is run without the app's reachability check.
+- **What is left:** traffic from a server through the router is checked when itc-uvy-dc01 first goes online (6.4). Other hardening is on the card "Network device hardening".
 
 ## 7. Acceptance criteria
 
