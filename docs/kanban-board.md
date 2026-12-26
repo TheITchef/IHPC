@@ -52,6 +52,7 @@ kanban-plugin: board
     - rtr01: a rule for internet traffic to the router itself.
     - D-Link WAN switch: a new password, and a check of the firmware. The home internet runs through it (ports 1 and 2).
     - Done when: both are changed under a change record and tested, and the home internet works.
+    - Handover 2026-12-26: CR-0013 is approved (1.0), PR #53, branch `feature/wan-protection-plan`, commit c86ffef. Merge only after the work. No device touched yet. Next: Part A, the D-Link, from step P1. Open: server traffic past the new router rule is not tested here, check it when dc01 first goes online.
 
 
 
