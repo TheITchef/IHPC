@@ -1,6 +1,6 @@
 # CR-0011 ms01 baseline — plans and records a known, clean state for the HPE server.
 
-**Status:** Approved · **Version:** 1.0 · **Last updated:** 2026-12-26 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.1 · **Last updated:** 2026-12-26 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -110,13 +110,13 @@ No service stops working.
 
 ### 6.7 Verification
 
-| # | Check | Expected |
-|---|---|---|
-| 1 | iLO users | Only `Administrator` |
-| 2 | iLO network adapter | OFF |
-| 3 | iLO name | `itc-uvy-ms01-ilo` |
-| 4 | Time Format | Local Time |
-| 5 | Date and time | Correct within 2 minutes |
+| # | Check | Expected | Result |
+|---|---|---|---|
+| 1 | iLO users | Only `Administrator` | PASS |
+| 2 | iLO network adapter | OFF | PASS |
+| 3 | iLO name | `itc-uvy-ms01-ilo` | Not verified |
+| 4 | Time Format | Local Time | PASS |
+| 5 | Date and time | Correct within 2 minutes | PASS |
 
 The first normal start afterwards shows whether the clock holds. No waiting test is done. A wrong clock then becomes a new card.
 
@@ -126,11 +126,87 @@ Before itc-uvy-oob01 Gi0/3 is opened, the iLO network adapter setting is read on
 
 ### 6.8 Outcome
 
-*Added after the work.*
+Added 2026-12-26.
+
+**Result: completed.** The BIOS of itc-uvy-ms01 is at its manufacturing defaults, and its clock is right and set to Local Time. The iLO has one user, a new password and no network access. The iLO was not reset to factory defaults, and no switch port was opened. Four of the five checks passed. Check 3, the iLO name, could not be read.
+
+| Item | Time (2026-12-26) |
+|---|---|
+| Plan approved (comment on PR #50, commit dcdfc06) | 01:38 |
+| PDU-01 on | 01:40 |
+| itc-uvy-esxi01 and itc-uvy-esxi02, which had started by themselves, switched off | By 01:42 |
+| itc-uvy-ms01: System Utilities open | 01:46 |
+| BIOS reset saved (point of no return) | 01:57 |
+| System Utilities open again | By 02:01 |
+| Old iLO user deleted | By 02:04 |
+| New iLO password saved | 02:07 |
+| iLO name and network setting saved | 02:10 |
+| Clock set to Local Time | 02:13 |
+| Restarted, System Utilities open | By 02:16 |
+| Checks read | 02:17 to 02:20 |
+| itc-uvy-ms01 off | 02:21 |
+| PDU-01 off | 02:22 |
+
+**Verification results**, read after a restart
+
+| # | Result |
+|---|---|
+| 1 | PASS. Only `Administrator`. |
+| 2 | PASS. OFF. |
+| 3 | **Not verified.** The page hides the name while the adapter is OFF. The right name was on the screen before the adapter was set to OFF and saved. That does not prove that the name was saved. |
+| 4 | PASS. Local Time. |
+| 5 | PASS. 33 seconds behind. |
+
+**What was read**
+
+| Item | Before | After |
+|---|---|---|
+| Clock | 23 seconds behind, the same as at 22:00 on 2026-12-25 | 33 seconds behind |
+| Time Format, Time Zone | UTC, UTC-00:00 | Local Time, unspecified |
+| Boot Mode | UEFI | UEFI |
+| UEFI boot order | USB, disk, LOM1 network boot (IPv4, IPv6) | The same |
+| Automatic Power-On | Restore Last Power State | Restore Last Power State |
+| Secure Boot | Disabled | Not read again |
+| iLO users | `Administrator` and `itchef-admin` | `Administrator` |
+| iLO name | `itc-uvy-ms-01` | Check 3 |
+| iLO network | On, DHCP on, no IPv4 address | OFF |
+
+- **Error 312 did not come back** at any of the three starts. Its cause is still not known.
+- **The server has no TPM** (a security chip that disk encryption normally uses). This was not known before.
+- After the reset the server showed message 269: the defaults were restored on the user's request. This is expected.
+- iLO Advanced was still ticked on the start-up screen after the BIOS reset.
+- The boot list held only standard entries, before and after. There were no old entries to delete.
+- `itchef-admin` was an old account of the owner.
+- itc-uvy-esxi01 and itc-uvy-esxi02 started by themselves when PDU-01 was switched on. Both had been switched off before the power was cut, and both are set to Last. They should have stayed off, as they did at 23:42 on 2026-12-25. The cause is not known.
+
+**Departures from the steps**
+
+1. Step 2: photos were taken of the start-up, clock, boot, security, power-on, serial console, asset and advanced pages. For the other BIOS pages it is not confirmed. The round was stopped because it had little value: the settings had already gone to their defaults on 2026-12-25, when the battery was changed. Response: continue.
+2. Step 2: of the iLO pages, only Network Options was photographed before the reset. The user list was photographed in step 4, before anything was deleted. The licence key was not looked for.
+3. Step 6: the Time Zone was first set to UTC+01:00, with Time Format still on UTC. The clock chip would then have held UTC, and Windows would have started one hour behind. This was seen in a photo and corrected before the restart.
+4. Check 3 cannot be read in the state this change ends in. This is a fault in the plan. Response: continue, and leave the adapter OFF.
+5. Photos were also sent to the project chat. Some show the iLO's MAC address and its IPv6 address. Neither is in the repository.
+
+**Evidence:** photos of the screens, held outside the repository. The phone's file names are one hour behind the times in this record. These have no photo and are owner statements: the approval comment, how the servers started, the password, that no error appeared at the last start, that the name was hidden once the adapter was OFF, and the times of PDU-01 and the switch-offs.
 
 ### 6.9 Post-implementation review
 
-*Added after the work.*
+Added 2026-12-26.
+
+- **Did it achieve its reason?** Yes. itc-uvy-ms01 starts from a known baseline. It was the last of the four servers.
+- **What went well:**
+  - The plan named the exact BIOS reset. The menu has two, with almost the same name.
+  - The list of users was read before one was deleted.
+  - A photo before saving showed the wrong Time Format.
+- **What changes next time:**
+  - A check is only planned if the final state can show it. A name is saved and read back first, and the network is turned off after that.
+  - Before a reset, only the pages that matter for the way back are photographed.
+- **Still open, before itc-uvy-oob01 Gi0/3 is opened:**
+  - Read the network adapter setting once more.
+  - Read the iLO name.
+  - Test the new password.
+  - Read the permissions of `Administrator`. They were not looked at.
+- **For the build of this server:** plan disk encryption without a TPM, and decide on Secure Boot.
 
 ## 7. Acceptance criteria
 
