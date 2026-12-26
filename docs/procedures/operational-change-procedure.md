@@ -1,6 +1,6 @@
 # Operational Change Procedure — defines how changes to the lab's hardware and configuration are planned, approved, made and recorded.
 
-**Status:** Approved · **Version:** 1.2 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.3 · **Last updated:** 2026-12-26 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -9,6 +9,8 @@ This procedure governs every change to the lab itself: its devices, cabling, pow
 The procedure follows ITIL 4 change enablement (the industry's standard practice for IT change), scaled to a single operator. Where a company relies on a second person to approve a change, this procedure relies on a written plan reviewed before any work starts.
 
 **Version 1.2** makes SC-01 an active standard change (6.6), and states what happens in an emergency now that there is no second workstation (6.7).
+
+**Version 1.3** updates one card name in 6.7. No rule has changed.
 
 ## 3. Scope
 
@@ -150,7 +152,7 @@ An emergency change is allowed only at priority P1 (6.3).
 - Make the smallest change that stops the harm. Anything more waits for a normal change.
 - Write the full change record within 24 hours, including the Post-implementation review. The review states why the change could not wait.
 
-**No break-glass workstation.** The lab has one workstation, the T470s that PAW-01 runs on. If it cannot be used in an emergency, the harm is stopped by hand: a cable is unplugged, or the device is powered off (see Containment, 6.3). Nothing in the lab has to stay online, so this is always possible. A change to a device's configuration waits until a working computer is available. This is an accepted risk. Finding a real break-glass workstation is tracked by the board card "Privileged Access Log 1.1 — break-glass from another workstation".
+**No break-glass workstation.** The lab has one workstation, the T470s that PAW-01 runs on. If it cannot be used in an emergency, the harm is stopped by hand: a cable is unplugged, or the device is powered off (see Containment, 6.3). Nothing in the lab has to stay online, so this is always possible. A change to a device's configuration waits until a working computer is available. This is an accepted risk. Finding a real break-glass workstation is tracked by the board card "T470s hardening and access rules".
 
 ### 6.8 Changes found after they were made
 

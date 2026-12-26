@@ -1,6 +1,6 @@
 # Validation and Handover — defines how the Phase 1 fabric is proven correct, and the state it hands to Phase 2.
 
-**Status:** Approved · **Version:** 1.6 · **Last updated:** 2026-12-25 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.7 · **Last updated:** 2026-12-26 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -23,6 +23,8 @@ The handover records what Phase 1 leaves behind — a routed, filtered, document
 **Version 1.5 closes one open item.** The cabling of itc-uvy-esxi02 is corrected and the loose cable is removed (CR-0009, 2026-12-25). Its row is gone from the list in 6.8. No test has changed.
 
 **Version 1.6 closes one more.** itc-uvy-ms01 is repaired (CR-0008, 2026-12-25). Its row is gone from the list in 6.8. No test has changed.
+
+**Version 1.7 updates the card names in 6.8** after the Backlog cleanup of 2026-12-26. No test has changed.
 
 ## 3. Scope
 
@@ -228,9 +230,9 @@ Two earlier runs led to these corrections. The run of 2026-09-11 brought the dev
 
 | Open item | Board card |
 |---|---|
-| No network device asks for a login on the console. The router has no policy for traffic to itself. | Network device hardening - console auth, exec-timeout, PoE, Null0 |
-| The VTP and spanning-tree settings on the switches are not covered by any design. VTP copies VLAN lists between switches. Spanning tree prevents network loops. | VTP and spanning-tree design |
-| The Wi-Fi rule of the Privileged Access Log does not work with one workstation, and there is no break-glass workstation. | Privileged Access Log 1.1 — break-glass from another workstation |
+| No network device asks for a login on the console. The router has no policy for traffic to itself. | Network device hardening |
+| The VTP and spanning-tree settings on the switches are not covered by any design. VTP copies VLAN lists between switches. Spanning tree prevents network loops. | Network device hardening |
+| The Wi-Fi rule of the Privileged Access Log does not work with one workstation, and there is no break-glass workstation. | T470s hardening and access rules |
 
 ### 6.9 Loose-end closures
 
