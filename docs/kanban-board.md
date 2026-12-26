@@ -6,12 +6,6 @@ kanban-plugin: board
 
 ## Backlog
 
-- [ ] [[WAN protection - rtr01 and the D-Link switch]]
-    - Priority: 2
-    - Why: Windows on dc01 must activate over the internet within 10 days of the install. Until this is done, the WAN cable stays out.
-    - rtr01: a rule for internet traffic to the router itself.
-    - D-Link WAN switch: a new password, and a check of the firmware. The home internet runs through it (ports 1 and 2).
-    - Done when: both are changed under a change record and tested, and the home internet works.
 - [ ] [[T470s hardening and access rules]]
     - Priority: 3
     - Why: the disk is not encrypted, the daily account is an administrator, and the Wi-Fi rule does not work with one laptop.
@@ -52,6 +46,12 @@ kanban-plugin: board
 
 ## WIP
 
+- [ ] [[WAN protection - rtr01 and the D-Link switch]]
+    - Priority: 2
+    - Why: Windows on dc01 must activate over the internet within 10 days of the install. Until this is done, the WAN cable stays out.
+    - rtr01: a rule for internet traffic to the router itself.
+    - D-Link WAN switch: a new password, and a check of the firmware. The home internet runs through it (ports 1 and 2).
+    - Done when: both are changed under a change record and tested, and the home internet works.
 
 
 
