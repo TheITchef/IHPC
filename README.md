@@ -5,7 +5,7 @@
 ## Status
 
 **Now** (updated 2026-12-26)\
-Preparing Phase 2: servers reset to a known baseline, 3 of 4 done (dc01, esxi02, esxi01) · Next: reset ms01, clean up the Backlog\
+Preparing Phase 2: all four servers reset to a known baseline (dc01, esxi02, esxi01, ms01) · Next: clean up the Backlog\
 Open: no break-glass workstation
 
 | Phase | Progress | Status |

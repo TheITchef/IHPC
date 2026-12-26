@@ -40,6 +40,8 @@ kanban-plugin: board
     - Why: the asset survey (2026-12-04 to 12-18) recorded Findings 1-19 in its run records. Most are not yet on this board. Some belong to existing cards (CR-0004, network device hardening, VTP, Phase 1 Document Corrections).
     - Also: Finding 18 - note which servers start by themselves at the next power-on. Whether oob01 had a console session on 2026-12-03. PuTTY profile still has session logging on.
     - Also (2026-12-22, CR-0004): Findings 13 and 15 are fixed on the devices. Finding 18: only ms01 started by itself at this power-on, and again on 2026-12-23.
+    - Also (2026-12-26): esxi01 and esxi02 started by themselves at 01:40, against their setting (Last). Not at 23:42 the evening before. Cause unknown.
+    - Also (2026-12-26): ms01 error 312, seen once on 2026-12-25, not at the five starts after it. Cause unknown.
     - Also (2026-12-23): Finding 9 - the WAN switch is at factory default (owner statement), so its default password is still set.
     - Also (2026-12-24): the core01 list MGMT-IN counts each ping twice. Cause unknown, the block is not affected.
     - Done when: every finding is on a card or closed with a reason.
@@ -52,6 +54,12 @@ kanban-plugin: board
     - Why: 2026-12-25 (CR-0008), the tags were hard to read, and two were first put on the cables of the wrong server.
     - Idea: one colour of tape per server, short text on both sides, 5 cm from the plug.
     - Done when: one way is chosen, and all server cables have it.
+- [ ] [[Phase 2 server build - decisions and open checks]]
+    - Why: 2026-12-26, left from the baseline of the four servers (CR-0007, CR-0010, CR-0011).
+    - Before the switch port of an iDRAC or the iLO is opened: read that its network is off, test the new password, read the list of users. For dc01 the port is core01 Gi1/0/10.
+    - ms01 also: read the iLO name (not verified in CR-0011) and the permissions of Administrator.
+    - Decide before Windows is installed: Secure Boot on dc01 and ms01, the TPM on dc01, disk encryption on ms01, which has no TPM. dc01 needs Boot Mode UEFI.
+    - Done when: every check has a result, and the decisions are in the build plan.
 
 
 ## Ready
@@ -61,7 +69,7 @@ kanban-plugin: board
     - Test per card: does Phase 2 fail or become unsafe without it? Yes: keep, in priority order. No: merge or delete.
     - Also: CR-0003 still says "Not verified" for its cable checks. The survey of 2026-12-11 answers most of them. Project instructions, sections 11 and 12, are out of date.
     - Done when: every card left is needed and has a priority, and the open-items list in Validation and Handover, 6.8, uses the same card names.
-    - Handover 2026-12-25: paused for the rack day. Decided: baseline, esxi02 cabling, ms01 repair, AD redundancy. The other 8 Backlog cards are undecided. Still open: CR-0003 checks, project instructions 8, 11 and 12, the learning note, Validation 6.8.
+    - Handover 2026-12-26: this is the next card. The rack days are done, no open branch. Done: baseline, esxi02 cabling, ms01 repair. Decided: AD redundancy. The other Backlog cards are undecided. Still open: CR-0003 checks, project instructions 8, 11 and 12, the learning note, Validation 6.8, and Asset Register 6.16, which still says that the removed memory module is set aside.
 
 
 
@@ -71,18 +79,6 @@ kanban-plugin: board
 
 ## WIP
 
-- [ ] [[Reset All Servers to Baseline (normal change)]]
-    - Why: servers and BMCs start from a known baseline (agreed 2026-10-08). Network devices keep their Phase 1 config.
-    - Left: ms01 (CR-0011).
-    - Handover 2026-12-26: next is CR-0011. No open branch. The text is reviewed but not on GitHub: it is only in the zip IHPC-CR-0008-0010-0011-reviewed on the T470s.
-    - Correct in CR-0011 before approval: step 1, power first, then the KVM switch, and ms01 is started with its power button. Lab Asset Register is 1.4. Decide on the clock: it holds Swedish time, but Time Zone is UTC+0 and Time Format is UTC. The new iLO password is chosen and stored first.
-    - Look for error 312 (Smart Storage Battery) at the next start of ms01. Seen once on 2026-12-25.
-    - dc01: done 2026-12-25, CR-0007 (PR #46, squash commit d1634c0). Read Enable NIC once more before core01 Gi1/0/10 is opened.
-    - esxi02 and esxi01: done 2026-12-26, CR-0010 (PR #49, squash commit c3906f3). Before oob01 Gi0/1 or Gi0/2 is opened: read Enable NIC again, test the new password and read the list of iDRAC users.
-    - For the Phase 2 build of dc01: Boot Mode to UEFI before Windows is installed. Decide on Secure Boot and the TPM.
-    - ms01: no factory reset of the iLO, it can delete the licence. Password and network are set by hand.
-    - Also: read the ms01 iLO name and put it in the register. An old card called it itc-uvy-ms-01.
-    - Done when: every server and BMC is at baseline, with its result in a change record.
 
 
 ## Review
@@ -90,7 +86,8 @@ kanban-plugin: board
 
 
 ## Done
-- [ ] [[ms01 hardware health]] — Done 2026-12-25: CR-0008 (PR #48, squash commit dc1251e). New system batteries in ms01 and esxi01, failed memory module removed, ms01 has 224 GB. Both keep their clock without power. Module and old batteries still to be recycled.
+- [ ] [[Reset All Servers to Baseline (normal change)]] — Done 2026-12-26: dc01 in CR-0007 (PR #46), esxi02 and esxi01 in CR-0010 (PR #49), ms01 in CR-0011 (PR #50, squash commit 5d31223). BIOS at defaults, new management chip passwords, their network off. Open checks moved to the card "Phase 2 server build - decisions and open checks".
+- [ ] [[ms01 hardware health]] — Done 2026-12-25: CR-0008 (PR #48, squash commit dc1251e). New system batteries in ms01 and esxi01, failed memory module removed, ms01 has 224 GB. Both keep their clock without power. Module and old batteries sent for recycling, 2026-12-26 (owner statement).
 - [ ] [[Correct itc-uvy-esxi02 cabling and remove the port 40 cable]] — Done 2026-12-25: CR-0009 (PR #47, squash commit 83e48a3). LOM1 on core01 Gi1/0/34, iDRAC through panel port 16 on oob01 Gi0/2, port 40 cable removed. Links not tested, both ports stay shut.
 - [ ] [[Phase 1 Document Corrections]] — Done 2026-12-24: PR #45, squash commit 9d03d40. Eight documents corrected and approved, Asset Register 1.0, dated notes in two records. Last item of Phase 1.
 - [ ] [[Sanitise certificate names in older files]] — Done 2026-12-24: PR #44, squash commit 4c1d6d7. The number is removed from 5 files, 15 lines. Documentation Standard 1.1, Rule 7 lists every value to remove. The Git history is not rewritten (accepted risk, PR #43).
