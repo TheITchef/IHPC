@@ -6,15 +6,6 @@ kanban-plugin: board
 
 ## Backlog
 
-- [ ] [[dc01 - first domain controller]]
-    - Priority: 4
-    - Why: Phase 2 starts here. dc01 is at baseline, with no operating system.
-    - Handover 2026-12-26: seven decisions are in CR-0012 (Draft 0.1), branch `feature/dc01-build-plan`, commit 88d3ca0, not merged. Next: answer its open points (6.6), then write the steps, backout and checks. No work starts before the plan is approved.
-    - The laptop condition in CR-0012 is met (CR-0014, 2027-01-01).
-    - Before core01 Gi1/0/10 is opened: read that the iDRAC network is off, and the list of users. Its new password cannot be tested while the network is off (CR-0007).
-    - At the first power-on: note which servers start by themselves. Run V14 and V15 again on the router.
-    - When dc01 first goes online: check that its traffic passes the new router rule (CR-0013).
-    - Done when: Windows Server runs on dc01, the domain exists, DNS and DHCP answer, and the as-built notes are in the repo.
 - [ ] [[AD redundancy - DC02 and backup, no RAID1]]
     - Priority: 5
     - Why: dc01 has one disk. No RAID1, risk accepted (2026-12-03, confirmed 2026-12-25).
@@ -46,6 +37,15 @@ kanban-plugin: board
 
 ## WIP
 
+- [ ] [[dc01 - first domain controller]]
+    - Priority: 4
+    - Why: Phase 2 starts here. dc01 is at baseline, with no operating system.
+    - Handover 2026-12-26: seven decisions are in CR-0012 (Draft 0.1), branch `feature/dc01-build-plan`, commit 88d3ca0, not merged. Next: answer its open points (6.6), then write the steps, backout and checks. No work starts before the plan is approved.
+    - The laptop condition in CR-0012 is met (CR-0014, 2027-01-01).
+    - Before core01 Gi1/0/10 is opened: read that the iDRAC network is off, and the list of users. Its new password cannot be tested while the network is off (CR-0007).
+    - At the first power-on: note which servers start by themselves. Run V14 and V15 again on the router.
+    - When dc01 first goes online: check that its traffic passes the new router rule (CR-0013).
+    - Done when: Windows Server runs on dc01, the domain exists, DNS and DHCP answer, and the as-built notes are in the repo.
 
 
 ## Review
