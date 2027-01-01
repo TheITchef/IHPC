@@ -5,7 +5,7 @@
 ## Status
 
 **Now** (updated 2027-01-01)\
-Preparing Phase 2: all four servers are at baseline (4 of 4), and the router and the WAN switch are protected against the internet · Next: disk encryption and a standard user account on the admin laptop, then dc01\
+Preparing Phase 2: all four servers are at baseline (4 of 4), the router and the WAN switch are protected against the internet, and the admin laptop is encrypted and hardened · Next: the build plan for dc01, the first domain controller\
 Open: no break-glass workstation
 
 | Phase | Progress | Status |
