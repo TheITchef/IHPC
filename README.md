@@ -4,8 +4,8 @@
 
 ## Status
 
-**Now** (updated 2026-12-26)\
-Preparing Phase 2: the Windows version, domain name, disk encryption and time source for dc01 are decided · Next: protect the router and the WAN switch, before the internet cable is connected again\
+**Now** (updated 2027-01-01)\
+Preparing Phase 2: all four servers are at baseline (4 of 4), and the router and the WAN switch are protected against the internet · Next: disk encryption and a standard user account on the admin laptop, then dc01\
 Open: no break-glass workstation
 
 | Phase | Progress | Status |
