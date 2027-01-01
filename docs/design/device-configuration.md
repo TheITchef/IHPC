@@ -1,6 +1,6 @@
 # Device Configuration and Bring-Up — turns the Phase 1 designs into the actual commands that configure each device.
 
-**Status:** Approved · **Version:** 1.5 · **Last updated:** 2026-12-26 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.5 · **Last updated:** 2027-01-01 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -26,7 +26,7 @@ The document covers Phase 1 only. All network devices are administered by serial
 
 **Version 1.4 follows the corrected cabling of itc-uvy-esxi02** (CR-0009, 2026-12-25) and changes nothing on the devices. It affects one port on the core switch (6.1) and one on the management switch (6.3).
 
-**Version 1.5 adds the firewall rule for traffic to the edge router itself** (6.2). It was applied and tested on 2026-12-26 (CR-0013).
+**Version 1.5 adds the firewall rule for traffic to the edge router itself** (6.2). It was applied and tested on 2026-12-26 (CR-0013). It also corrects which files a rebuild uses (6.5).
 
 ## 3. Scope
 
@@ -410,7 +410,7 @@ The inside zone member is the VLAN interface, for the same reason NAT's inside m
 
 Inspection is what makes the firewall stateful: it remembers each outbound session, so the reply from the internet is allowed back automatically. This is where genuine established-session handling lives in the design — on the edge, not on the switch SVI, which is stateless.
 
-The inbound deny is enforced by absence: there is deliberately no outside-to-inside zone-pair, so internet-initiated traffic has no policy permitting it and hits the ZBF default deny. Nothing inbound is written as a rule; it is simply never permitted. The two mechanisms are worth holding apart — the outbound `class-default` drop is written explicitly for readability, while the inbound deny cannot be written at all and exists only as a deliberate omission.
+The inbound deny is enforced by absence: there is deliberately no outside-to-inside zone-pair, so internet-initiated traffic has no policy permitting it and hits the ZBF default deny. Nothing inbound through the router is written as a rule; it is simply never permitted. Traffic to the router itself is a separate case, with its own rule below. The two mechanisms are worth holding apart — the outbound `class-default` drop is written explicitly for readability, while the inbound deny cannot be written at all and exists only as a deliberate omission.
 
 IOS also defines a built-in `self` zone, representing traffic to and from the router itself rather than through it. Traffic involving `self` is permitted by default unless a zone-pair is created for it, so until version 1.5 the internet could reach the router itself. Console access is never affected: it does not pass an interface.
 
@@ -577,7 +577,7 @@ The rollback target for all Phase 1 work is **factory default**. Phase 1 is gree
 
 **What rollback means**
 
-If a device's configuration fails verification, or a change produces an unexpected result that cannot be quickly corrected, the device is returned to factory default and its configuration is reapplied from this document. Erase the startup configuration and reload; the device comes back to baseline with no residual state. Because the configuration is documented here rather than held only on the device, nothing is lost by erasing — the document is the source, the device is disposable.
+If a device's configuration fails verification, or a change produces an unexpected result that cannot be quickly corrected, the device is returned to factory default. Erase the startup configuration and reload; the device comes back to baseline with no residual state. Its configuration is reapplied in two steps. First the VLANs, from 6.1, 6.2 or 6.3 of this document, because the saved file does not hold them. Then the rest, from its file in `configs/network/`. The certificate and licence lines are left out. Because the configuration is kept in the repository and not only on the device, it can be rebuilt after erasing. This document explains it.
 
 **On switches, erasing the configuration is not enough.** The VLAN database lives in `vlan.dat` in flash and survives `write erase`. A full return to factory default on a switch is `write erase`, `delete flash:vlan.dat`, then reload. Skipping the second step leaves VLANs behind that no configuration file will show.
 

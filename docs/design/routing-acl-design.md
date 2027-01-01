@@ -1,6 +1,6 @@
 # Routing and ACL Design — defines where routing happens and which flows are permitted across the lab.
 
-**Status:** Approved · **Version:** 1.3 · **Last updated:** 2026-12-26 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.3 · **Last updated:** 2027-01-01 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -16,7 +16,7 @@ The document does not list device commands (see Device Configuration and Bring-U
 
 **Version 1.2 corrects facts, not decisions.** It describes PAW-01 (6.2) and the WAN switch (6.4) as they are, and removes the internet provider's address range (6.4). No route, flow or rule has changed.
 
-**Version 1.3 adds the rule for traffic to the edge router itself** (CR-0013, 2026-12-26). Section 6.4 states what may reach the router from the internet. The posture, deny all inbound, is unchanged.
+**Version 1.3 adds the rule for traffic to the edge router itself** (CR-0013, 2026-12-26). Section 6.4 states what may reach the router from the internet, and what the router may send out. The posture, deny all inbound, is unchanged.
 
 ## 3. Scope
 
@@ -116,6 +116,8 @@ The posture is therefore **deny all inbound**. The stateful firewall on the edge
 - Replies to traffic the router itself started.
 
 Everything else is dropped. As a second layer, the router offers no management service to the internet: it runs no web management server and accepts no remote terminal login (see Device Configuration and Bring-Up).
+
+The router's own outbound traffic is allowed (TCP, UDP and ICMP). Today it needs only DHCP, and ping for tests. Limiting it is decided in the device hardening work.
 
 Two rules follow from this and are absolute for Phase 1:
 
