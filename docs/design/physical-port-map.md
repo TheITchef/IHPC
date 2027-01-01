@@ -1,6 +1,6 @@
 # Physical Port Map — defines every cabled connection in the lab and where it lands.
 
-**Status:** Approved · **Version:** 1.4 · **Last updated:** 2026-12-25 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.5 · **Last updated:** 2026-12-26 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -11,6 +11,8 @@ The three network devices are configured and carry the names used here. The serv
 **Version 1.3 corrects the map against the rack.** The survey of December 2026 found differences between version 1.2 and the real cabling. The evidence for each connection, and the date it was read, is in the Lab Asset Register.
 
 **Version 1.4 records the corrected cabling of itc-uvy-esxi02** (CR-0009, 2026-12-25). Its LOM1 moves to the core switch, its iDRAC gets a path to the management switch, and the loose cable in core port 40 is gone. The rule on direct runs is now written down (6.6).
+
+**Version 1.5 corrects one fact about the WAN switch** (CR-0013, 2026-12-26). It no longer has its factory settings. No cable has changed.
 
 ## 3. Scope
 
@@ -104,7 +106,7 @@ The 891F has one dedicated WAN interface (Gi8) and eight switched LAN interfaces
 | Gi7 | PP21 → itc-uvy-core01 Gi1/0/46 |
 | Gi8 (WAN) | ISP, via the WAN switch — direct run. Not connected (see 6.6) |
 
-The WAN switch is a D-Link DGS-1100-08V2, a managed switch (it has a settings page) that still has its factory settings. It is outside the rack, on the untrusted side of the edge router. Anything connected to it shares a Layer 2 broadcast domain with the WAN interface and is outside the lab's segmentation.
+The WAN switch is a D-Link DGS-1100-08V2, a managed switch (it has a settings page). Its settings are listed in the Lab Asset Register. The lab uses its port 3. It is outside the rack, on the untrusted side of the edge router. Anything connected to it shares a Layer 2 broadcast domain with the WAN interface and is outside the lab's segmentation.
 
 ### 6.6 Direct runs (bypassing the patch panel)
 

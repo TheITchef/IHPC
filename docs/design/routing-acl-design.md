@@ -1,6 +1,6 @@
 # Routing and ACL Design — defines where routing happens and which flows are permitted across the lab.
 
-**Status:** Approved · **Version:** 1.2 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.3 · **Last updated:** 2027-01-01 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -15,6 +15,8 @@ The document does not list device commands (see Device Configuration and Bring-U
 **Version 1.1 corrects the flow matrix.** Version 1.0 described flows inside the management segment as flows into it, and named a workstation identity that no longer exists. Both led to errors in the device configuration. The corrections are explained in 6.3.
 
 **Version 1.2 corrects facts, not decisions.** It describes PAW-01 (6.2) and the WAN switch (6.4) as they are, and removes the internet provider's address range (6.4). No route, flow or rule has changed.
+
+**Version 1.3 adds the rule for traffic to the edge router itself** (CR-0013, 2026-12-26). Section 6.4 states what may reach the router from the internet, and what the router may send out. The posture, deny all inbound, is unchanged.
 
 ## 3. Scope
 
@@ -37,8 +39,8 @@ Covers Phase 1 only.
 ## 4. Dependencies
 
 - **VLAN and IP Address Plan** (Approved 1.1) — the segments, subnets, gateways, and addressing convention this document filters and routes.
-- **Segmentation Design** (Approved 1.1) — why each segment exists and the trust relationships between them.
-- **Physical Port Map** (Approved 1.3) — which device sits on which interface, including the core–edge transit wiring and the WAN uplink.
+- **Segmentation Design** (Approved 1.2) — why each segment exists and the trust relationships between them.
+- **Physical Port Map** (Approved 1.5) — which device sits on which interface, including the core–edge transit wiring and the WAN uplink.
 
 ## 5. Deliverables
 
@@ -102,13 +104,20 @@ A deferred flow is a decision recorded, not a flow in force. None of the rows in
 
 ### 6.4 Edge posture
 
-The edge faces the internet directly. rtr01's WAN interface (Gi8) receives a **public address by DHCP from the ISP**, and there is **no NAT device in front of it** — the lab and the home network are peers on the WAN switch (a managed switch with its factory settings, see Physical Port Map), neither behind the other. Whenever its cable is connected, the WAN interface is therefore reachable from the whole internet.
+The edge faces the internet directly. rtr01's WAN interface (Gi8) receives a **public address by DHCP from the ISP**, and there is **no NAT device in front of it** — the lab and the home network are peers on the WAN switch (a managed switch, see Physical Port Map), neither behind the other. Whenever its cable is connected, the WAN interface is therefore reachable from the whole internet.
 
 This makes the inbound deny **load-bearing, not theoretical**. On a typical home connection the ISP's own NAT hides everything behind it; here nothing hides the edge. Whatever the edge permits inbound is exposed to the open internet.
 
 The posture is therefore **deny all inbound**. The stateful firewall on the edge permits only **return traffic for connections the lab itself started** — a session initiated from inside is allowed back, because the firewall remembers it. Nothing may *initiate* into the lab from the internet.
 
-The edge itself offers no management service to the internet. Traffic addressed to the router, rather than through it, is not stopped by the inbound deny, so the router runs no web management server and accepts no remote terminal login (see Device Configuration and Bring-Up).
+**Traffic to the router itself** needs its own rule, because the inbound deny only covers traffic that passes through the router. Two kinds may reach the router from the internet:
+
+- DHCP answers, because the WAN address comes by DHCP (the service that hands out addresses).
+- Replies to traffic the router itself started.
+
+Everything else is dropped. As a second layer, the router offers no management service to the internet: it runs no web management server and accepts no remote terminal login (see Device Configuration and Bring-Up).
+
+The router's own outbound traffic is allowed (TCP, UDP and ICMP). Today it needs only DHCP, and ping for tests. Limiting it is decided in the device hardening work.
 
 Two rules follow from this and are absolute for Phase 1:
 
@@ -131,6 +140,7 @@ When Phase 2 introduces internal services — dc01 providing DNS, for example �
 - Each flow's direction states whether it crosses the routed boundary or stays within the segment.
 - Default-deny is stated as the baseline for the management segment, with permitted flows shown as explicit exceptions.
 - Default-deny inbound is stated for the edge, and the reason it is load-bearing — the directly-reachable public WAN address — is recorded.
+- What may reach the edge router itself from the internet is listed, with a reason.
 - Routing responsibilities are written down: what the core routes, what the edge routes, the transit link between them, and the static return routes at the edge.
 - Deferred flows and decisions are recorded as consciously deferred, distinguishable from live flows, so none reads as an omission.
 - No device commands appear in this document.
