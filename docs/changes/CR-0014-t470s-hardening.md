@@ -1,6 +1,6 @@
 # CR-0014 T470s hardening — plans and records how the admin laptop is made safe before the domain is created.
 
-**Status:** Approved · **Version:** 1.0 · **Last updated:** 2027-01-01 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.1 · **Last updated:** 2027-01-01 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -247,11 +247,70 @@ Get-LocalGroupMember -Group 'Administrators'
 
 ### 6.10 Outcome
 
-Not written yet.
+Added 2027-01-01.
+
+**Result: completed.** The disk is encrypted, daily work and administration are separate accounts, the laptop has its lab name, and the raw evidence has a second copy. All 12 checks passed. The documents in part 5 are corrected before the card closes.
+
+| Item | Time (2027-01-01) |
+|---|---|
+| Plan approved by the owner | 18:17 |
+| Preparation P1 to P4 | 18:32 to 18:49 |
+| Raw evidence copied (A1) | 18:50 |
+| `itc-admin` created and tested (A2) | 18:52 to 18:56 |
+| Owner of the Git folders corrected (A3) | 18:59 |
+| New computer name (A4) | 19:02 |
+| Policies active (B1) | 19:12 |
+| PIN set (B2) | 19:19 |
+| Recovery key printed twice (B3) | 19:22 and 19:23 |
+| Restart, encryption started (B4) | 19:24 |
+| Encryption finished (B5) | By 19:55 |
+| Public network, Docker start off (C1, C2) | 19:33 to 19:35 |
+| Daily account is a standard user (C3, C4) | 20:13, in effect from 20:17 |
+| Last check | 20:43 |
+
+**Verification results**
+
+| # | Result |
+|---|---|
+| 1 | PASS. 100%, XTS-AES 128, Protection On, `TPM And PIN` and `Numerical Password`. |
+| 2 | PASS. |
+| 3 | PASS. Searched as `itc-admin`, in all user folders. |
+| 4 | PASS. Windows started with the key from the paper, and with the PIN after that. |
+| 5 | PASS. |
+| 6 | PASS. |
+| 7 | PASS. |
+| 8 | PASS, after a correction. See departure 5. |
+| 9 | PASS. |
+| 10 | PASS. |
+| 11 | PASS. |
+| 12 | PASS. 47 files, all equal. |
+
+**Decision 3 is changed.** The recovery key could not be saved in the Microsoft account. Windows gave the error 0x800488bd twice, at 19:19 and 19:28. The code is not documented by Microsoft. Reports link it to the sign-in of the account. The cause was not found. The owner decided at 19:32: two paper copies in two different places, and no copy in the Microsoft account for now. The cost: the key cannot be read from the phone.
+
+**Departures from the steps**
+
+1. A2: the owner switched user instead of signing out. It tests the same thing. Response: continue.
+2. A3: four other Git folders, two of them with the blog and the course, belonged to the group Administrators. Git would have refused them for a standard user. The owner decided to correct them too. Response: continue.
+3. C1 and C2 were done while the encryption was running. Response: continue.
+4. C3: shorter commands (`net localgroup`) were typed by hand, with the same effect. The daily account still had an open session, so it kept its old rights until a full sign-out at 20:17. Response: continue.
+5. Check 8: the daily account was already in the group `docker-users`. The before state did not show this. The first test therefore proved nothing. The account was removed from the group, and Docker still worked. Response: continue.
+
+**Evidence:** `docs/runs/evidence/2027-01-01/t470s-results.txt`.
 
 ### 6.11 Post-implementation review
 
-Not written yet.
+Added 2027-01-01.
+
+- **Did it achieve its reason?** Yes. Someone who takes the laptop cannot read the disk. A bad file opened in daily work no longer has administrator rights. The condition in CR-0012 for creating the domain is met.
+- **What went well:**
+  - The new administrator was tested before the old one lost its rights.
+  - Every result was read, not assumed. This found the missing PIN policy, the old session and the Docker group.
+  - The recovery key was used once, not only printed.
+- **What changes next time:**
+  - The before state lists the members of all local groups, not only the two that are expected to matter.
+  - A change of group membership counts from the next sign-in. The plan says "sign out fully", and checks the session itself.
+  - A disk is checked for its content before it gets a role in a plan. The ST750 had been planned as a backup disk, and nobody had looked.
+- **What is left:** the Microsoft account copy of the recovery key can be tried again at any time. It is not needed.
 
 ## 7. Acceptance criteria
 
