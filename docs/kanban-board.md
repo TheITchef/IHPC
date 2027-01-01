@@ -23,8 +23,13 @@ kanban-plugin: board
     - Faster rollback: test `configure replace`. Not tested, risk accepted 2027-01-01. Until then: erase and rebuild.
     - Idea: test router rules behind the home router first, before the real internet line.
     - Done when: the devices and the design match.
+- [ ] [[AD practice domain]]
+    - Priority: 7
+    - Why: practise faults that must never hit the real domain. Examples: a read-only domain controller, broken replication, lost FSMO roles, forest recovery.
+    - Its own domain on its own isolated network, as VMs on ms01. Not in VLAN 20.
+    - Done when: the practice domain runs, and one fault is caused, fixed and written down.
 - [ ] [[Later - ideas for when there is budget]]
-    - No priority. Cable tags that are easier to read, a second patch panel, coloured patch cables.
+    - No priority. Cable tags that are easier to read, a second patch panel, coloured patch cables, a NAS (network storage) for backups.
 
 
 ## Ready
@@ -40,11 +45,8 @@ kanban-plugin: board
 - [ ] [[dc01 - first domain controller]]
     - Priority: 4
     - Why: Phase 2 starts here. dc01 is at baseline, with no operating system.
-    - Handover 2026-12-26: seven decisions are in CR-0012 (Draft 0.1), branch `feature/dc01-build-plan`, commit 88d3ca0, not merged. Next: answer its open points (6.6), then write the steps, backout and checks. No work starts before the plan is approved.
-    - The laptop condition in CR-0012 is met (CR-0014, 2027-01-01).
-    - Before core01 Gi1/0/10 is opened: read that the iDRAC network is off, and the list of users. Its new password cannot be tested while the network is off (CR-0007).
-    - At the first power-on: note which servers start by themselves. Run V14 and V15 again on the router.
-    - When dc01 first goes online: check that its traffic passes the new router rule (CR-0013).
+    - Handover 2027-01-01: the plan is approved. CR-0012 1.0, PR #55, branch `feature/dc01-build-plan`, commit ef8dad9. The PR stays open until the build is done.
+    - Next: part A at the desk. The Windows ISO, the disk controller driver, the install stick, the scripts and the passwords. Then the rack.
     - Done when: Windows Server runs on dc01, the domain exists, DNS and DHCP answer, and the as-built notes are in the repo.
 
 
