@@ -1,6 +1,6 @@
 # Validation and Handover — defines how the Phase 1 fabric is proven correct, and the state it hands to Phase 2.
 
-**Status:** Approved · **Version:** 1.7 · **Last updated:** 2026-12-26 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.9 · **Last updated:** 2027-01-01 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -26,6 +26,10 @@ The handover records what Phase 1 leaves behind — a routed, filtered, document
 
 **Version 1.7 updates the card names in 6.8** after the Backlog cleanup of 2026-12-26. No test has changed.
 
+**Version 1.8 follows the new rule for traffic to the edge router itself** (CR-0013, 2026-12-26). V14 and V15 have new expected results, 6.5 describes the new protection, and one open item in 6.8 is closed.
+
+**Version 1.9 follows the hardening of the laptop** (CR-0014, 2027-01-01). Its row is gone from the list in 6.8, and 6.9.2 describes the laptop as it is now. No test has changed.
+
 ## 3. Scope
 
 ### In scope
@@ -45,12 +49,12 @@ The handover records what Phase 1 leaves behind — a routed, filtered, document
 
 This card validates the Phase 1 fabric, so it depends on every approved Phase 1 design. It adds no new design; it proves the ones already settled. Each document below contributes the claim this card tests against it.
 
-- **Physical Port Map** (Approved 1.4) — which device interface lands on which port. The tests reference real ports when a link is exercised; this is the source for them.
-- **Segmentation Design** (Approved 1.1) — the three segments and the trust boundaries between them. Defines what "correctly isolated" means — the boundaries the deny tests prove hold.
+- **Physical Port Map** (Approved 1.5) — which device interface lands on which port. The tests reference real ports when a link is exercised; this is the source for them.
+- **Segmentation Design** (Approved 1.2) — the three segments and the trust boundaries between them. Defines what "correctly isolated" means — the boundaries the deny tests prove hold.
 - **VLAN and IP Address Plan** (Approved 1.1) — the VLAN IDs, subnets, and gateway addresses. The source for every concrete address a test uses as a source or destination.
-- **Routing and ACL Design** (Approved 1.2) — the routing responsibilities, the transit link, the static return route, and the management flow matrix. Defines what "routes where allowed, denies where required" means — the expected results the routing, ACL, and NAT tests check against.
-- **Device Configuration and Bring-Up** (Approved 1.4) — the configuration actually applied to each device. The fabric under test; every test proves a line of this document does what it was written to do.
-- **Lab Asset Register** (Approved 1.3) — the cable path from the test host to its switch port.
+- **Routing and ACL Design** (Approved 1.3) — the routing responsibilities, the transit link, the static return route, and the management flow matrix. Defines what "routes where allowed, denies where required" means — the expected results the routing, ACL, and NAT tests check against.
+- **Device Configuration and Bring-Up** (Approved 1.6) — the configuration actually applied to each device. The fabric under test; every test proves a line of this document does what it was written to do.
+- **Lab Asset Register** (Approved 1.8) — the cable path from the test host to its switch port.
 
 ## 5. Deliverables
 
@@ -175,14 +179,12 @@ Note: V6 records the SVI state as found at the bench. A host-segment SVI (Vlan10
 Two separate things protect the edge:
 
 - **Traffic through the router,** from the internet to the lab, is blocked because no outside-to-inside policy exists. V14 and V15 show this.
-- **Traffic to the router itself** is not blocked by the firewall, because no policy covers it. It is safe only because no service answers. V30 and V17 show this. V17 is a scan of some TCP ports, not of all ports and protocols.
-
-The second protection is the weaker one: a service turned on by mistake would be reachable from the internet. A policy for it is tracked by the board card "Network device hardening".
+- **Traffic to the router itself** is dropped by its own policy since 2026-12-26 (CR-0013). Only DHCP answers and replies to the router's own traffic come in. V14 and V15 show the policy. As a second layer, no service answers. V30 and V17 show this. V17 is a scan of some TCP ports, not of all ports and protocols.
 
 | ID | Test | Method | Expected | Actual (bench) |
 |----|------|--------|----------|----------------|
-| V14 | Interfaces are zoned correctly | `show zone security` and `show zone-pair security` on the edge router | Vlan30 in INSIDE, Gi8 in OUTSIDE; one zone-pair IN-OUT (inside→outside) only; no outside→inside pair. The inside zone member is the VLAN interface, not Gi7, because zone membership follows the Layer 3 interface.<br><br>*REQUIRES: edge router powered; no live connection needed.* | |
-| V15 | Only outbound is inspected | `show policy-map type inspect zone-pair` on the edge router | INSIDE-TO-OUTSIDE inspects tcp/udp/icmp; class-default drops; no inbound policy exists.<br><br>*REQUIRES: edge router powered; no live connection needed.* | |
+| V14 | Interfaces are zoned correctly | `show zone security` and `show zone-pair security` on the edge router | Vlan30 in INSIDE, Gi8 in OUTSIDE; three zone-pairs: IN-OUT (inside→outside), OUT-SELF (outside→the router itself) and SELF-OUT (the router itself→outside); no outside→inside pair. The inside zone member is the VLAN interface, not Gi7, because zone membership follows the Layer 3 interface.<br><br>*REQUIRES: edge router powered; no live connection needed.* | |
+| V15 | Only outbound is inspected | `show policy-map type inspect zone-pair` on the edge router | INSIDE-TO-OUTSIDE inspects tcp/udp/icmp; class-default drops. OUTSIDE-TO-ROUTER passes only DHCP answers; class-default drops. ROUTER-TO-OUTSIDE passes DHCP requests and inspects tcp/udp/icmp; class-default drops. No policy exists from outside to inside.<br><br>*REQUIRES: edge router powered; no live connection needed.* | |
 | V16 | Outbound session works and returns | Test host on the VLAN 20 test port (gateway .1); `ping 8.8.8.8`, then open an HTTPS site by name in Firefox | Both succeed — replies return via stateful inspection.<br><br>*REQUIRES: full fabric powered (core + edge); WAN link up with ISP DHCP lease; test host on the VLAN 20 test port.* | |
 | V17 | Inbound is refused | From an external host, attempt a connection to the WAN address (`curl` to the public address, or an external port scan) | Connection refused or times out — no session established.<br><br>*REQUIRES: edge router powered and WAN link up; an external vantage point outside the lab (a host on the internet side, or a phone on cellular) to originate the inbound attempt; the current ISP-assigned WAN address noted.* | |
 | V18 | RETIRED in version 1.2 | — | The inbound deny works by the absence of an outside-to-inside zone-pair, and leaves no counter (run of 2026-09-18, Finding 3). The proof is V14, V15 and V17 together: see the two protections above. The ID is kept so that run records citing it stay valid. | |
@@ -222,7 +224,7 @@ The second protection is the weaker one: a service turned on by mistake would be
 - **Phase 1 Validation Run 2026-12-23:** 26 tests, without the internet link.
 - **Phase 1 Internet Tests Run 2026-12-23:** the other four, and V23 again with the link up.
 
-The management posture is shown with real traffic. A server could not reach a live machine in the management segment, and management could not reach the internet. Versions 1.3 and 1.4 of Device Configuration change nothing on the devices, so the results stand.
+The management posture is shown with real traffic. A server could not reach a live machine in the management segment, and management could not reach the internet. Versions 1.3 and 1.4 of Device Configuration change nothing on the devices, so the results stand. Version 1.5 adds the rule for traffic to the router itself, tested under CR-0013. V14 and V15 have not been run again with their new expected results.
 
 Two earlier runs led to these corrections. The run of 2026-09-11 brought the devices up. The run of 2026-09-18 found that the management ACL faced the wrong direction and that the core switch had no default route. Both were fixed under CR-0004 on 2026-12-22.
 
@@ -230,9 +232,8 @@ Two earlier runs led to these corrections. The run of 2026-09-11 brought the dev
 
 | Open item | Board card |
 |---|---|
-| No network device asks for a login on the console. The router has no policy for traffic to itself. | Network device hardening |
+| No network device asks for a login on the console. | Network device hardening |
 | The VTP and spanning-tree settings on the switches are not covered by any design. VTP copies VLAN lists between switches. Spanning tree prevents network loops. | Network device hardening |
-| The Wi-Fi rule of the Privileged Access Log does not work with one workstation, and there is no break-glass workstation. | T470s hardening and access rules |
 
 ### 6.9 Loose-end closures
 
@@ -250,11 +251,13 @@ Two build-time exceptions bypassed the fabric's own rules during construction. B
 
 *What it was.* A privileged host with a path into the lab, used during build.
 
-*Decision.* The T470s is the sole lab-access host and carries the PAW-01 name. The break-glass terms apply to it: no standing access, physical reconnect required to use, use logged. It is not left permanently connected — reconnection is a deliberate, logged act when break-glass is invoked.
+*Decision.* The laptop, a Lenovo T470s, is the sole lab-access host. The break-glass terms apply to it: no standing access, physical reconnect required to use, use logged. It is not left permanently connected — reconnection is a deliberate, logged act when break-glass is invoked.
 
-*Current state, honestly stated (2026-12-24).* The T470s runs Windows 11 Pro with general internet access. It is not a hardened, single-purpose privileged access workstation. Windows itself reaches the lab by console cable only. The connection to VLAN 10 is reserved for the PAW-01 VM, which was built on 2026-12-22 and used in both test runs of 2026-12-23. The control that is real today is **physical**: the T470s cannot reach the lab without being deliberately connected, and each connection is logged in the Privileged Access Log. Hardening is deferred future work, not a Phase 1 claim.
+*Names.* Since 2027-01-01 the laptop is called itc-uvy-ws01. PAW-01 is only the virtual machine on it. Before that, this section used PAW-01 for both.
 
-*One workstation, not two.* Until November 2026 a second machine, the PN52, held the document and Git work. It is gone, and the T470s now does that work too. This is a weaker separation than the original decision assumed, and the lab has no second workstation if the T470s fails.
+*Current state, honestly stated (2027-01-01).* The laptop runs Windows 11 Pro with general internet access. Its disk is encrypted, and daily work runs as a standard user (CR-0014). It is still not a single-purpose privileged access workstation. Windows itself reaches the lab by console cable only, unless a change record allows more. The connection to VLAN 10 is reserved for the PAW-01 VM, which was built on 2026-12-22 and used in both test runs of 2026-12-23. The control that is real today is **physical**: the laptop cannot reach the lab without being deliberately connected, and each connection is logged in the Privileged Access Log. Hardening of PAW-01 is Phase 3 work, not a Phase 1 claim.
+
+*One workstation, not two.* Until November 2026 a second machine, the PN52, held the document and Git work. It is gone, and the T470s now does that work too. This is a weaker separation than the original decision assumed, and the lab has no second workstation if the T470s fails. That is an accepted risk (Operational Change Procedure, 6.7).
 
 *Status: decided, applied at the bench.* PAW-01 ends Phase 1 physically disconnected from the lab, reconnected only under break-glass.
 
@@ -282,6 +285,8 @@ Two build-time exceptions bypassed the fabric's own rules during construction. B
 - **Naming Convention** — the convention behind the hostnames used here *(not yet written)*.
 - **CR-0004 Apply Device Configuration 1.2** — the change that applied the configuration under test.
 - **CR-0005 Open the test ports** and **CR-0006 Internet tests** — the changes the two runs were made under.
+- **CR-0013 WAN protection** — the change that added and tested the rule for traffic to the router itself.
+- **CR-0014 T470s hardening** — the change behind the state in 6.9.2.
 - **Lab Asset Register** — the cable paths and port facts behind the test hosts.
 - **Operational Change Procedure** — the process for opening the test ports.
 - **Privileged Access Log** — where each PAW-01 connection is recorded.

@@ -4,8 +4,8 @@
 
 ## Status
 
-**Now** (updated 2026-12-26)\
-Preparing Phase 2: the servers are at a known baseline, and the working rules are approved and in one place · Next: the decisions needed before the dc01 build\
+**Now** (updated 2027-01-01)\
+Preparing Phase 2: all four servers are at baseline (4 of 4), the router and the WAN switch are protected against the internet, and the admin laptop is encrypted and hardened · Next: the build plan for dc01, the first domain controller\
 Open: no break-glass workstation
 
 | Phase | Progress | Status |

@@ -1,0 +1,184 @@
+T470s (itc-uvy-ws01) - results of CR-0014, 2027-01-01, 18:32 to 20:43
+Card: T470s hardening and access rules.
+Output pasted as text in the project chat. Times are those of the owner's chat messages,
+or of the output itself where it shows a time.
+No lab cable was connected and the rack was off: no Privileged Access Log entry.
+Sanitised: the Windows user name is <USER>. Identifiers of key protectors are <REMOVED>.
+Shortened: the file list of the copy, and events of the BitLocker log that show no result.
+
+==============================================================================
+A1. Raw evidence copied to the encrypted stick (18:50)
+==============================================================================
+
+PS C:\IHPC> robocopy C:\IHPC-raw D:\IHPC-raw /E
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         6         6         0         0         0         0
+   Files :        47        47         0         0         0         0
+   Bytes :    9.21 m    9.21 m         0         0         0         0
+
+Comparison by SHA256 (commands in CR-0014, A1):
+Files: 47  Not equal: 0
+
+==============================================================================
+A2. New administrator account (18:52)
+==============================================================================
+
+PS C:\IHPC> Get-LocalUser -Name 'itc-admin' | Format-List Name, Enabled, PrincipalSource, PasswordExpires
+
+Name            : itc-admin
+Enabled         : True
+PrincipalSource : Local
+PasswordExpires :
+
+18:56, signed in as the new account (photo): whoami gives t470s\itc-admin
+
+==============================================================================
+A3. Owner of the Git folders (18:58 and 18:59)
+==============================================================================
+
+Before:
+C:\IHPC                      T470S\<USER>
+C:\IHPC\.git                 T470S\<USER>
+C:\dev\Supertimelogger       BUILTIN\Administrators
+C:\dev\Supertimelogger\.git  BUILTIN\Administrators
+C:\dev\hak-devsecops-webshop BUILTIN\Administrators
+C:\Users\<USER>\Blog         BUILTIN\Administrators
+C:\Users\<USER>\Blog\.git    BUILTIN\Administrators
+
+After icacls /setowner on each folder and its .git folder:
+C:\dev\Supertimelogger                ->  T470S\<USER>  /  T470S\<USER>
+C:\dev\hak-devsecops-webshop          ->  T470S\<USER>  /  T470S\<USER>
+C:\Users\<USER>\Blog                  ->  T470S\<USER>  /  T470S\<USER>
+C:\Users\<USER>\hak-devsecops-webshop ->  T470S\<USER>  /  T470S\<USER>
+
+==============================================================================
+A4. Computer name (19:02)
+==============================================================================
+
+PS C:\Users\<USER>> hostname
+itc-uvy-ws01
+
+==============================================================================
+B1. BitLocker policies (19:10 and 19:12)
+==============================================================================
+
+UseAdvancedStartup : 1
+UseTPM             : 0
+UseTPMPIN          : 1
+UseTPMKey          : 0
+UseTPMKeyPIN       : 0
+EnableBDEWithNoTPM : 0
+MinimumPIN         : 8        (missing at 19:10, present at 19:12)
+
+==============================================================================
+B2 to B4. BitLocker log, part of it (read at 19:30)
+==============================================================================
+
+7:19:13 PM 796 Information  BitLocker Drive Encryption is using software-based encryption to
+                            protect volume C:.
+7:19:40 PM 892 Information  BitLocker successfully sealed a key to the TPM.
+                            PCRs measured include [7,11]. The source for these PCRs was: Secure Boot.
+7:19:40 PM 775 Information  A BitLocker key protector was created. <REMOVED>
+7:19:52 PM 775 Information  A BitLocker key protector was created. <REMOVED>
+7:19:53 PM 898 Error        Failed to backup BitLocker Drive Encryption recovery information for
+                            volume C: to your Microsoft account.
+                            Error: Unknown HResult Error code: 0x800488bd
+7:23:42 PM 769 Information  BitLocker encryption will occur for volume C: when the computer is
+                            restarted using XTS-AES 128 algorithm.
+7:28:33 PM 898 Error        Failed to backup BitLocker Drive Encryption recovery information for
+                            volume C: to your Microsoft account.
+                            Error: Unknown HResult Error code: 0x800488bd
+
+==============================================================================
+B5 and check 1. Disk encrypted (read at 20:03)
+==============================================================================
+
+PS C:\IHPC> manage-bde -status C:
+Volume C: []
+[OS Volume]
+
+    Size:                 237.31 GB
+    BitLocker Version:    2.0
+    Conversion Status:    Fully Encrypted
+    Percentage Encrypted: 100.0%
+    Encryption Method:    XTS-AES 128
+    Protection Status:    Protection On
+    Lock Status:          Unlocked
+    Identification Field: Unknown
+    Key Protectors:
+        TPM And PIN
+        Numerical Password
+
+==============================================================================
+C1 and check 10. Network (19:33)
+==============================================================================
+
+InterfaceAlias NetworkCategory IPv4Connectivity
+-------------- --------------- ----------------
+Wi-Fi                   Public         Internet
+
+==============================================================================
+C3, C4, checks 6 and 7. Standard user (20:13 to 20:31)
+==============================================================================
+
+PS C:\Users\itc-admin> net localgroup Administrators <USER> /delete
+The command completed successfully.
+
+PS C:\Users\itc-admin> net localgroup Administrators
+Members
+-------------------------------------------------------------------------------
+Administrator
+itc-admin
+
+20:15, daily account, old session still open:
+PS C:\Users\<USER>\Blog> whoami /groups | Select-String 'S-1-5-32-544'
+BUILTIN\Administrators   Alias   S-1-5-32-544   Group used for deny only
+
+20:17, after a full sign-out: the same command gives no output.
+
+20:31, window opened with Start-Process powershell -Verb RunAs from the daily account:
+PS C:\WINDOWS\system32> whoami
+itc-uvy-ws01\itc-admin
+
+==============================================================================
+Check 8. Git and Docker as a standard user (20:15 to 20:25)
+==============================================================================
+
+PS C:\IHPC> git pull
+Already up to date.
+
+20:20, first read of the Docker group:
+PS C:\IHPC> net localgroup docker-users
+Members
+-------------------------------------------------------------------------------
+<USER>
+
+20:25, after the account was removed from the group, and a sign-out:
+PS C:\Users\<USER>> docker run --rm hello-world
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+PS C:\Users\<USER>> whoami /groups | Select-String 'docker'
+(no output)
+PS C:\Users\<USER>> net localgroup docker-users
+Members
+-------------------------------------------------------------------------------
+(none)
+
+==============================================================================
+Check 3. Search for a recovery key file, as itc-admin (20:31)
+==============================================================================
+
+PS C:\WINDOWS\system32> Get-ChildItem C:\Users -Recurse -Force -Filter '*BitLocker*Recovery*' -ErrorAction SilentlyContinue | Format-Table FullName
+(no output)
+
+==============================================================================
+Checks read by the owner on the screen
+==============================================================================
+
+Check 2   20:36  Cold start: the PIN is asked for before Windows starts.
+Check 4   20:36  Windows started with the recovery key typed from the paper.
+          20:39  The next restart asked for the PIN again, and the PIN worked.
+Check 9   20:28  Hyper-V Manager as itc-admin: PAW-01 is listed, state Off.
+Check 10  19:35  A test page was printed on the public network.
+Check 11  20:43  PuTTY opened COM3. The other end of the cable was loose.

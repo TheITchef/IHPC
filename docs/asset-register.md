@@ -1,12 +1,12 @@
 # Lab Asset Register — lists every item in the lab, where it is, how it is connected, and the evidence for each fact.
 
-**Status:** Approved · **Version:** 1.6 · **Last updated:** 2026-12-26 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.8 · **Last updated:** 2027-01-01 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
 This register is the single list of what the lab holds. Each row is one item or one connection. Each fact carries an evidence code and the date it was verified, or says "unknown".
 
-Version 0.1 covered the power distribution, read on 2026-12-04. Version 0.2 added the rack, the rack elevation, the wall sockets, the lower PDU's bars, the peripherals, the KVM switch, the patch panel and the data cables that pass through it, read on 2026-12-11. Version 0.3 adds the U30 shelf contents, the spare disks, the WAN switch and the backup disk (owner answers and label photos, 2026-12-11 evening). It also adds the server network ports, the cables outside the patch panel, the console equipment and the lower PDU's outputs, read on 2026-12-18. Version 0.4 adds the three network devices, read by console later the same day (6.15). Version 0.5 adds the servers, read by screen and KVM that evening (6.16). Version 0.6 adds the T470s (6.12) and the spare cable bags (6.14). The items left as unknown, by owner decision, are listed in 6.17. Version 0.7 adds the PAW-01 virtual machine and the Ubuntu USB stick, updates the T470s, and stops tracking the rack's position in the room (6.2), and corrects the console cable colours (6.13). Version 0.8 adds what the Phase 1 tests of 2026-12-23 showed: the itc-uvy-ms01 LOM1 path (6.9, 6.10), the rtr01 WAN cable (6.11), the PAW-01 virtual machine and the WAN switch (6.12), and the itc-uvy-ms01 hardware (6.16). Version 1.0 is the first approved version. Version 1.1 records the reset of itc-uvy-dc01 and the memory layout of itc-uvy-ms01 (6.16). Version 1.2 records the corrected cabling of itc-uvy-esxi02 (CR-0009): 6.9, 6.10, 6.11, 6.14 and 6.16. Version 1.3 records the repair of itc-uvy-ms01 and itc-uvy-esxi01 (CR-0008): 6.5, 6.10 and 6.16. Version 1.4 records the baseline of itc-uvy-esxi02 and itc-uvy-esxi01 (CR-0010): 6.7 and 6.16. Version 1.5 records the baseline of itc-uvy-ms01 (CR-0011): 6.16. Version 1.6 records that the removed memory module was sent for recycling: 6.16.
+Version 0.1 covered the power distribution, read on 2026-12-04. Version 0.2 added the rack, the rack elevation, the wall sockets, the lower PDU's bars, the peripherals, the KVM switch, the patch panel and the data cables that pass through it, read on 2026-12-11. Version 0.3 adds the U30 shelf contents, the spare disks, the WAN switch and the backup disk (owner answers and label photos, 2026-12-11 evening). It also adds the server network ports, the cables outside the patch panel, the console equipment and the lower PDU's outputs, read on 2026-12-18. Version 0.4 adds the three network devices, read by console later the same day (6.15). Version 0.5 adds the servers, read by screen and KVM that evening (6.16). Version 0.6 adds the T470s (6.12) and the spare cable bags (6.14). The items left as unknown, by owner decision, are listed in 6.17. Version 0.7 adds the PAW-01 virtual machine and the Ubuntu USB stick, updates the T470s, and stops tracking the rack's position in the room (6.2), and corrects the console cable colours (6.13). Version 0.8 adds what the Phase 1 tests of 2026-12-23 showed: the itc-uvy-ms01 LOM1 path (6.9, 6.10), the rtr01 WAN cable (6.11), the PAW-01 virtual machine and the WAN switch (6.12), and the itc-uvy-ms01 hardware (6.16). Version 1.0 is the first approved version. Version 1.1 records the reset of itc-uvy-dc01 and the memory layout of itc-uvy-ms01 (6.16). Version 1.2 records the corrected cabling of itc-uvy-esxi02 (CR-0009): 6.9, 6.10, 6.11, 6.14 and 6.16. Version 1.3 records the repair of itc-uvy-ms01 and itc-uvy-esxi01 (CR-0008): 6.5, 6.10 and 6.16. Version 1.4 records the baseline of itc-uvy-esxi02 and itc-uvy-esxi01 (CR-0010): 6.7 and 6.16. Version 1.5 records the baseline of itc-uvy-ms01 (CR-0011): 6.16. Version 1.6 records that the removed memory module was sent for recycling: 6.16. Version 1.7 records the new state of the WAN switch, the last use of the WAN cable, and the numbers of the USB-C network adapter (CR-0013): 6.11, 6.12 and 6.14. Version 1.8 records the hardened laptop with its new name, the encrypted USB stick, and that the ST750 is no longer used by the lab (CR-0014): 6.12. It also corrects where the console cables are: 6.13.
 
 ## 3. Scope
 
@@ -227,24 +227,25 @@ Read at the back of each server, look only. The far end is the patch panel port 
 | Cable | End A | End B | Tag | Evidence | Verified |
 |---|---|---|---|---|---|
 | oob01 port 8 cable | itc-uvy-oob01 port 8, plugged in | Loose in the rack. The PAW-01 connection point | Not read | R | 2026-12-18 |
-| rtr01 WAN cable (white, Cat6) | Not connected. itc-uvy-rtr01 port 8 has no cable | Not connected | "WAN" | S | 2026-12-24 |
+| rtr01 WAN cable (white, Cat6) | Not connected. itc-uvy-rtr01 port 8 has no cable | Not connected | "WAN" | S | 2026-12-26 |
 
-The rtr01 WAN cable lies on the owner's bench (S, 2026-12-24). It is connected only when a task needs it. It was last connected on 2026-12-23 from 23:33 to 00:15, for the internet tests (CR-0006).
+The rtr01 WAN cable lies on the owner's computer desk (S, 2026-12-26). It is connected only when a task needs it, to port 3 of the WAN switch. It was last connected on 2026-12-26 from 22:17 to 22:35, for the test of the router's firewall rule (CR-0013).
 
 ### 6.12 Items outside the rack
 
 | Item | Make and model | Part number | Serial | Location | Connections | Evidence | Verified |
 |---|---|---|---|---|---|---|---|
-| WAN switch | D-Link DGS-1100-08V2, smart managed switch, 8 ports. H/W A1, F/W 1.00.003 on the label. Own 5 V DC 1 A adapter | EGS110008V2E.A1E | ending 2914 | Owner's computer desk | Port 1: WAN from the provider. Port 2: home router. Ports 3–8: empty. Which wall socket its adapter uses: unknown | L, S | 2026-12-11 |
-| Backup disk (ST750) | Seagate FreeAgent GoFlex, 750 GB, USB external hard disk | 9ZF2NA-500 | ending 1P4G | Owner's computer desk | None | L, S | 2026-12-11 |
+| WAN switch | D-Link DGS-1100-08V2, smart managed switch, 8 ports. H/W A1, F/W 1.00.015 (1.00.003 on the label). Own 5 V DC 1 A adapter | EGS110008V2E.A1E | ending 2914 | Owner's computer desk | Port 1: WAN from the provider. Port 2: home router. Port 3: empty, for the rtr01 WAN cable. Ports 4–7: empty, turned off. Port 8: empty, used to reach the settings page. Which wall socket its adapter uses: unknown | L, S | 2026-12-26 |
+| ST750 | Seagate FreeAgent GoFlex, 750 GB, USB external hard disk. **Not used by the lab** since 2027-01-01 (CR-0014): it holds the only copy of private files. It is never formatted, encrypted or used for lab backups | 9ZF2NA-500 | ending 1P4G | Owner's computer desk | None | C, L, S | 2027-01-01 |
 | USB hub | Deltaco, 4 ports, USB 2.0. Model: not read | Unknown | Unknown | Owner's computer desk. Connected only for console sessions | None | S | 2026-12-18 |
-| T470s | Lenovo ThinkPad T470s. Intel Core i5-6300U, 2 cores. 12 GB memory (4 + 8). BIOS N1WET76W (1.55). Windows 11 Pro 26H2, build 26300.10253. Computer name T470S | 20JTS0NT09 (machine type and model) | ending BZH4 | Owner's computer desk | Wi-Fi (Intel AC 8260): home network, or the phone hotspot for console sessions. Ethernet port (Intel I219-LM): no cable. Reserved for the PAW-01 VM; Windows has no address on it. Console cable 2 on COM3 for console sessions (6.13) | C, S | 2026-12-23 |
+| itc-uvy-ws01 (T470s) | Lenovo ThinkPad T470s. Intel Core i5-6300U, 2 cores. 12 GB memory (4 + 8). Samsung MZVLW256HEHP disk, 256 GB, encrypted. TPM 2.0 (STMicroelectronics, 71.12). BIOS N1WET76W (1.55). Windows 11 Pro 26H2, build 26300.10253 (read 2026-12-18). Docker Desktop with WSL 2, for a course. Computer name itc-uvy-ws01 since 2027-01-01, before that T470S | 20JTS0NT09 (machine type and model) | ending BZH4 | Owner's computer desk | Wi-Fi (Intel AC 8260): home network or phone hotspot. Ethernet port (Intel I219-LM): no cable. Reserved for the PAW-01 VM; Windows has no address on it. Console cable 2 on COM3 for console sessions (6.13) | C, S | 2027-01-01 |
 | PAW-01 | Virtual machine (VM) on the T470s, Hyper-V. Generation 2, 2 processors, 4 GB memory, 40 GB virtual disk. Ubuntu Desktop 26.04.1 LTS. Computer name paw-01. Test stand-in for the validation re-run, not a hardened workstation | — | — | On the T470s. Off unless a task needs it | Virtual switch vSwitch-VLAN10, tied to the T470s Ethernet port. Address set to 10.10.0.10/24, gateway 10.10.0.1, no DNS. Tested with a cable on itc-uvy-oob01 Gi0/8 on 2026-12-23 and 2026-12-24 (CR-0005, CR-0006) | C | 2026-12-24 |
 | Ubuntu USB stick | SanDisk, 28.7 GB. Holds Ubuntu Desktop 26.04.1 LTS live, for itc-uvy-ms01 | Not read | Not read | Owner's computer desk | None | S | 2026-12-23 |
+| Evidence USB stick | 7.6 GB, make not read. Encrypted with BitLocker To Go. Holds the second copy of the raw evidence (`C:\IHPC-raw`, 47 files) | Not read | Not read | Not published: it holds sensitive data | None | C, S | 2027-01-01 |
 
-The WAN switch has a web management interface (Lab Asset Survey Run 2026-12-11, Finding 9). It is at factory default and was never configured by the owner, so its default password is still set (S, 2026-12-24, not checked on the switch).
+The WAN switch has a web management interface (Lab Asset Survey Run 2026-12-11, Finding 9). It was at factory default until 2026-12-26. Since then (CR-0013) it has new firmware and a new password, and D-Link Discovery Protocol and ports 4 to 7 are off. SNMP (remote monitoring) was already off. Its address is static, 10.90.90.90. The page is reached from port 8, with the switch isolated.
 
-The T470s's security state as read on 2026-12-18 (BitLocker, Hyper-V, administrators, Defender, firewall) is in Lab Asset Survey Run 2026-12-18, Finding 19. Command output: `docs/runs/evidence/2026-12-18/t470s-powershell.txt`. One change since: Hyper-V was enabled on 2026-12-22.
+The security state of itc-uvy-ws01 (encryption, accounts, network) is in CR-0014. Command output: `docs/runs/evidence/2027-01-01/`. The state before that is in Lab Asset Survey Run 2026-12-18, Finding 19.
 
 The build of PAW-01 is in `docs/runs/evidence/2026-12-22/t470s-paw-01-build.txt`.
 
@@ -252,12 +253,12 @@ The build of PAW-01 is in `docs/runs/evidence/2026-12-22/t470s-paw-01-build.txt`
 
 | Item | Make and model | Location | State as found | Evidence | Verified |
 |---|---|---|---|---|---|
-| Console cable, USB to mini-USB (light blue) | Not read | In the rack | Mini-USB end in itc-uvy-oob01's mini-USB console port. USB end loose | R | 2026-12-18 |
-| Console cable, USB to RJ45 (black) | Not read | In the rack | Both ends free | R | 2026-12-18 |
+| Console cable, USB to mini-USB (light blue) | Not read | Owner's computer desk | Both ends free. Until at least 2026-12-18 it was in itc-uvy-oob01's mini-USB console port. Date unplugged: not recorded | R | 2027-01-01 |
+| Console cable, USB to RJ45 (black) | Not read | In the rack | Both ends free | R | 2027-01-01 |
 
 - Cable colours corrected in version 0.7: earlier versions gave light blue for the USB-to-RJ45 cable (S, 2026-12-22, CR-0004).
 - itc-uvy-oob01 has two console ports: mini-USB and RJ45 (S, 2026-12-18).
-- No console cable is attached to itc-uvy-core01 or itc-uvy-rtr01 (R, 2026-12-18).
+- No console cable is attached to any device (R, 2027-01-01).
 - The Privileged Access Log calls the mini-USB cable "cable 1". "Cable 2" is the cable used for the RJ45 console sessions in its entries 3 and 4: the USB-to-RJ45 cable.
 - Cable 2 worked on the RJ45 console port of all three network devices, directly in the T470s, as COM3 at 9600 baud (C, 2026-12-18). Cable 1 is untested.
 
@@ -272,7 +273,7 @@ The build of PAW-01 is in `docs/runs/evidence/2026-12-22/t470s-paw-01-build.txt`
 | VGA cable | One spare VGA cable | — | — | U30 shelf | S | 2026-12-11 |
 | RACK STUDS box | "RACK STUDS Series II DUO" box | — | — | U30 shelf | L, S | 2026-12-11 |
 | Power cable | Schuko cord taken out of the screen on 2026-12-18 (Lab Asset Survey Run 2026-12-18, Planned change 1). Probably the test cable that powered the screen until about 20:45 on 2026-12-04 | — | — | In a spare cable bag | R, S | 2026-12-18 |
-| Network adapter | Lenovo RJ45-to-USB-C. It was on the loose end of the cable in itc-uvy-core01 port 40, removed on 2026-12-25 (CR-0009) | Not read | Not read | In a spare cable bag, with that cable | S | 2026-12-25 |
+| Network adapter | Lenovo RJ45-to-USB-C. It was on the loose end of the cable in itc-uvy-core01 port 40, removed on 2026-12-25 (CR-0009). Used on 2026-12-26 to reach the WAN switch (CR-0013) | FRU 03X7456 | ending 5CRS | In a spare cable bag, with network cables | L, S | 2026-12-26 |
 | Spare cable bags | Bags of spare network cables, power cables and similar. Consumables: contents are not itemised (owner decision, 2026-12-18). Hold the Schuko cord (Power cable row) | — | — | A closet in the owner's home, outside the lab | S | 2026-12-18 |
 
 ### 6.15 Network devices

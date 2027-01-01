@@ -6,27 +6,23 @@ kanban-plugin: board
 
 ## Backlog
 
-- [ ] [[T470s hardening and access rules]]
-    - Priority: 3
-    - Why: the disk is not encrypted, the daily account is an administrator, and the Wi-Fi rule does not work with one laptop.
-    - Before the domain is created: BitLocker and the standard user.
-    - Done when: BitLocker is on, the daily account is a standard user, the computer name is set, raw evidence has a second, encrypted copy, and Privileged Access Log 1.1 is published with a correct baseline and a tested or rejected phone console.
-- [ ] [[Network device hardening]]
-    - Priority: 4
-    - First, before the WAN cable is connected again: a rule on rtr01 for internet traffic to the router itself, and a new password on the WAN switch.
-    - Then: console login and idle logout, VTP and spanning tree (VLAN 20 included), clocks, PoE off on unused ports, Null0 for unused 10.x on core01.
-    - Leftovers: core01 Gi1/0/34 label and VLAN, call-home, access mode on Gi1/0/40, PnP files. oob01 dhcp-snoop file. rtr01 IOS image from 2015.
-    - Done when: the devices and the design match.
-- [ ] [[dc01 - first domain controller]]
-    - Priority: 5
-    - Why: Phase 2 starts here. dc01 is at baseline, with no operating system.
-    - Decide first: the domain name.
-    - Done when: Windows Server runs on dc01, the domain exists, DNS and DHCP answer, and the as-built notes are in the repo.
 - [ ] [[AD redundancy - DC02 and backup, no RAID1]]
-    - Priority: 6
+    - Priority: 5
     - Why: dc01 has one disk. No RAID1, risk accepted (2026-12-03, confirmed 2026-12-25).
-    - Until DC02 runs: dc01 is backed up to the ST750 (encrypted), and one restore is tested.
+    - Until DC02 runs: dc01 is backed up to an encrypted disk, and one restore is tested. Not the ST750: it holds private files (CR-0014). Candidate: SD-04 in a USB case. Read its content and health first.
+    - ms01 gets Windows Server 2022 Datacenter, DC02 gets Standard, both evaluation (decided 2026-12-26).
+    - Decide before Windows is installed on ms01: Secure Boot, and disk encryption without a TPM.
+    - Before oob01 Gi0/3 is opened: read that the iLO network is off, its name, the list of users and the permissions of Administrator. The new password can only be tested once that network is on.
+    - Watch for error 312 on ms01 at every start.
     - Done when: ms01 runs Hyper-V, DC02 runs there as a VM and replicates with dc01, and the restore test has a run record.
+- [ ] [[Network device hardening]]
+    - Priority: 6
+    - Console login and idle logout, VTP and spanning tree (VLAN 20 included), clocks, PoE off on unused ports, Null0 for unused 10.x on core01.
+    - Leftovers: core01 Gi1/0/34 label and VLAN, call-home, access mode on Gi1/0/40, PnP files. oob01 dhcp-snoop file. rtr01 IOS image from 2015.
+    - Decide if the router's own outbound traffic is limited (Routing and ACL Design, 6.4).
+    - Faster rollback: test `configure replace`. Not tested, risk accepted 2027-01-01. Until then: erase and rebuild.
+    - Idea: test router rules behind the home router first, before the real internet line.
+    - Done when: the devices and the design match.
 - [ ] [[Later - ideas for when there is budget]]
     - No priority. Cable tags that are easier to read, a second patch panel, coloured patch cables.
 
@@ -41,16 +37,15 @@ kanban-plugin: board
 
 ## WIP
 
-- [ ] [[Phase 2 server build - decisions and open checks]]
-    - Priority: 2
-    - Why: 2026-12-26, left from the baseline of the four servers (CR-0007, CR-0010, CR-0011).
-    - Decide first, before the dc01 build: Windows Server version, licence and install media. Time source for dc01.
-    - Before the switch port of an iDRAC or the iLO is opened: read that its network is off, test the new password, read the list of users. For dc01 the port is core01 Gi1/0/10.
-    - ms01 also: read the iLO name (not verified in CR-0011) and the permissions of Administrator.
-    - Decide before Windows is installed: Secure Boot on dc01 and ms01, the TPM on dc01, disk encryption on ms01, which has no TPM. dc01 needs Boot Mode UEFI.
-    - At the next start: note which servers start by themselves, and watch for error 312 on ms01.
-    - Done when: every check has a result, and the decisions are in the build plan.
-
+- [ ] [[dc01 - first domain controller]]
+    - Priority: 4
+    - Why: Phase 2 starts here. dc01 is at baseline, with no operating system.
+    - Handover 2026-12-26: seven decisions are in CR-0012 (Draft 0.1), branch `feature/dc01-build-plan`, commit 88d3ca0, not merged. Next: answer its open points (6.6), then write the steps, backout and checks. No work starts before the plan is approved.
+    - The laptop condition in CR-0012 is met (CR-0014, 2027-01-01).
+    - Before core01 Gi1/0/10 is opened: read that the iDRAC network is off, and the list of users. Its new password cannot be tested while the network is off (CR-0007).
+    - At the first power-on: note which servers start by themselves. Run V14 and V15 again on the router.
+    - When dc01 first goes online: check that its traffic passes the new router rule (CR-0013).
+    - Done when: Windows Server runs on dc01, the domain exists, DNS and DHCP answer, and the as-built notes are in the repo.
 
 
 ## Review
@@ -58,6 +53,9 @@ kanban-plugin: board
 
 
 ## Done
+- [ ] [[T470s hardening and access rules]] — Done 2027-01-01: CR-0014, PR #54, squash commit 9faa684. The disk is encrypted with a PIN at start, daily work is a standard user, and `itc-admin` is the administrator. The laptop is called itc-uvy-ws01. The raw evidence has a second, encrypted copy. Privileged Access Log 1.1 has new access rules. The phone console is rejected, no break-glass workstation is an accepted risk. Learned: group changes count from the next sign-in. Next: "dc01 - first domain controller".
+- [ ] [[WAN protection - rtr01 and the D-Link switch]] — Done 2027-01-01: CR-0013, PR #53, squash commit 796216b. The router drops internet traffic to itself, except DHCP answers and replies to its own traffic. The WAN switch has new firmware and a new password, and unused ports are off. The documents were read on paper and corrected. Learned: the saved switch configurations do not hold the VLANs, so a rebuild needs both (Device Configuration, 6.5). Next: "T470s hardening and access rules".
+- [ ] [[Phase 2 server build - decisions and open checks]] — Done 2026-12-26: the seven dc01 decisions are in CR-0012 (Draft 0.1, branch `feature/dc01-build-plan`, commit 88d3ca0). Re-scoped: the checks at the rack moved to "dc01 - first domain controller", the ms01 decisions and checks to "AD redundancy - DC02 and backup, no RAID1". New card "WAN protection - rtr01 and the D-Link switch", split from "Network device hardening". Next: that card.
 - [ ] [[Operating model and Master Document]] — Done 2026-12-26: PR #52, squash commit 6698e52. Master Document 1.2 (working rules, repo map), Operational Change Procedure 1.4 (one change record per server build), Change-Management SOP 1.1, `Obsidian/` removed. Next: "Phase 2 server build - decisions and open checks".
 - [ ] [[Backlog cleanup]] — Done 2026-12-26: 11 cards became 7, six with a priority (commit 6f94bae). PR #51, squash commit ce4ee1a: CR-0003 check results, card names in two documents, Asset Register 1.6, learning note. Open survey findings are on their cards. Findings 1 and 4 (one power feed, core01 on one strip) are accepted risks. The other findings are fixed, or closed with no effect on Phase 2. Next: "Operating model and Master Document".
 - [ ] [[Reset All Servers to Baseline (normal change)]] — Done 2026-12-26: dc01 in CR-0007 (PR #46), esxi02 and esxi01 in CR-0010 (PR #49), ms01 in CR-0011 (PR #50, squash commit 5d31223). BIOS at defaults, new management chip passwords, their network off. Open checks moved to the card "Phase 2 server build - decisions and open checks".

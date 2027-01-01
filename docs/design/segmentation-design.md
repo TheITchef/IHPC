@@ -1,6 +1,6 @@
 # Segmentation Design — defines the separated areas of the lab network and the reason for each boundary.
 
-**Status:** Approved · **Version:** 1.1 · **Last updated:** 2026-12-24 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.2 · **Last updated:** 2026-12-26 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -12,6 +12,8 @@ Everything after this card is built per segment. Getting a boundary wrong here m
 
 **Version 1.1 corrects three facts against the rack.** It names PAW-01 correctly, describes the upstream switch as managed, and adds the itc-uvy-dc01 controller. The segments and their boundaries are unchanged.
 
+**Version 1.2 corrects one fact.** The upstream switch no longer has its factory settings (CR-0013, 2026-12-26).
+
 ## 3. Scope
 
 Covers the separated areas of the lab network, what belongs in each, and why each boundary exists.
@@ -22,7 +24,7 @@ Covers Phase 1 only. Segments needed later for virtual machine traffic, storage 
 
 ## 4. Dependencies
 
-- Physical Port Map (Approved 1.3) — what is cabled to what, and the interfaces still free.
+- Physical Port Map (Approved 1.5) — what is cabled to what, and the interfaces still free.
 
 ## 5. Deliverables
 
@@ -93,7 +95,7 @@ Controllers are limited by rules inside the segment instead. Splitting them out 
 
 **The home network and the internet.** Both sit beyond the edge router. The lab treats them as untrusted. Nothing outside may open a connection into the lab.
 
-**The upstream distribution switch.** It is a managed switch (it has a settings page) that still has its factory settings. Anything plugged into it shares a broadcast domain with the router's WAN port. It also carries the home network and is not a lab device, so the lab does not rely on it for protection.
+**The upstream distribution switch.** It is a managed switch (it has a settings page). Its settings were changed under CR-0013, and are listed in the Lab Asset Register. Anything plugged into it shares a broadcast domain with the router's WAN port. It also carries the home network, so the lab does not rely on it for protection. Changes to its settings follow the Operational Change Procedure (CR-0013, 6.3).
 
 **The T470s.** A general-purpose machine. Its Windows system uses the home network and has no address in any lab segment. PAW-01, the virtual machine that runs on it, belongs to the management segment. PAW-01 is disconnected by default and connected only for a session recorded in the Privileged Access Log.
 
