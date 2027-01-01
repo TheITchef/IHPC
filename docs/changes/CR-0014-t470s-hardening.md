@@ -1,6 +1,6 @@
 # CR-0014 T470s hardening — plans and records how the admin laptop is made safe before the domain is created.
 
-**Status:** Approved · **Version:** 1.1 · **Last updated:** 2027-01-01 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.2 · **Last updated:** 2027-01-01 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -294,6 +294,8 @@ Added 2027-01-01.
 3. C1 and C2 were done while the encryption was running. Response: continue.
 4. C3: shorter commands (`net localgroup`) were typed by hand, with the same effect. The daily account still had an open session, so it kept its old rights until a full sign-out at 20:17. Response: continue.
 5. Check 8: the daily account was already in the group `docker-users`. The before state did not show this. The first test therefore proved nothing. The account was removed from the group, and Docker still worked. Response: continue.
+
+**Missing from the plan.** Device Configuration also became untrue with this change, but part 5 does not name it. It said that PAW-01 reaches the serial consoles. It is corrected together with the others (version 1.6).
 
 **Evidence:** `docs/runs/evidence/2027-01-01/t470s-results.txt`.
 

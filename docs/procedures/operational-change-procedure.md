@@ -1,6 +1,6 @@
 # Operational Change Procedure — defines how changes to the lab's hardware and configuration are planned, approved, made and recorded.
 
-**Status:** Approved · **Version:** 1.4 · **Last updated:** 2026-12-26 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.5 · **Last updated:** 2027-01-01 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -14,26 +14,30 @@ The procedure follows ITIL 4 change enablement (the industry's standard practice
 
 **Version 1.4** adds the rule for server builds (6.10): one change record per build. The general working rules of the project are in the Master Document.
 
+**Version 1.5** brings some changes to the admin laptop into scope (part 3, decided in CR-0014), and closes the question of an emergency console (6.7).
+
 ## 3. Scope
 
 ### In scope
 
 - Any modification to a lab device or its connections: hardware, cabling, power, firmware, BIOS and BMC settings, and device configuration.
 - Physical work inside the rack, even when no connection is meant to change.
+- On the admin laptop itc-uvy-ws01 (the Lenovo T470s): disk encryption, administrator accounts, computer name and firmware.
 
 ### Out of scope
 
 - Changes to project documents (see Change-Management SOP).
 - Privileged sessions that change nothing (see Privileged Access Log).
 - Read-only surveys and inspections. These are recorded as records, not changes.
-- Changes to PAW-01 or the T470s it runs on. They are a workstation, not lab infrastructure.
+- Everyday use of the admin laptop: updates, programs and normal settings.
+- Changes to PAW-01, the virtual machine on that laptop.
 
 ## 4. Dependencies
 
 - **Documentation Standard** (Approved 1.1) — change records are records (6.1), and Rules 6 and 7 apply to them.
 - **Change-Management SOP** (Approved 1.1) — the review process a normal change record passes through before work starts.
-- **Privileged Access Log** (Approved 1.0) — every change made over a privileged session is linked to its log entry.
-- **Physical Port Map** (Approved 1.3) — the reference that cable and port work is verified against.
+- **Privileged Access Log** (Approved 1.1) — every change made over a privileged session is linked to its log entry.
+- **Physical Port Map** (Approved 1.5) — the reference that cable and port work is verified against.
 
 ## 5. Deliverables
 
@@ -49,7 +53,7 @@ The procedure follows ITIL 4 change enablement (the industry's standard practice
 
 ### 6.1 What counts as a change
 
-A change is any modification to a lab device or its connections:
+A change is any modification to a lab device or its connections. For the admin laptop, only the items named in part 3 count.
 
 - **Hardware:** adding, removing or moving a component, such as a disk, power supply or card.
 - **Cabling:** connecting, disconnecting, re-routing or re-seating any cable, including power cords.
@@ -141,7 +145,7 @@ A kind of change joins this catalogue only after it has been made successfully a
 |---|---|
 | Purpose | Connect PAW-01 (the privileged workstation) to the management segment when a task needs it. |
 | Device | itc-uvy-oob01, port Gi0/8. |
-| Steps | Before the cable goes in: Wi-Fi and Bluetooth are off on the T470s, and it is on no other network. Enable the port at the start of the session. At the end, unplug the cable at the T470s and shut the port. Do not save the running configuration, so a restart returns the port to shut. |
+| Steps | Before the cable goes in: Wi-Fi and Bluetooth are off on the laptop itc-uvy-ws01, checked in the adapter list, and it is on no other network. Enable the port at the start of the session. At the end, unplug the cable at the laptop and shut the port. Do not save the running configuration, so a restart returns the port to shut. |
 | Verification | At start: the port is up and connected. At end: the port is administratively down. |
 | Backout | Shut the port. |
 | Risk | Low. The port connects one known workstation to its own segment, for one logged session. |
@@ -155,7 +159,7 @@ An emergency change is allowed only at priority P1 (6.3).
 - Make the smallest change that stops the harm. Anything more waits for a normal change.
 - Write the full change record within 24 hours, including the Post-implementation review. The review states why the change could not wait.
 
-**No break-glass workstation.** The lab has one workstation, the T470s that PAW-01 runs on. If it cannot be used in an emergency, the harm is stopped by hand: a cable is unplugged, or the device is powered off (see Containment, 6.3). Nothing in the lab has to stay online, so this is always possible. A change to a device's configuration waits until a working computer is available. This is an accepted risk. Finding a real break-glass workstation is tracked by the board card "T470s hardening and access rules".
+**No break-glass workstation.** The lab has one computer, the laptop itc-uvy-ws01 that PAW-01 runs on. If it cannot be used in an emergency, the harm is stopped by hand: a cable is unplugged, or the device is powered off (see Containment, 6.3). Nothing in the lab has to stay online, so this is always possible. A change to a device's configuration waits until a working computer is available. This is an accepted risk, confirmed by the owner on 2027-01-01. The phone was rejected as an emergency console (CR-0014, 6.4). The risk ends when the lab gets a second computer.
 
 ### 6.8 Changes found after they were made
 
