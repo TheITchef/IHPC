@@ -1,6 +1,6 @@
 # Validation and Handover — defines how the Phase 1 fabric is proven correct, and the state it hands to Phase 2.
 
-**Status:** Approved · **Version:** 1.8 · **Last updated:** 2026-12-26 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.9 · **Last updated:** 2027-01-01 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -28,6 +28,8 @@ The handover records what Phase 1 leaves behind — a routed, filtered, document
 
 **Version 1.8 follows the new rule for traffic to the edge router itself** (CR-0013, 2026-12-26). V14 and V15 have new expected results, 6.5 describes the new protection, and one open item in 6.8 is closed.
 
+**Version 1.9 follows the hardening of the laptop** (CR-0014, 2027-01-01). Its row is gone from the list in 6.8, and 6.9.2 describes the laptop as it is now. No test has changed.
+
 ## 3. Scope
 
 ### In scope
@@ -51,8 +53,8 @@ This card validates the Phase 1 fabric, so it depends on every approved Phase 1 
 - **Segmentation Design** (Approved 1.2) — the three segments and the trust boundaries between them. Defines what "correctly isolated" means — the boundaries the deny tests prove hold.
 - **VLAN and IP Address Plan** (Approved 1.1) — the VLAN IDs, subnets, and gateway addresses. The source for every concrete address a test uses as a source or destination.
 - **Routing and ACL Design** (Approved 1.3) — the routing responsibilities, the transit link, the static return route, and the management flow matrix. Defines what "routes where allowed, denies where required" means — the expected results the routing, ACL, and NAT tests check against.
-- **Device Configuration and Bring-Up** (Approved 1.5) — the configuration actually applied to each device. The fabric under test; every test proves a line of this document does what it was written to do.
-- **Lab Asset Register** (Approved 1.7) — the cable path from the test host to its switch port.
+- **Device Configuration and Bring-Up** (Approved 1.6) — the configuration actually applied to each device. The fabric under test; every test proves a line of this document does what it was written to do.
+- **Lab Asset Register** (Approved 1.8) — the cable path from the test host to its switch port.
 
 ## 5. Deliverables
 
@@ -232,7 +234,6 @@ Two earlier runs led to these corrections. The run of 2026-09-11 brought the dev
 |---|---|
 | No network device asks for a login on the console. | Network device hardening |
 | The VTP and spanning-tree settings on the switches are not covered by any design. VTP copies VLAN lists between switches. Spanning tree prevents network loops. | Network device hardening |
-| The Wi-Fi rule of the Privileged Access Log does not work with one workstation, and there is no break-glass workstation. | T470s hardening and access rules |
 
 ### 6.9 Loose-end closures
 
@@ -250,11 +251,13 @@ Two build-time exceptions bypassed the fabric's own rules during construction. B
 
 *What it was.* A privileged host with a path into the lab, used during build.
 
-*Decision.* The T470s is the sole lab-access host and carries the PAW-01 name. The break-glass terms apply to it: no standing access, physical reconnect required to use, use logged. It is not left permanently connected — reconnection is a deliberate, logged act when break-glass is invoked.
+*Decision.* The laptop, a Lenovo T470s, is the sole lab-access host. The break-glass terms apply to it: no standing access, physical reconnect required to use, use logged. It is not left permanently connected — reconnection is a deliberate, logged act when break-glass is invoked.
 
-*Current state, honestly stated (2026-12-24).* The T470s runs Windows 11 Pro with general internet access. It is not a hardened, single-purpose privileged access workstation. Windows itself reaches the lab by console cable only. The connection to VLAN 10 is reserved for the PAW-01 VM, which was built on 2026-12-22 and used in both test runs of 2026-12-23. The control that is real today is **physical**: the T470s cannot reach the lab without being deliberately connected, and each connection is logged in the Privileged Access Log. Hardening is deferred future work, not a Phase 1 claim.
+*Names.* Since 2027-01-01 the laptop is called itc-uvy-ws01. PAW-01 is only the virtual machine on it. Before that, this section used PAW-01 for both.
 
-*One workstation, not two.* Until November 2026 a second machine, the PN52, held the document and Git work. It is gone, and the T470s now does that work too. This is a weaker separation than the original decision assumed, and the lab has no second workstation if the T470s fails.
+*Current state, honestly stated (2027-01-01).* The laptop runs Windows 11 Pro with general internet access. Its disk is encrypted, and daily work runs as a standard user (CR-0014). It is still not a single-purpose privileged access workstation. Windows itself reaches the lab by console cable only, unless a change record allows more. The connection to VLAN 10 is reserved for the PAW-01 VM, which was built on 2026-12-22 and used in both test runs of 2026-12-23. The control that is real today is **physical**: the laptop cannot reach the lab without being deliberately connected, and each connection is logged in the Privileged Access Log. Hardening of PAW-01 is Phase 3 work, not a Phase 1 claim.
+
+*One workstation, not two.* Until November 2026 a second machine, the PN52, held the document and Git work. It is gone, and the T470s now does that work too. This is a weaker separation than the original decision assumed, and the lab has no second workstation if the T470s fails. That is an accepted risk (Operational Change Procedure, 6.7).
 
 *Status: decided, applied at the bench.* PAW-01 ends Phase 1 physically disconnected from the lab, reconnected only under break-glass.
 
@@ -283,6 +286,7 @@ Two build-time exceptions bypassed the fabric's own rules during construction. B
 - **CR-0004 Apply Device Configuration 1.2** — the change that applied the configuration under test.
 - **CR-0005 Open the test ports** and **CR-0006 Internet tests** — the changes the two runs were made under.
 - **CR-0013 WAN protection** — the change that added and tested the rule for traffic to the router itself.
+- **CR-0014 T470s hardening** — the change behind the state in 6.9.2.
 - **Lab Asset Register** — the cable paths and port facts behind the test hosts.
 - **Operational Change Procedure** — the process for opening the test ports.
 - **Privileged Access Log** — where each PAW-01 connection is recorded.

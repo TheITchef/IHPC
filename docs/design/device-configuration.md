@@ -1,6 +1,6 @@
 # Device Configuration and Bring-Up — turns the Phase 1 designs into the actual commands that configure each device.
 
-**Status:** Approved · **Version:** 1.5 · **Last updated:** 2027-01-01 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.6 · **Last updated:** 2027-01-01 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -27,6 +27,8 @@ The document covers Phase 1 only. All network devices are administered by serial
 **Version 1.4 follows the corrected cabling of itc-uvy-esxi02** (CR-0009, 2026-12-25) and changes nothing on the devices. It affects one port on the core switch (6.1) and one on the management switch (6.3).
 
 **Version 1.5 adds the firewall rule for traffic to the edge router itself** (6.2). It was applied and tested on 2026-12-26 (CR-0013). It also corrects which files a rebuild uses (6.5).
+
+**Version 1.6 corrects one sentence about PAW-01** and changes nothing on the devices: the serial console is reached from the laptop, not from PAW-01 (CR-0014).
 
 ## 3. Scope
 
@@ -210,7 +212,7 @@ Descriptions are kept to plain ASCII. Punctuation such as em-dashes can be mangl
 
 The address ranges for admin workstations, hardware controllers and network devices are in the VLAN and IP Address Plan, 6.4.
 
-**PAW-01 is the lab's only privileged access workstation.** Earlier revisions of this document referred to PAW-02; that identity no longer exists. The single privileged access workstation is PAW-01, which reaches the lab either by connecting to a management-segment port or by serial console, under the break-glass terms recorded in the Validation and Handover document.
+**PAW-01 is the lab's only privileged access workstation.** Earlier revisions of this document referred to PAW-02; that identity no longer exists. It is a virtual machine on the laptop itc-uvy-ws01, and it reaches the lab by connecting to a management-segment port, under the break-glass terms recorded in the Validation and Handover document. The serial consoles are reached from Windows on the same laptop.
 
 **Management ACLs**
 

@@ -1,0 +1,241 @@
+T470s - present state, 2027-01-01, 16:48 to 17:42
+Card: T470s hardening and access rules. Before state for CR-0014.
+Read only, in an administrator PowerShell window. Pasted as text in the project chat.
+No lab cable was connected and the rack was off: no Privileged Access Log entry.
+Sanitised: the Windows user name is <USER>. Wi-Fi names are <HOME>, <PHONE> and <OLD PHONE>.
+One identifier is <REMOVED>. The folder names on the ST750 are private and left out.
+Long values that the window had cut are marked with "..." or the character it showed.
+
+==============================================================================
+1. Disk and security chip (16:48)
+==============================================================================
+
+PS C:\IHPC> Get-Tpm | Format-List TpmPresent, TpmReady, TpmEnabled, TpmActivated, TpmOwned, ManufacturerVersion, LockedOut
+
+TpmPresent          : True
+TpmReady            : True
+TpmEnabled          : True
+TpmActivated        : True
+TpmOwned            : True
+ManufacturerVersion : 71.12.17568.4100
+LockedOut           : False
+
+PS C:\IHPC> Get-Tpm | Format-List ManufacturerIdTxt        (read at about 16:50)
+
+ManufacturerIdTxt : STM
+
+PS C:\IHPC> Get-CimInstance -Namespace root\cimv2\Security\MicrosoftTpm -ClassName Win32_Tpm | Format-List SpecVersion
+
+SpecVersion : 2.0, 0, 1.16
+
+PS C:\IHPC> Confirm-SecureBootUEFI
+True
+
+PS C:\IHPC> manage-bde -status
+Volume C: []
+[OS Volume]
+
+    Size:                 237.31 GB
+    BitLocker Version:    None
+    Conversion Status:    Fully Decrypted
+    Percentage Encrypted: 0.0%
+    Encryption Method:    None
+    Protection Status:    Protection Off
+    Lock Status:          Unlocked
+    Identification Field: None
+    Key Protectors:       None Found
+
+PS C:\IHPC> reagentc /info
+    Windows RE status:         Enabled
+    Windows RE location:       \\?\GLOBALROOT\device\harddisk0\partition4\Recovery\WindowsRE
+    Boot Configuration Data (BCD) identifier: <REMOVED>
+    Windows RE Version:        10.0.26100.10247
+
+PS C:\IHPC> Get-Disk | Format-Table Number, FriendlyName, BusType, PartitionStyle, Size
+
+Number FriendlyName               BusType PartitionStyle         Size
+------ ------------               ------- --------------         ----
+     0 SAMSUNG MZVLW256HEHP-000L7 NVMe    GPT            256060514304
+
+PS C:\IHPC> Get-Partition | Format-Table DiskNumber, PartitionNumber, DriveLetter, Type, Size
+
+DiskNumber PartitionNumber DriveLetter Type             Size
+---------- --------------- ----------- ----             ----
+         0               1            System      209715200
+         0               2            Reserved     16777216
+         0               3           C Basic    254811308032
+         0               4            Recovery   1020264448
+
+PS C:\IHPC> Get-Volume -DriveLetter C | Format-List FileSystem, Size, SizeRemaining
+
+FileSystem    : NTFS
+Size          : 254811303936
+SizeRemaining : 177693978624
+
+==============================================================================
+2. Accounts (about 16:50)
+==============================================================================
+
+PS C:\IHPC> whoami
+t470s\<USER>
+PS C:\IHPC> hostname
+T470S
+
+PS C:\IHPC> Get-LocalUser | Format-Table Name, Enabled, PrincipalSource, PasswordRequired, LastLogon
+
+Name               Enabled  PrincipalSource PasswordRequired LastLogon
+----               -------  --------------- ---------------- ---------
+Administrator        False            Local             True
+DefaultAccount       False            Local            False
+Guest                False            Local            False
+<USER>                True MicrosoftAccount             True
+WDAGUtilityAccount   False            Local             True
+
+PS C:\IHPC> Get-LocalGroupMember -Group 'Administrators' | Format-Table Name, ObjectClass, PrincipalSource
+
+Name                ObjectClass  PrincipalSource
+----                -----------  ---------------
+T470S\Administrator User                   Local
+T470S\<USER>        User        MicrosoftAccount
+
+PS C:\IHPC> Get-LocalGroupMember -Group 'Hyper-V Administrators' | Format-Table Name, ObjectClass, PrincipalSource
+(no output: the group is empty)
+
+PS C:\IHPC> Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' | Format-List EnableLUA, ConsentPromptBehaviorAdmin, ConsentPromptBehaviorUser, PromptOnSecureDesktop
+
+EnableLUA                  : 1
+ConsentPromptBehaviorAdmin : 5
+ConsentPromptBehaviorUser  : 3
+PromptOnSecureDesktop      : 1
+
+PS C:\IHPC> Get-VM | Format-Table Name, State
+
+Name   State
+----   -----
+PAW-01   Off
+
+PS C:\IHPC> Get-NetAdapter | Format-Table Name, InterfaceDescription, Status
+
+Name                               InterfaceDescription                     Stat
+                                                                            us
+----                               --------------------                     ----
+Wi-Fi                              Intel(R) Dual Band Wireless-AC 8260      Up
+vEthernet (Default Switch)         Hyper-V Virtual Ethernet Adapter         Up
+Ethernet                           Intel(R) Ethernet Connection I219-LM     Dis…
+Bluetooth Network Connection       Bluetooth Device (Personal Area Network) Dis…
+vEthernet (WSL (Hyper-V firewall)) Hyper-V Virtual Ethernet Adapter #2      Up
+
+==============================================================================
+3. Docker, raw evidence and the ST750 (about 16:56)
+==============================================================================
+
+PS C:\IHPC> wsl --list --verbose
+  NAME              STATE           VERSION
+* docker-desktop    Stopped         2
+
+PS C:\IHPC> Get-ChildItem C:\IHPC-raw | Format-Table Name, LastWriteTime
+
+Name       LastWriteTime
+----       -------------
+2026-12-04 12/4/2026 8:54:26 PM
+2026-12-11 12/11/2026 9:57:52 PM
+2026-12-18 12/18/2026 8:00:36 PM
+2026-12-22 12/22/2026 8:03:29 PM
+2026-12-23 12/24/2026 12:09:00 AM
+
+PS C:\IHPC> Get-ChildItem C:\IHPC-raw -Recurse -File | Measure-Object Length -Sum | Format-List Count, Sum
+
+Count : 47
+Sum   : 9657610
+
+PS C:\IHPC> Get-Disk | Format-Table Number, FriendlyName, BusType, PartitionStyle, HealthStatus, Size
+
+Number FriendlyName               BusType PartitionStyle HealthStatus       Size
+------ ------------               ------- -------------- ------------       ----
+     0 SAMSUNG MZVLW256HEHP-000L7 NVMe    GPT            Healthy      …060514304
+     1 Seagate FreeAgent GoFlex   USB     MBR            Healthy      …156373504
+
+ST750: one NTFS volume, label ST750, 750153363456 bytes. 24 folders on the top level, all private.
+They exist only on this disk (owner statement, 16:57).
+
+==============================================================================
+4. Wi-Fi log, to check the Privileged Access Log (17:22)
+==============================================================================
+
+Source: Windows log Microsoft-Windows-WLAN-AutoConfig/Operational, events 8001 (connected) and
+8003 (disconnected). Oldest entry in the log: 2026-11-19 00:16.
+Which name is which network: owner statement for <OLD PHONE>, read from the pattern for the others.
+
+--- 2026-12-18 16:30 to 18:00
+2026-12-18 16:43:20  DISCONNECTED  <HOME>
+2026-12-18 16:43:23  CONNECTED     <OLD PHONE>
+2026-12-18 17:44:47  DISCONNECTED  <OLD PHONE>
+2026-12-18 17:44:48  CONNECTED     <HOME>
+--- 2026-12-22 19:00 to 20:15
+2026-12-22 19:16:15  DISCONNECTED  <HOME>
+2026-12-22 19:16:36  CONNECTED     <PHONE>
+2026-12-22 19:58:46  DISCONNECTED  <PHONE>
+2026-12-22 19:58:46  CONNECTED     <HOME>
+--- 2026-12-23 18:45 to 2026-12-24 01:00
+2026-12-23 18:53:00  DISCONNECTED  <HOME>
+2026-12-23 18:53:00  CONNECTED     <PHONE>
+2026-12-23 20:41:15  DISCONNECTED  <PHONE>
+2026-12-23 21:10:31  CONNECTED     <PHONE>
+2026-12-23 21:25:35  DISCONNECTED  <PHONE>
+2026-12-23 21:25:35  CONNECTED     <HOME>
+2026-12-23 22:55:16  DISCONNECTED  <HOME>
+2026-12-23 22:55:17  CONNECTED     <PHONE>
+2026-12-23 23:58:15  DISCONNECTED  <PHONE>
+2026-12-24 00:27:32  CONNECTED     <PHONE>
+2026-12-24 00:44:24  DISCONNECTED  <PHONE>
+2026-12-24 00:44:24  CONNECTED     <HOME>
+--- 2026-12-26 20:00 to 23:00
+2026-12-26 20:27:46  DISCONNECTED  <HOME>
+2026-12-26 21:12:38  CONNECTED     <HOME>
+2026-12-26 21:20:06  DISCONNECTED  <HOME>
+2026-12-26 21:20:11  CONNECTED     <HOME>
+2026-12-26 21:20:39  DISCONNECTED  <HOME>
+2026-12-26 21:24:51  CONNECTED     <HOME>
+2026-12-26 22:03:09  DISCONNECTED  <HOME>
+2026-12-26 22:03:09  CONNECTED     <PHONE>
+2026-12-26 22:27:20  DISCONNECTED  <PHONE>
+2026-12-26 22:27:29  CONNECTED     <HOME>
+
+Result:
+- Wi-Fi was off every time a network cable connected the T470s to the lab.
+- Privileged Access Log entry 12 is wrong. It says phone hotspot from 22:03 to 22:40. The T470s was
+  back on the home Wi-Fi from 22:27:29. The console cable was connected until 22:39.
+
+==============================================================================
+5. The USB stick for the raw evidence (17:42)
+==============================================================================
+
+Encrypted by the owner between 17:31 and 17:42, before the plan was written. Empty at this read.
+
+PS C:\IHPC> manage-bde -status
+Volume D: [MS INFO]
+[Data Volume]
+
+    Size:                 7.59 GB
+    BitLocker Version:    2.0
+    Conversion Status:    Used Space Only Encrypted
+    Percentage Encrypted: 100.0%
+    Encryption Method:    AES 128
+    Protection Status:    Protection On
+    Lock Status:          Unlocked
+    Identification Field: Unknown
+    Automatic Unlock:     Disabled
+    Key Protectors:
+        Password
+        Numerical Password
+
+PS C:\IHPC> Get-Volume | Where-Object DriveType -eq 'Removable' | Format-List DriveLetter, FileSystemLabel, FileSystem, Size, SizeRemaining
+
+DriveLetter     : D
+FileSystemLabel : MS INFO
+FileSystem      : FAT32
+Size            : 8148484096
+SizeRemaining   : 8148189184
+
+PS C:\IHPC> Get-ChildItem $env:USERPROFILE -Recurse -Filter '*BitLocker*Recovery*' -ErrorAction SilentlyContinue | Format-Table FullName
+(no output: no recovery key file in the user folder)
