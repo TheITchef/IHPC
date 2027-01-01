@@ -6,11 +6,6 @@ kanban-plugin: board
 
 ## Backlog
 
-- [ ] [[T470s hardening and access rules]]
-    - Priority: 3
-    - Why: the disk is not encrypted, the daily account is an administrator, and the Wi-Fi rule does not work with one laptop.
-    - Before the domain is created: BitLocker and the standard user.
-    - Done when: BitLocker is on, the daily account is a standard user, the computer name is set, raw evidence has a second, encrypted copy, and Privileged Access Log 1.1 is published with a correct baseline and a tested or rejected phone console.
 - [ ] [[dc01 - first domain controller]]
     - Priority: 4
     - Why: Phase 2 starts here. dc01 is at baseline, with no operating system.
@@ -50,6 +45,11 @@ kanban-plugin: board
 
 ## WIP
 
+- [ ] [[T470s hardening and access rules]]
+    - Priority: 3
+    - Why: the disk is not encrypted, the daily account is an administrator, and the Wi-Fi rule does not work with one laptop.
+    - Before the domain is created: BitLocker and the standard user.
+    - Done when: BitLocker is on, the daily account is a standard user, the computer name is set, raw evidence has a second, encrypted copy, and Privileged Access Log 1.1 is published with a correct baseline and a tested or rejected phone console.
 
 
 ## Review
