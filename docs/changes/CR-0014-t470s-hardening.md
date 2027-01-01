@@ -1,6 +1,6 @@
 # CR-0014 T470s hardening — plans and records how the admin laptop is made safe before the domain is created.
 
-**Status:** Draft · **Version:** 0.1 · **Last updated:** 2027-01-01 · **Owner:** Ioannis Mintzivyris
+**Status:** Approved · **Version:** 1.0 · **Last updated:** 2027-01-01 · **Owner:** Ioannis Mintzivyris
 
 ## 2. Overview
 
@@ -113,7 +113,7 @@ All were made by the owner on 2027-01-01.
 |---|---|---|
 | The PIN and the recovery key are both lost | Low | Everything on the disk is lost. Two copies of the key, and the paper copy is tested once (check 4). |
 | No working administrator is left | Low | The laptop cannot be managed. `itc-admin` is created and tested before the daily account is changed. |
-| The disk fails during encryption | Low | Files that exist only on the laptop are copied first (P2). |
+| The disk fails during encryption | Low | All Git work is pushed first (P2), and the raw evidence is copied (A1). |
 | Git refuses to work for a standard user | Medium | Git checks who owns the folder. Read and corrected in A3. |
 | Docker does not work for a standard user | Low | Docker states that no extra group is needed with WSL 2 (Linux inside Windows). Tested in check 8. |
 | The printer is not found on a public network | Medium | Tested in check 10. The setting is changed back if needed. |
@@ -145,7 +145,7 @@ The laptop is on its charger. No lab cable is connected. `<USER>` is the daily W
 | # | Do | Expect | If not |
 |---|---|---|---|
 | P1 | Look at Lenovo's BIOS page for the T470s, type 20JS/20JT. | 1.55 is the newest. | Update the BIOS first, then start again from P1. |
-| P2 | Copy files that exist only on this laptop to the stick. Push all Git work. | Nothing important has one copy. | Do not go on. |
+| P2 | Push all Git work, in every repository on the laptop. No other important file exists only here (owner statement, 2027-01-01). | Every repository is pushed. | Do not go on. |
 | P3 | Choose the BitLocker PIN (8 digits or more, not the Windows PIN) and the password of `itc-admin` (16 characters or more). Store both with the lab passwords. | Both are stored. | Do not go on. |
 | P4 | Check that the printer works. | A page is printed. | Write the key by hand in B3. |
 
@@ -178,7 +178,7 @@ New-LocalUser -Name 'itc-admin' -Password $pw -PasswordNeverExpires -Description
 Add-LocalGroupMember -Group 'Administrators' -Member 'itc-admin'
 ```
 
-**Part B — BitLocker.** As the daily account, while it is still an administrator. Only then can Windows save the key in the Microsoft account. The new name comes first, so that the key is listed under it.
+**Part B — BitLocker.** Signed in as the daily account, which is still an administrator. `itc-admin` is not used here and never gets a Microsoft account. Only the daily account can save the key in the Microsoft account. The new name comes first, so that the key is listed under it.
 
 | # | Do | Expect | If not |
 |---|---|---|---|
@@ -186,7 +186,7 @@ Add-LocalGroupMember -Group 'Administrators' -Member 'itc-admin'
 | B2 | Control Panel, BitLocker Drive Encryption, drive C, **Turn on BitLocker**. Choose to enter a PIN. Type the PIN from P3. | The PIN is accepted. | Cancel. Read B1 again |
 | B3 | Save the recovery key **to the Microsoft account**. Then also **print** it. Compare the Key ID on the paper with the one at `account.microsoft.com/devices/recoverykey`. | The same Key ID in both places. | Do not go on without two copies. |
 | B4 | Choose **Encrypt entire drive**, **New encryption mode**, and **Run BitLocker system check**. Restart. | The laptop asks for the PIN and starts. | Windows starts without encryption and says why. STOP |
-| B5 | `manage-bde -status C:`, now and then until it is finished. The laptop can be used, but it stays on the charger. | `Percentage Encrypted: 100%` and `Protection On`. | STOP |
+| B5 | `manage-bde -status C:`, now and then until it is finished. It can take hours. The laptop can be used, but it stays on the charger. Encryption goes on by itself after a restart. | `Percentage Encrypted: 100%` and `Protection On`. | STOP |
 
 B1, the two policies:
 
